@@ -408,5 +408,51 @@
       "rows": "Rows",
       "truncated": "Only the first {cap} rows; ask for a full copy"
     }
+  },
+  "studentImport": {
+    "title": "Import students from Excel",
+    "back": "Back to the register",
+    "intro": "Add a whole class list at once into school year {year} E.C.",
+    "step1": "Download the blank file below, or use your own list with the same column titles.",
+    "step2": "Fill one student per row: full name, gender, student number (optional), class, parent name, parent phone, relation (optional).",
+    "step3": "In Excel choose File > Save as > CSV UTF-8, then pick that file here.",
+    "classesHint": "The class must be written exactly as in the app: {classes}.",
+    "template": "Download the blank file (CSV)",
+    "chooseFile": "Choose the CSV file",
+    "previewTitle": "Check before saving: {file}",
+    "readyCount": "{count, plural, one {# student ready} other {# students ready}}",
+    "problemCount": "{count, plural, one {# row needs fixing} other {# rows need fixing}}",
+    "problemHint": "These rows will not be added. Fix them in Excel and choose the file again, or add them later one by one.",
+    "line": "Row {line}",
+    "showReady": "Show the students that are ready",
+    "importButton": "{count, plural, one {Add # student} other {Add # students}}",
+    "importing": "Adding students…",
+    "done": "{count, plural, one {# student added.} other {# students added.}}",
+    "doneDuplicates": "{count, plural, one {# skipped: the student number was already taken.} other {# skipped: the student numbers were already taken.}}",
+    "doneFailed": "{count, plural, one {# not saved. Check your connection and import the file again; students already added are skipped only if they have a student number.} other {# not saved. Check your connection and import the file again; students already added are skipped only if they have a student number.}}",
+    "errorUnreadable": "This file cannot be read. In Excel save it as CSV UTF-8 (not .xlsx) and try again. Files up to 2 MB.",
+    "errorEmpty": "The file has no student rows under the column titles.",
+    "errorTooMany": "The file has {count} rows. Import at most {max} at a time, for example one file per grade.",
+    "errorColumns": "These columns are missing from the first row: {columns}.",
+    "errorRole": "Only the owner or a manager can do this.",
+    "errorImportInvalid": "Some rows changed or a class no longer exists. Choose the file again.",
+    "column": {
+      "fullName": "Full name",
+      "gender": "Gender",
+      "class": "Class",
+      "parentName": "Parent name",
+      "parentPhone": "Parent phone"
+    },
+    "problem": {
+      "name": "Student name missing",
+      "gender": "Gender must be M or F",
+      "class": "No such class",
+      "parentName": "Parent name missing",
+      "phone": "Phone not valid (e.g. 0911 234 567)",
+      "studentNoTaken": "Student number already used",
+      "studentNoTwice": "Student number twice in the file",
+      "relation": "Relation not known"
+    },
+    "importLink": "Import from Excel"
   }
 }

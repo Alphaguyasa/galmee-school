@@ -408,5 +408,51 @@
       "rows": "Sararoota",
       "truncated": "Sararoota {cap} jalqabaa qofa; garagalcha guutuu gaafadhaa"
     }
+  },
+  "studentImport": {
+    "title": "Barattoota Excel irraa galchuu",
+    "back": "Gara galmeetti deebi'i",
+    "intro": "Tarree kutaa guutuu yeroo tokkotti waggaa barnootaa {year} A.L.I.tti galchi.",
+    "step1": "Faayilii duwwaa armaan gadii buusi, yookaan tarree kee mataa kee mata-duree utubaa walfakkaatu qabu fayyadami.",
+    "step2": "Tarree tokkotti barataa tokko guuti: maqaa guutuu, saala, lakkoofsa barataa (yoo jiraate), kutaa, maqaa maatii, bilbila maatii, hariiroo (yoo jiraate).",
+    "step3": "Excel keessatti File > Save as > CSV UTF-8 filadhu, sana booda faayilii sana asitti filadhu.",
+    "classesHint": "Kutaan akkuma appii keessatti jiruutti barreeffamuu qaba: {classes}.",
+    "template": "Faayilii duwwaa buusi (CSV)",
+    "chooseFile": "Faayilii CSV filadhu",
+    "previewTitle": "Osoo hin olkaa'in dura mirkaneeffadhu: {file}",
+    "readyCount": "{count, plural, one {Barataan # qophaa'eera} other {Barattoonni # qophaa'aniiru}}",
+    "problemCount": "{count, plural, one {Tarreen # sirreeffamuu qaba} other {Tarreewwan # sirreeffamuu qabu}}",
+    "problemHint": "Tarreewwan kun hin galan. Excel keessatti sirreessiitii faayilii irra deebi'ii filadhu, yookaan booda tokko tokkoon galchi.",
+    "line": "Tarree {line}",
+    "showReady": "Barattoota qophaa'an agarsiisi",
+    "importButton": "{count, plural, one {Barataa # galchi} other {Barattoota # galchi}}",
+    "importing": "Barattoonni galaa jiru…",
+    "done": "{count, plural, one {Barataan # galeera.} other {Barattoonni # galaniiru.}}",
+    "doneDuplicates": "{count, plural, one {# darbameera: lakkoofsi barataa duraan qabameera.} other {# darbamaniiru: lakkoofsonni barataa duraan qabamaniiru.}}",
+    "doneFailed": "{count, plural, one {# hin olkaa'amne. Walqunnamtii kee mirkaneeffadhuu faayilii irra deebi'ii galchi; barattoonni duraan galan kan darbaman yoo lakkoofsa barataa qabaatan qofa.} other {# hin olkaa'amne. Walqunnamtii kee mirkaneeffadhuu faayilii irra deebi'ii galchi; barattoonni duraan galan kan darbaman yoo lakkoofsa barataa qabaatan qofa.}}",
+    "errorUnreadable": "Faayiliin kun dubbifamuu hin dandeenye. Excel keessatti akka CSV UTF-8 (.xlsx miti) olkaa'iitii irra deebi'ii yaali. Hanga 2 MB.",
+    "errorEmpty": "Faayiliin kun mata-duree utubaa jalatti tarree barataa hin qabu.",
+    "errorTooMany": "Faayiliin kun tarree {count} qaba. Yeroo tokkotti hanga {max} qofa galchi, fakkeenyaaf sadarkaa tokkoof faayilii tokko.",
+    "errorColumns": "Utubaaleen kun tarree jalqabaa keessa hin jiran: {columns}.",
+    "errorRole": "Kana kan gochuu danda'u abbaa qabeenyaa yookaan hoji-gaggeessaa qofa.",
+    "errorImportInvalid": "Tarreewwan tokko tokko jijjiiramaniiru yookaan kutaan hin jiru. Faayilii irra deebi'ii filadhu.",
+    "column": {
+      "fullName": "Maqaa guutuu",
+      "gender": "Saala",
+      "class": "Kutaa",
+      "parentName": "Maqaa maatii",
+      "parentPhone": "Bilbila maatii"
+    },
+    "problem": {
+      "name": "Maqaan barataa hin jiru",
+      "gender": "Saalli dhiira yookaan dubartii ta'uu qaba",
+      "class": "Kutaan akkasii hin jiru",
+      "parentName": "Maqaan maatii hin jiru",
+      "phone": "Bilbilli sirrii miti (fkn. 0911 234 567)",
+      "studentNoTaken": "Lakkoofsi barataa duraan qabameera",
+      "studentNoTwice": "Lakkoofsi barataa faayilii keessatti si'a lama jira",
+      "relation": "Hariiroon hin beekamu"
+    },
+    "importLink": "Excel irraa galchi"
   }
 }

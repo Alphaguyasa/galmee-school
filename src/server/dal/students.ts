@@ -203,3 +203,11 @@ export async function setStudentPhoto(studentId: string): Promise<boolean> {
   const { error } = await supabase.rpc("sc_set_student_photo", { p_student_id: studentId });
   return !error;
 }
+
+/** Student numbers already used in this school, so an import can flag them before saving. */
+export async function listStudentNumbers(): Promise<string[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_students").select("student_no").not("student_no", "is", null).limit(20000);
+  if (error) throw new Error("Could not load student numbers");
+  return data.flatMap((r) => (r.student_no ? [r.student_no] : []));
+}

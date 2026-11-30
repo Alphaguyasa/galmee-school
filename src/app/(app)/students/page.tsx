@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Contact, IdCard, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
+import { Contact, FileUp, IdCard, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -18,7 +18,12 @@ export default async function StudentsPage({
 }) {
   const query = registerQuerySchema.parse(await searchParams);
   const year = currentSchoolYear();
-  const [{ profile }, classes, t] = await Promise.all([getSession(), listClasses(), getTranslations("students")]);
+  const [{ profile }, classes, t, ti] = await Promise.all([
+    getSession(),
+    listClasses(),
+    getTranslations("students"),
+    getTranslations("studentImport"),
+  ]);
   const canManage = profile.role !== "staff";
   const q = query.q || undefined;
   const selected = q ? undefined : (classes.find((c) => c.id === query.class) ?? classes[0]);
@@ -49,6 +54,12 @@ export default async function StudentsPage({
             <Contact aria-hidden />
             {t("parents")}
           </Link>
+          {canManage && classes.length > 0 ? (
+            <Link href="/students/import" className={buttonVariants({ variant: "outline" })}>
+              <FileUp aria-hidden />
+              {ti("importLink")}
+            </Link>
+          ) : null}
           {canManage ? (
             <Link href="/students/classes" className={buttonVariants({ variant: "outline" })}>
               <Settings2 aria-hidden />
