@@ -62,7 +62,7 @@
 - [ ] Teacher role: restrict mark entry to own subjects (with audit log)
 - [ ] Academic-year roll-over (promote classes, close year)
 - [x] Export everything to one Excel file (owner only)
-- [ ] Excel import of students
+- [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
 
 ## M3: Notifications
 
