@@ -1,12 +1,18 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { ChevronDown } from "lucide-react";
 import { MarksForm } from "@/components/marks-forms";
+import type { Locale } from "@/i18n/config";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { currentSchoolYear } from "@/lib/school-year";
+import { allowedSubjectIds } from "@/lib/teacher-subjects";
 import { cn } from "@/lib/utils";
-import { listMarks, listSubjects } from "@/server/dal/marks";
+import { listMarkChanges, listMarks, listStaff, listSubjects, listTeacherSubjects } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listClasses, listRegister } from "@/server/dal/students";
 import { TERMS, marksQuerySchema } from "@/server/validation";
+
+const TIME = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Addis_Ababa" });
 
 const chip = (active: boolean) =>
   cn(
@@ -20,15 +26,30 @@ export default async function MarksPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = marksQuerySchema.parse(await searchParams);
-  const [{ profile }, classes, t] = await Promise.all([getSession(), listClasses(), getTranslations("marks")]);
+  const [{ profile, userId }, classes, assignments, t, locale] = await Promise.all([
+    getSession(),
+    listClasses(),
+    listTeacherSubjects(),
+    getTranslations("marks"),
+    getLocale() as Promise<Locale>,
+  ]);
   const canManage = profile.role !== "staff";
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const term = query.term ?? 1;
-  const subjects = selected ? await listSubjects(selected.grade) : [];
+  const gradeSubjects = selected ? await listSubjects(selected.grade) : [];
+  // Teachers see only their own subjects once the school has given out subjects.
+  const allowed = allowedSubjectIds(profile.role, userId, assignments);
+  const subjects = allowed ? gradeSubjects.filter((s) => allowed.has(s.id)) : gradeSubjects;
   const subject = subjects.find((s) => s.id === query.subject) ?? subjects[0];
   const register = selected && subject ? await listRegister({ year: currentSchoolYear(), classId: selected.id }) : [];
   const saved = subject ? await listMarks(subject.id, term, register.map((r) => r.enrollmentId)) : {};
   const entered = Object.keys(saved).length;
+  const [changes, staff] =
+    canManage && subject
+      ? await Promise.all([listMarkChanges(subject.id, term, register.map((r) => r.enrollmentId)), listStaff()])
+      : [[], []];
+  const studentName = new Map(register.map((r) => [r.enrollmentId, r.fullName]));
+  const staffName = new Map(staff.map((p) => [p.userId, p.fullName]));
   const href = (p: { class?: string; subject?: string; term?: number }) =>
     `/marks?class=${p.class ?? selected?.id ?? ""}&term=${p.term ?? term}${p.subject ?? subject?.id ? `&subject=${p.subject ?? subject?.id}` : ""}`;
 
@@ -70,7 +91,11 @@ export default async function MarksPage({
 
           {subjects.length === 0 ? (
             <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">
-              {canManage ? t("noSubjectsForGrade") : t("noSubjectsAskOffice")}
+              {canManage
+                ? t("noSubjectsForGrade")
+                : allowed && gradeSubjects.length > 0
+                  ? t("noOwnSubjects")
+                  : t("noSubjectsAskOffice")}
             </p>
           ) : (
             <>
@@ -116,6 +141,34 @@ export default async function MarksPage({
                     mark: saved[r.enrollmentId] ?? null,
                   }))}
                 />
+              ) : null}
+
+              {canManage && changes.length > 0 ? (
+                <details className="group border-t pt-3">
+                  <summary className="flex h-12 cursor-pointer list-none items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden">
+                    {t("changesHeading", { count: changes.length })}
+                    <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <ul className="border-t text-sm">
+                    {changes.map((c) => (
+                      <li key={c.id} className="grid gap-0.5 border-b py-2">
+                        <span className="flex flex-wrap justify-between gap-x-3">
+                          <span className="font-semibold">{studentName.get(c.enrollmentId) ?? ""}</span>
+                          <span className="num">
+                            {c.oldMark === null ? t("changeNew", { mark: c.newMark }) : t("changeFromTo", { from: c.oldMark, to: c.newMark })}
+                          </span>
+                        </span>
+                        <span className="num text-muted-foreground">
+                          {t("changeBy", {
+                            name: (c.changedBy && staffName.get(c.changedBy)) || t("changeByUnknown"),
+                            date: formatEthiopianDate(c.changedAt, locale, { withEra: false }),
+                            time: TIME.format(new Date(c.changedAt)),
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               ) : null}
             </>
           )}

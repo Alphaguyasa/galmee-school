@@ -2,8 +2,14 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { Send } from "lucide-react";
-import { addSubjectAction, notifyReportCardsAction, saveMarksAction } from "@/actions/marks";
+import { Send, X } from "lucide-react";
+import {
+  addSubjectAction,
+  assignTeacherAction,
+  notifyReportCardsAction,
+  removeTeacherAction,
+  saveMarksAction,
+} from "@/actions/marks";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +46,68 @@ export function SubjectForm({ grades }: { grades: string[] }) {
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("addSubject")}
       </Button>
+    </form>
+  );
+}
+
+/** Owner/manager: give a staff member a subject they may enter marks for. */
+export function AssignTeacherForm({
+  teachers,
+  subjects,
+}: {
+  teachers: { userId: string; fullName: string }[];
+  subjects: { id: string; name: string; grade: string | null }[];
+}) {
+  const t = useTranslations("marks");
+  const [state, action, pending] = useActionState(assignTeacherAction, undefined);
+  return (
+    <form action={action} className="grid gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor="userId">{t("teacher")}</Label>
+        <Select id="userId" name="userId" required defaultValue="">
+          <option value="" disabled>
+            {t("pickTeacher")}
+          </option>
+          {teachers.map((p) => (
+            <option key={p.userId} value={p.userId}>
+              {p.fullName}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="subjectId">{t("subject")}</Label>
+        <Select id="subjectId" name="subjectId" required defaultValue="">
+          <option value="" disabled>
+            {t("pickSubject")}
+          </option>
+          {subjects.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.grade ? `${s.name} · ${s.grade}` : s.name}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <FormFeedback state={state} t={t} />
+      <Button type="submit" size="lg" variant="outline" disabled={pending} aria-busy={pending}>
+        {t("addTeacher")}
+      </Button>
+    </form>
+  );
+}
+
+/** Small remove button beside a teacher's name on the subjects screen. */
+export function RemoveTeacherButton({ id, label }: { id: string; label: string }) {
+  return (
+    <form action={removeTeacherAction}>
+      <input type="hidden" name="id" value={id} />
+      <button
+        type="submit"
+        aria-label={label}
+        className="flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+      >
+        <X className="size-4" aria-hidden />
+      </button>
     </form>
   );
 }
