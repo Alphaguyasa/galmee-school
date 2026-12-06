@@ -2,9 +2,25 @@
 
 import { revalidatePath } from "next/cache";
 import { currentSchoolYear } from "@/lib/school-year";
-import { createSubject, getSubject, queueReportCardNotices, saveMarks } from "@/server/dal/marks";
+import {
+  assignTeacherSubject,
+  createSubject,
+  getSubject,
+  listStaff,
+  queueReportCardNotices,
+  removeTeacherSubject,
+  saveMarks,
+} from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
-import { formToObject, marksEntriesSchema, marksFormSchema, reportCardNoticeSchema, subjectSchema } from "@/server/validation";
+import {
+  formToObject,
+  marksEntriesSchema,
+  marksFormSchema,
+  removeTeacherSubjectSchema,
+  reportCardNoticeSchema,
+  subjectSchema,
+  teacherSubjectSchema,
+} from "@/server/validation";
 import type { FormState } from "./auth";
 
 const MARK_PREFIX = "mark_";
@@ -40,10 +56,38 @@ export async function saveMarksAction(_prev: FormState, formData: FormData): Pro
   if (!subject) return { error: "errorSave" };
   if (entries.data.some((e) => e.mark > subject.maxMark)) return { error: "errorMark" };
 
-  const { ok, locked } = await saveMarks(subject.id, form.data.term, entries.data);
-  if (!ok) return { error: "errorSave" };
+  const result = await saveMarks(subject.id, form.data.term, entries.data);
+  if (!result.ok) return { error: result.reason === "not_your_subject" ? "errorNotYourSubject" : "errorSave" };
   revalidatePath("/marks");
-  return { info: locked > 0 ? "savedSomeLocked" : "saved" };
+  return { info: result.locked > 0 ? "savedSomeLocked" : "saved" };
+}
+
+/** Owner/manager: let a staff member enter marks for a subject. */
+export async function assignTeacherAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+
+  const parsed = teacherSubjectSchema.safeParse(formToObject(formData, ["userId", "subjectId"]));
+  if (!parsed.success) return { error: "errorTeacher" };
+
+  // Only staff need a subject: the owner and managers can already enter every mark.
+  const member = (await listStaff()).find((p) => p.userId === parsed.data.userId);
+  if (!member || member.role !== "staff") return { error: "errorTeacher" };
+
+  const result = await assignTeacherSubject(parsed.data.userId, parsed.data.subjectId);
+  if (!result.ok) return { error: result.reason === "duplicate" ? "errorTeacherTwice" : "errorSave" };
+  revalidatePath("/marks", "layout");
+  return { info: "teacherAdded" };
+}
+
+/** Owner/manager: take a subject away from a teacher. */
+export async function removeTeacherAction(formData: FormData): Promise<void> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return;
+  const parsed = removeTeacherSubjectSchema.safeParse(formToObject(formData, ["id"]));
+  if (!parsed.success) return;
+  await removeTeacherSubject(parsed.data.id);
+  revalidatePath("/marks", "layout");
 }
 
 export type NoticeState =

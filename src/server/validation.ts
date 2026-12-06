@@ -137,6 +137,13 @@ export const subjectSchema = z.object({
   maxMark: markSchema.refine((n) => n > 0 && n <= 1000),
 });
 
+export const teacherSubjectSchema = z.object({
+  userId: z.uuid(),
+  subjectId: z.uuid(),
+});
+
+export const removeTeacherSubjectSchema = z.object({ id: z.uuid() });
+
 export const marksFormSchema = z.object({
   subjectId: z.uuid(),
   term: z.coerce.number().int().min(1).max(4),

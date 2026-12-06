@@ -42,7 +42,7 @@ export async function listMarks(subjectId: string, term: number, enrollmentIds: 
   return Object.fromEntries(data.map((r) => [r.enrollment_id, Number(r.mark)]));
 }
 
-export type SaveCounts = { ok: boolean; locked: number };
+export type SaveCounts = { ok: true; locked: number } | { ok: false; reason: "not_your_subject" | "error" };
 
 /**
  * One call for the class. New marks are saved; a saved mark is only changed when the
@@ -60,7 +60,7 @@ export async function saveMarks(
     p_term: term,
     p_marks: marks.map((m) => ({ enrollment_id: m.enrollmentId, mark: m.mark })),
   });
-  if (error) return { ok: false, locked: 0 };
+  if (error) return { ok: false, reason: error.message.includes("not_your_subject") ? "not_your_subject" : "error" };
   return { ok: true, locked: Number((data as { locked?: number } | null)?.locked ?? 0) };
 }
 
@@ -118,4 +118,82 @@ export async function queueReportCardNotices(classId: string, year: number, term
   if (error) return { ok: false, reason: error.code === "42501" ? "forbidden" : "error" };
   const r = data as { telegram: number; sms: number; no_contact: number; already: number; no_marks: number };
   return { ok: true, telegram: r.telegram, sms: r.sms, noContact: r.no_contact, already: r.already, noMarks: r.no_marks };
+}
+
+export type StaffMemberDTO = { userId: string; fullName: string; role: "owner" | "manager" | "staff" };
+
+/** Active people of this school (RLS on `profiles` keeps it to the caller's school). */
+export async function listStaff(): Promise<StaffMemberDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("user_id, full_name, role")
+    .eq("active", true)
+    .order("full_name");
+  if (error) throw new Error("Could not load staff");
+  return data.map((p) => ({ userId: p.user_id, fullName: p.full_name, role: p.role }));
+}
+
+export type TeacherSubjectDTO = { id: string; userId: string; subjectId: string };
+
+/** Which staff member teaches which subject, for the whole school. */
+export async function listTeacherSubjects(): Promise<TeacherSubjectDTO[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_teacher_subjects").select("id, user_id, subject_id");
+  if (error) throw new Error("Could not load teachers");
+  return data.map((r) => ({ id: r.id, userId: r.user_id, subjectId: r.subject_id }));
+}
+
+export type AssignResult = { ok: true } | { ok: false; reason: "duplicate" | "error" };
+
+/** Owner/manager: let a staff member enter marks for a subject (RLS checks role and school). */
+export async function assignTeacherSubject(userId: string, subjectId: string): Promise<AssignResult> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("sc_teacher_subjects").insert({ user_id: userId, subject_id: subjectId });
+  if (!error) return { ok: true };
+  return { ok: false, reason: error.code === "23505" ? "duplicate" : "error" };
+}
+
+/** Owner/manager: take a subject away from a teacher. */
+export async function removeTeacherSubject(id: string): Promise<{ ok: boolean }> {
+  const supabase = await createClient();
+  const { error, count } = await supabase.from("sc_teacher_subjects").delete({ count: "exact" }).eq("id", id);
+  return { ok: !error && (count ?? 0) > 0 };
+}
+
+export type MarkChangeDTO = {
+  id: number;
+  enrollmentId: string;
+  oldMark: number | null;
+  newMark: number;
+  changedBy: string | null;
+  changedAt: string;
+};
+
+/** Latest saves and changes of one subject's marks for a term in one class (owner/manager only by RLS). */
+export async function listMarkChanges(
+  subjectId: string,
+  term: number,
+  enrollmentIds: string[],
+  limit = 50,
+): Promise<MarkChangeDTO[]> {
+  if (enrollmentIds.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("sc_mark_changes")
+    .select("id, enrollment_id, old_mark, new_mark, changed_by, changed_at")
+    .eq("subject_id", subjectId)
+    .eq("term", term)
+    .in("enrollment_id", enrollmentIds)
+    .order("changed_at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error("Could not load mark changes");
+  return data.map((r) => ({
+    id: r.id,
+    enrollmentId: r.enrollment_id,
+    oldMark: r.old_mark === null ? null : Number(r.old_mark),
+    newMark: Number(r.new_mark),
+    changedBy: r.changed_by,
+    changedAt: r.changed_at,
+  }));
 }

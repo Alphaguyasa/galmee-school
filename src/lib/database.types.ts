@@ -286,6 +286,66 @@ export type Database = {
         }
         Relationships: []
       }
+      sc_teacher_subjects: {
+        Row: {
+          id: string
+          tenant_id: string
+          user_id: string
+          subject_id: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          tenant_id?: string
+          user_id: string
+          subject_id: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          tenant_id?: string
+          user_id?: string
+          subject_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      sc_mark_changes: {
+        Row: {
+          id: number
+          tenant_id: string
+          enrollment_id: string
+          subject_id: string
+          term: number
+          old_mark: number | null
+          new_mark: number
+          changed_by: string | null
+          changed_at: string
+        }
+        Insert: {
+          id?: never
+          tenant_id?: string
+          enrollment_id: string
+          subject_id: string
+          term: number
+          old_mark?: number | null
+          new_mark: number
+          changed_by?: string | null
+          changed_at?: string
+        }
+        Update: {
+          id?: never
+          tenant_id?: string
+          enrollment_id?: string
+          subject_id?: string
+          term?: number
+          old_mark?: number | null
+          new_mark?: number
+          changed_by?: string | null
+          changed_at?: string
+        }
+        Relationships: []
+      }
       sc_grades: {
         Row: {
           id: string
