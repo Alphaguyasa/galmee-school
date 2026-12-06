@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { backwardMoves, gradeRank, orderedGrades, suggestMoves } from "./promotion";
+
+const c = (id: string, grade: string, section = "A") => ({ id, grade, section });
+
+describe("gradeRank / orderedGrades", () => {
+  it("puts kindergarten first and sorts grades by number, not text", () => {
+    const classes = [c("1", "Grade 10"), c("2", "Grade 2"), c("3", "KG 2"), c("4", "KG 1"), c("5", "Grade 1")];
+    expect(orderedGrades(classes)).toEqual(["KG 1", "KG 2", "Grade 1", "Grade 2", "Grade 10"]);
+  });
+  it("understands Amharic and Oromo names with numbers", () => {
+    expect(gradeRank("ኬጂ 3")).toBeLessThan(gradeRank("1ኛ ክፍል"));
+    expect(gradeRank("Kutaa 4")).toBe(4);
+  });
+  it("keeps names without a number last, in their given order", () => {
+    expect(orderedGrades([c("1", "Special"), c("2", "Grade 3"), c("3", "Remedial")])).toEqual(["Grade 3", "Special", "Remedial"]);
+  });
+});
+
+describe("suggestMoves", () => {
+  const classes = [c("g1a", "Grade 1", "A"), c("g1b", "Grade 1", "B"), c("g2a", "Grade 2", "A"), c("g2b", "Grade 2", "b"), c("g3", "Grade 3", "A"), c("kg", "KG 3", "C")];
+  const moves = Object.fromEntries(suggestMoves(classes).map((m) => [m.from, m.to]));
+  it("moves each section to the same section of the next grade", () => {
+    expect(moves.g1a).toBe("g2a");
+    expect(moves.g1b).toBe("g2b"); // section match ignores case
+  });
+  it("falls back to the first section when the next grade has no such section", () => {
+    expect(moves.kg).toBe("g1a");
+    expect(moves.g2b).toBe("g3");
+  });
+  it("lets the highest grade finish school", () => {
+    expect(moves.g3).toBeNull();
+  });
+});
+
+describe("backwardMoves", () => {
+  it("flags moves to the same or a lower grade, not finishing or moving up", () => {
+    const classes = [c("a", "Grade 1"), c("b", "Grade 2"), c("d", "Grade 2", "B")];
+    expect(
+      backwardMoves(classes, [
+        { from: "a", to: "b" },
+        { from: "b", to: "a" },
+        { from: "d", to: "b" },
+        { from: "a", to: null },
+      ]),
+    ).toEqual(["b", "d"]);
+  });
+});
