@@ -92,5 +92,5 @@
 - [x] Security headers and CSP with nonce (the security guidelines section 5)
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
-- [ ] `npm audit` clean, Dependabot active
+- [x] `npm audit` clean, Dependabot active (CI fails on a high or critical advisory in production dependencies)
 - [ ] Self-audit (the security guidelines section 9) recorded in the dev log
