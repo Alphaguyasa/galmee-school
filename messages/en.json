@@ -45,7 +45,8 @@
     "error": "Could not create the school. Please try again.",
     "errorPhone": "Enter an Ethiopian phone number, for example 0911 234 567.",
     "errorRequired": "Fill in all three fields.",
-    "schoolName": "School name"
+    "schoolName": "School name",
+    "haveCode": "Joining a school as a teacher or staff? Enter your invite code"
   },
   "home": {
     "welcome": "Welcome, {name}",
@@ -53,7 +54,8 @@
     "classes": "Classes",
     "startHint": "Start by adding your classes under Students.",
     "unpaidThisMonth": "students have not paid this month ({owed} owed)",
-    "noInvoicesThisMonth": "No fee invoices for this month yet"
+    "noInvoicesThisMonth": "No fee invoices for this month yet",
+    "staffLink": "Staff and invites"
   },
   "roles": {
     "owner": "Owner",

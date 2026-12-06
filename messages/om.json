@@ -45,7 +45,8 @@
     "error": "Mana barumsaa uumuun hin danda'amne. Maaloo irra deebi'ii yaali.",
     "errorPhone": "Lakkoofsa bilbilaa Itoophiyaa galchi, fkn. 0911 234 567.",
     "errorRequired": "Bakka sadanuu guuti.",
-    "schoolName": "Maqaa mana barumsaa"
+    "schoolName": "Maqaa mana barumsaa",
+    "haveCode": "Akka barsiisaa ykn hojjetaatti mana barumsaa makamuuf? Koodii affeerraa galchi"
   },
   "home": {
     "welcome": "Baga nagaan dhuftan, {name}",
@@ -53,7 +54,8 @@
     "classes": "Kutaalee",
     "startHint": "\"Barattoota\" jalatti kutaalee keessan dabaluun jalqabaa.",
     "unpaidThisMonth": "barattoonni ji'a kana hin kaffalle ({owed} hafeera)",
-    "noInvoicesThisMonth": "Ji'a kanaaf nagaheen kaffaltii hin uumamne"
+    "noInvoicesThisMonth": "Ji'a kanaaf nagaheen kaffaltii hin uumamne",
+    "staffLink": "Hojjettootaa fi affeerraa"
   },
   "roles": {
     "owner": "Abbaa qabeenyaa",
