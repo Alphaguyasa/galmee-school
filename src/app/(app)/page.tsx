@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, ChevronRight, Download } from "lucide-react";
+import { CalendarDays, CircleAlert, ChevronRight, Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
+import { attendanceBoard, isSchoolDay, pastCheckTime } from "@/lib/attendance-board";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { currentPeriodKey } from "@/lib/fee-period";
 import { formatBirr, sumMoney } from "@/lib/money";
-import { currentSchoolYear } from "@/lib/school-year";
+import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
-import { registerCounts } from "@/server/dal/students";
+import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
@@ -23,6 +24,16 @@ export default async function HomePage() {
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
+
+  // Director's morning check: classes that have not taken attendance yet (school days only).
+  const today = addisToday();
+  const showBoard = profile.role !== "staff" && isSchoolDay(today) && counts.students > 0;
+  const [classes, attendance, tBoard] = showBoard
+    ? await Promise.all([listClasses(), attendanceToday(year, today), getTranslations("attendanceBoard")])
+    : [[], { enrolled: [], marked: [] }, null];
+  const board = attendanceBoard(classes, attendance.enrolled, attendance.marked);
+  const notDone = board.filter((r) => r.state !== "done");
+  const late = pastCheckTime();
 
   const thisMonth = unpaidRows.filter((r) => r.periodKey === currentPeriodKey());
   const unpaid = thisMonth.reduce((n, r) => n + r.unpaidStudents, 0);
@@ -65,6 +76,48 @@ export default async function HomePage() {
         ))}
       </ul>
       {counts.classes === 0 && profile.role !== "staff" ? <p>{t("startHint")}</p> : null}
+      {tBoard && board.length > 0 ? (
+        <section aria-labelledby="attendance-today" className="grid gap-2 md:max-w-md">
+          <h2 id="attendance-today" className="text-lg font-bold">
+            {tBoard("title")}
+          </h2>
+          <p className="num text-sm">
+            {notDone.length === 0
+              ? tBoard("allDone", { count: board.length })
+              : tBoard("checked", { done: board.length - notDone.length, total: board.length })}
+          </p>
+          {notDone.length > 0 ? (
+            <>
+              {late ? (
+                <p role="status" className="flex items-start gap-2 text-sm font-semibold text-destructive">
+                  <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+                  {tBoard("late")}
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground">{tBoard("early")}</p>
+              )}
+              <ul className="border-t">
+                {notDone.map((r) => (
+                  <li key={r.id} className="border-b">
+                    <Link
+                      href={`/attendance?class=${r.id}`}
+                      className="grid min-h-12 grid-cols-[1fr_auto_auto] items-center gap-2 pl-1 hover:bg-accent/60"
+                    >
+                      <span className="font-semibold">
+                        {r.grade} {r.section}
+                      </span>
+                      <span className="num text-sm text-muted-foreground">
+                        {r.state === "open" ? tBoard("notTaken") : tBoard("partly", { marked: r.marked, size: r.size })}
+                      </span>
+                      <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+      ) : null}
       {profile.role === "owner" ? (
         <section aria-labelledby="export-all" className="grid gap-2 border-t pt-5 md:max-w-md">
           <h2 id="export-all" className="text-lg font-bold">

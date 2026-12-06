@@ -474,5 +474,14 @@
       "relation": "Relation not known"
     },
     "importLink": "Import from Excel"
+  },
+  "attendanceBoard": {
+    "title": "Attendance today",
+    "checked": "{done} of {total} classes have taken attendance.",
+    "allDone": "{count, plural, =1 {The class has taken attendance today.} other {All # classes have taken attendance today.}}",
+    "early": "Parents of absent students get their message once the class is saved.",
+    "late": "Not taken by 10:00: parents of absent students in these classes have not been told yet.",
+    "notTaken": "Not taken",
+    "partly": "{marked} of {size} marked"
   }
 }

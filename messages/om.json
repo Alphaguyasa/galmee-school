@@ -474,5 +474,14 @@
       "relation": "Hariiroon hin beekamu"
     },
     "importLink": "Excel irraa galchi"
+  },
+  "attendanceBoard": {
+    "title": "Argama har'aa",
+    "checked": "Kutaalee {total} keessaa {done} argama fudhataniiru.",
+    "allDone": "{count, plural, =1 {Kutaan har'a argama fudhateera.} other {Kutaaleen # hundi har'a argama fudhataniiru.}}",
+    "early": "Kutaan yeroo olkaa'amu warri barattoota hafanii ergaa argatu.",
+    "late": "Hanga sa'aatii 4:00tti hin fudhatamne: warri barattoota kutaalee kanaa keessaa hafanii hin beeksifamne.",
+    "notTaken": "Hin fudhatamne",
+    "partly": "{size} keessaa {marked} galmeeffame"
   }
 }
