@@ -59,7 +59,7 @@
 - [x] Collections report screen (today / Ethiopian month) + CSV
 - [x] Offline queue for fee payment with client_ref
 - [x] Report-card-ready Telegram batch
-- [ ] Teacher role: restrict mark entry to own subjects (with audit log)
+- [x] Teacher role: restrict mark entry to own subjects (with audit log)
 - [ ] Academic-year roll-over (promote classes, close year)
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
