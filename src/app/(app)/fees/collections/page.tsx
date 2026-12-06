@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, Download, ReceiptText } from "lucide-react";
+import { ArrowLeft, ChartColumn, Download, ReceiptText } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
@@ -88,10 +88,16 @@ export default async function CollectionsPage({
               </div>
             ))}
           </dl>
-          <a href={`/fees/collections/export?range=${range}`} className={cn(buttonVariants({ variant: "outline" }), "justify-self-start")}>
-            <Download aria-hidden />
-            {t("downloadCsv")}
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a href={`/fees/collections/export?range=${range}`} className={buttonVariants({ variant: "outline" })}>
+              <Download aria-hidden />
+              {t("downloadCsv")}
+            </a>
+            <Link href="/fees/reports" className={buttonVariants({ variant: "outline" })}>
+              <ChartColumn aria-hidden />
+              {t("reportsTitle")}
+            </Link>
+          </div>
           <ListSheet>
             {rows.map((r) => (
               <ListRow

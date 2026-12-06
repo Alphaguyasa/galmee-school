@@ -16,7 +16,7 @@
 
 - [ ] Customers: list, search by name/phone, detail with balance
 - [ ] Payments and credit: record payment, credit statement
-- [ ] Reports: today / this week / this Ethiopian month; export CSV
+- [x] Reports: today / this week / this Ethiopian month / this term / this school year; export CSV
 - [x] Offline queue for fee payments only, with sync status indicator
 
 ## M2: Galmee School features

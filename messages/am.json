@@ -195,6 +195,7 @@
     "remindAlready": "{count, plural, one {የ# ተማሪ ወላጅ ዛሬ ቀድሞ ተነግሯቸዋል።} other {የ# ተማሪዎች ወላጆች ዛሬ ቀድሞ ተነግሯቸዋል።}}",
     "errorReminders": "ማስታወሻዎቹን መላክ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ፤ ማንም ወላጅ ሁለት አይደርሰውም።",
     "collectionsTitle": "ገቢ",
+    "reportsTitle": "ሪፖርቶች",
     "collectionsRange": "አሳይ",
     "rangeToday": "ዛሬ",
     "rangeMonth": "በዚህ ወር",

@@ -195,6 +195,7 @@
     "remindAlready": "{count, plural, one {# student's parent was already reminded today.} other {# students' parents were already reminded today.}}",
     "errorReminders": "Could not send the reminders. Check your connection and try again; no parent gets two.",
     "collectionsTitle": "Collections",
+    "reportsTitle": "Reports",
     "collectionsRange": "Show",
     "rangeToday": "Today",
     "rangeMonth": "This month",

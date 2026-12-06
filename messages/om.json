@@ -195,6 +195,7 @@
     "remindAlready": "{count, plural, one {Maatiin barataa # har'a duraan yaadatameera.} other {Maatiin barattoota # har'a duraan yaadatameera.}}",
     "errorReminders": "Yaadachiisa erguu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa; maatiin tokkollee lama hin argatu.",
     "collectionsTitle": "Galii",
+    "reportsTitle": "Gabaasa",
     "collectionsRange": "Agarsiisi",
     "rangeToday": "Har'a",
     "rangeMonth": "Ji'a kana",
