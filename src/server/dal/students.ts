@@ -211,3 +211,42 @@ export async function listStudentNumbers(): Promise<string[]> {
   if (error) throw new Error("Could not load student numbers");
   return data.flatMap((r) => (r.student_no ? [r.student_no] : []));
 }
+
+const PAGE = 1000;
+
+/**
+ * Today's attendance picture for the whole school: every active student's class, and
+ * which of them already have an entry for `day`. Read in pages so big schools are complete.
+ */
+export async function attendanceToday(
+  year: number,
+  day: string,
+): Promise<{ enrolled: { enrollmentId: string; classId: string }[]; marked: string[] }> {
+  const supabase = await createClient();
+  const enrolled: { enrollmentId: string; classId: string }[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from("sc_student_register")
+      .select("enrollment_id, class_id")
+      .eq("academic_year", year)
+      .eq("status", "active")
+      .order("enrollment_id")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error("Could not load the register");
+    enrolled.push(...data.map((r) => ({ enrollmentId: r.enrollment_id, classId: r.class_id })));
+    if (data.length < PAGE) break;
+  }
+  const marked: string[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from("sc_attendance")
+      .select("enrollment_id")
+      .eq("day", day)
+      .order("enrollment_id")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error("Could not load attendance");
+    marked.push(...data.map((r) => r.enrollment_id));
+    if (data.length < PAGE) break;
+  }
+  return { enrolled, marked };
+}
