@@ -2,9 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createFeePlan, generateInvoices, queueFeeReminders } from "@/server/dal/fees";
+import { addOpeningBalance, createFeePlan, generateInvoices, queueFeeReminders } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
-import { feePlanSchema, formToObject, generateSchema, reminderSchema } from "@/server/validation";
+import { feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
 
 export async function addFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -48,4 +48,21 @@ export async function sendRemindersAction(_prev: ReminderState, formData: FormDa
   const result = await queueFeeReminders(parsed.data.classId, parsed.data.period);
   if (!result.ok) return { error: result.reason === "forbidden" ? "errorRole" : "errorReminders" };
   return { queued: result.queued, noPhone: result.noPhone, alreadyToday: result.alreadyToday };
+}
+
+/** Owner or manager: one student's balance from before (once per student per school year). */
+export async function addOpeningBalanceAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const raw = formToObject(formData, ["enrollmentId", "amount", "note"]);
+  // "1,200.50" as people write it on paper.
+  const parsed = openingBalanceSchema.safeParse({ ...raw, amount: String(raw.amount).replace(/[,\s]/g, "") });
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    return { error: field === "note" ? "errorNote" : field === "amount" ? "errorAmount" : "errorSave" };
+  }
+  const result = await addOpeningBalance(parsed.data.enrollmentId, parsed.data.amount, parsed.data.note);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/fees", "layout");
+  return { info: "saved" };
 }

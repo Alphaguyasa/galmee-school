@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentSchoolYear } from "@/lib/school-year";
 import { getSession } from "@/server/dal/session";
-import { addStudent, createClass, listClasses, setStudentPhoto } from "@/server/dal/students";
+import { addOpeningBalance } from "@/server/dal/fees";
+import { addStudent, createClass, enrollmentFor, listClasses, setStudentPhoto } from "@/server/dal/students";
 import { importPayloadSchema, type ImportStudent } from "@/lib/student-import";
 import { z } from "zod";
-import { classSchema, formToObject, studentSchema } from "@/server/validation";
+import { classSchema, formToObject, openingAmountSchema, studentSchema } from "@/server/validation";
 import type { FormState } from "./auth";
 
 export async function addClassAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -24,20 +25,33 @@ export async function addClassAction(_prev: FormState, formData: FormData): Prom
 }
 
 export async function addStudentAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  await getSession();
+  const { profile } = await getSession();
 
   const parsed = studentSchema.safeParse(
     formToObject(formData, ["fullName", "gender", "studentNo", "classId", "guardianName", "guardianPhone", "relation"]),
   );
+  // Balance from before (owner/manager only): checked before the student is added, so a typo adds nothing.
+  const rawOpening = String(formData.get("opening") ?? "").replace(/[,\s]/g, "");
+  const opening = rawOpening === "" || profile.role === "staff" ? null : openingAmountSchema.safeParse(rawOpening);
+  if (opening && !opening.success) return { error: "errorOpeningAmount" };
   if (!parsed.success) {
     const phoneIssue = parsed.error.issues.some((i) => i.path[0] === "guardianPhone");
     return { error: phoneIssue ? "errorPhone" : "errorRequired" };
   }
 
-  const result = await addStudent({ ...parsed.data, year: currentSchoolYear() });
+  const year = currentSchoolYear();
+  const result = await addStudent({ ...parsed.data, year });
   if (!result.ok) return { error: result.reason === "duplicate" ? "errorStudentNoTaken" : "errorSave" };
+  let openingFailed = false;
+  if (opening?.success) {
+    const enrollment = result.studentId ? await enrollmentFor(result.studentId, year) : null;
+    openingFailed = !enrollment || !(await addOpeningBalance(enrollment, opening.data, null)).ok;
+    revalidatePath("/fees", "layout");
+  }
   revalidatePath("/students", "layout");
-  redirect(`/students/new?class=${parsed.data.classId}&added=${crypto.randomUUID().slice(0, 8)}`);
+  redirect(
+    `/students/new?class=${parsed.data.classId}&added=${crypto.randomUUID().slice(0, 8)}${openingFailed ? "&opening=failed" : ""}`,
+  );
 }
 
 /** Called after the browser uploaded the photo to storage; links it to the student. */

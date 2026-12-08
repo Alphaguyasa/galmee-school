@@ -126,7 +126,12 @@
     "photoAdd": "Add photo",
     "photoChange": "Change photo",
     "photoSaving": "Saving photo…",
-    "photoFailed": "Photo not saved. Check the connection and try again."
+    "photoFailed": "Photo not saved. Check the connection and try again.",
+    "opening": "Owed from before (optional)",
+    "openingUnit": "birr",
+    "openingHint": "What the student already owed in the old notebook. Leave empty if nothing.",
+    "errorOpeningAmount": "Owed from before: an amount above 0 and at most 1,000,000 birr, or leave it empty.",
+    "openingFailed": "The student was added, but the balance from before was not saved. Enter it under Fees, Balances from before."
   },
   "fees": {
     "title": "Fees",
@@ -208,7 +213,8 @@
     "csvReceiptNo": "Receipt no.",
     "csvGregorian": "Recorded at (UTC)",
     "csvAmount": "Amount (birr)",
-    "paymentQueued": "No network: the payment of {amount} is saved on this phone and will be sent when the internet is back. The receipt is ready after that."
+    "paymentQueued": "No network: the payment of {amount} is saved on this phone and will be sent when the internet is back. The receipt is ready after that.",
+    "openingLink": "Balances from before"
   },
   "attendance": {
     "title": "Attendance",
@@ -486,5 +492,32 @@
     "late": "Not taken by 10:00: parents of absent students in these classes have not been told yet.",
     "notTaken": "Not taken",
     "partly": "{marked} of {size} marked"
+  },
+  "opening": {
+    "title": "Balances from before",
+    "back": "Back to fees",
+    "intro": "When the school moves from the notebook to the app, enter what each student already owed, once. It becomes a normal fee the parent pays with a receipt, and shows on the class's unpaid list.",
+    "chooseClass": "Class",
+    "noStudents": "No students in this class yet.",
+    "noClasses": "Add classes and students first.",
+    "summary": "{entered} of {total} entered",
+    "totalEntered": "Entered so far",
+    "stillOwed": "Still owed of it",
+    "amount": "Owed from before",
+    "note": "Note (optional)",
+    "notePlaceholder": "e.g. Term 1 fees 2018",
+    "save": "Save",
+    "entered": "Entered",
+    "paidOff": "paid",
+    "remaining": "{amount} still owed",
+    "saved": "Saved.",
+    "errorRole": "Only the owner or a manager can do this.",
+    "errorAmount": "Write an amount above 0 and at most 1,000,000 birr.",
+    "errorNote": "A note has 2 to 80 characters.",
+    "errorNotFound": "This student was not found in this school year.",
+    "errorAlready": "A balance from before is already entered for this student.",
+    "errorSave": "Could not save. Check the connection and try again.",
+    "onceHint": "Each student can have one balance from before per school year. Check the amount before saving.",
+    "unit": "birr"
   }
 }

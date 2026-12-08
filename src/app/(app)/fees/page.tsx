@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Banknote, ChartColumn, ListChecks, ReceiptText } from "lucide-react";
+import { Banknote, ChartColumn, History, ListChecks, ReceiptText } from "lucide-react";
 import { GenerateInvoicesForm } from "@/components/fee-forms";
 import { FeeStatusMark } from "@/components/fee-status";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -51,6 +51,10 @@ export default async function FeesPage({
             <Link href="/fees/reports" className={buttonVariants({ variant: "outline" })}>
               <ChartColumn aria-hidden />
               {t("reportsTitle")}
+            </Link>
+            <Link href="/fees/opening" className={buttonVariants({ variant: "outline" })}>
+              <History aria-hidden />
+              {t("openingLink")}
             </Link>
             <Link href="/fees/plans" className={buttonVariants({ variant: "outline" })}>
               <ListChecks aria-hidden />

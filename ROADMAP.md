@@ -63,6 +63,7 @@
 - [ ] Academic-year roll-over (promote classes, close year)
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
+- [x] Balances from before: when a school moves over mid-year, the owner or a manager enters what each student already owed, class by class or with the new student; it becomes a normal fee with a receipt and shows on the class's unpaid list
 
 ## M3: Notifications
 

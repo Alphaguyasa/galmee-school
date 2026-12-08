@@ -168,9 +168,9 @@ export async function addStudent(input: {
   guardianName: string;
   guardianPhone: string;
   relation: string;
-}): Promise<WriteResult> {
+}): Promise<WriteResult & { studentId?: string }> {
   const supabase = await createClient();
-  const { error } = await supabase.rpc("sc_add_student", {
+  const { data, error } = await supabase.rpc("sc_add_student", {
     p_full_name: input.fullName,
     p_gender: input.gender,
     p_student_no: input.studentNo,
@@ -180,7 +180,20 @@ export async function addStudent(input: {
     p_guardian_phone: input.guardianPhone,
     p_relation: input.relation,
   });
-  return toResult(error);
+  const result = toResult(error);
+  return result.ok && typeof data === "string" ? { ...result, studentId: data } : result;
+}
+
+/** The student's enrollment for the school year (the one sc_add_student just made). */
+export async function enrollmentFor(studentId: string, year: number): Promise<string | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("sc_enrollments")
+    .select("id")
+    .eq("student_id", studentId)
+    .eq("academic_year", year)
+    .maybeSingle();
+  return error || !data ? null : data.id;
 }
 
 const PHOTO_BUCKET = "sc-student-photos";

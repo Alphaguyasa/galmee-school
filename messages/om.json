@@ -126,7 +126,12 @@
     "photoAdd": "Suuraa dabali",
     "photoChange": "Suuraa jijjiiri",
     "photoSaving": "Suuraan olkaa'amaa jira…",
-    "photoFailed": "Suuraan hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali."
+    "photoFailed": "Suuraan hin olkaa'amne. Walqunnamtii mirkaneeffadhuu irra deebi'ii yaali.",
+    "opening": "Liqii duraa (filannoo)",
+    "openingUnit": "qarshii",
+    "openingHint": "Liqii barataan galmee duraanii keessatti qabu. Yoo hin jirre duwwaa dhiisi.",
+    "errorOpeningAmount": "Liqii duraa: hanga 0 ol fi hanga qarshii 1,000,000, ykn duwwaa dhiisi.",
+    "openingFailed": "Barataan galmeeffameera, garuu liqiin duraa hin olkaa'amne. Kaffaltii, Liqii duraa jalatti galchi."
   },
   "fees": {
     "title": "Kaffaltii",
@@ -208,7 +213,8 @@
     "csvReceiptNo": "Lakk. nagahee",
     "csvGregorian": "Yeroo galmaa'e (UTC)",
     "csvAmount": "Maallaqa (qarshii)",
-    "paymentQueued": "Neetworkiin hin jiru: kaffaltiin {amount} bilbila kana irratti olkaa'ameera, yeroo interneetiin deebi'u ni ergama. Nagahee isaa booda qophaa'a."
+    "paymentQueued": "Neetworkiin hin jiru: kaffaltiin {amount} bilbila kana irratti olkaa'ameera, yeroo interneetiin deebi'u ni ergama. Nagahee isaa booda qophaa'a.",
+    "openingLink": "Liqii duraa"
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -486,5 +492,32 @@
     "late": "Hanga sa'aatii 4:00tti hin fudhatamne: warri barattoota kutaalee kanaa keessaa hafanii hin beeksifamne.",
     "notTaken": "Hin fudhatamne",
     "partly": "{size} keessaa {marked} galmeeffame"
+  },
+  "opening": {
+    "title": "Liqii duraa",
+    "back": "Gara kaffaltiiwwaniitti deebi'i",
+    "intro": "Yeroo manni barumsaa galmee irraa gara appiitti ce'u, liqii barataan tokkoon tokkoon isaanii duraan qabu al tokko galchi. Kaffaltii idilee maatiin nagaheen kaffalu ta'a, tarree kutaa hin kaffalamne irrattis mul'ata.",
+    "chooseClass": "Kutaa",
+    "noStudents": "Kutaa kana keessa barataan ammaaf hin jiru.",
+    "noClasses": "Dura kutaalee fi barattoota galchi.",
+    "summary": "{total} keessaa {entered} galfameera",
+    "totalEntered": "Hanga ammaatti kan galfame",
+    "stillOwed": "Kana keessaa kan hin kaffalamne",
+    "amount": "Liqii duraa",
+    "note": "Yaadannoo (filannoo)",
+    "notePlaceholder": "fkn. kaffaltii semisteera 1ffaa 2018",
+    "save": "Olkaa'i",
+    "entered": "Galfameera",
+    "paidOff": "kaffalameera",
+    "remaining": "{amount} hin kaffalamne",
+    "saved": "Olkaa'ameera.",
+    "errorRole": "Kana kan danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "errorAmount": "Hanga 0 ol fi hanga qarshii 1,000,000 barreessi.",
+    "errorNote": "Yaadannoon qubee 2 hanga 80 qaba.",
+    "errorNotFound": "Barataan kun bara barnootaa kana keessatti hin argamne.",
+    "errorAlready": "Barataa kanaaf liqiin duraa duraanuu galfameera.",
+    "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali.",
+    "onceHint": "Barataan tokko bara barnootaa tokkotti liqii duraa tokko qofa qabaachuu danda'a. Osoo hin olkaa'in dura hanga isaa mirkaneessi.",
+    "unit": "qarshii"
   }
 }

@@ -14,7 +14,7 @@ export default async function NewStudentPage({
 }) {
   const sp = await searchParams;
   const { class: classId } = registerQuerySchema.parse(sp);
-  const [, classes, t] = await Promise.all([getSession(), listClasses(), getTranslations("students")]);
+  const [{ profile }, classes, t] = await Promise.all([getSession(), listClasses(), getTranslations("students")]);
   if (classes.length === 0) redirect("/students");
   const defaultClass = classes.some((c) => c.id === classId) ? classId : classes[0].id;
 
@@ -33,11 +33,17 @@ export default async function NewStudentPage({
           {t("studentAdded")}
         </p>
       ) : null}
+      {sp.added && sp.opening === "failed" ? (
+        <p role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">
+          {t("openingFailed")}
+        </p>
+      ) : null}
       {/* Keyed so the form clears after each student during bulk entry. */}
       <StudentForm
         key={String(sp.added ?? defaultClass)}
         classes={classes.map((c) => ({ id: c.id, label: `${c.grade} ${c.section}` }))}
         defaultClass={defaultClass}
+        canEnterOpening={profile.role !== "staff"}
       />
     </div>
   );
