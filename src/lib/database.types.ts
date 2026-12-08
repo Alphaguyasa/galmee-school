@@ -154,6 +154,7 @@ export type Database = {
           amount: number
           active: boolean
           created_at: string
+          is_opening: boolean
         }
         Insert: {
           id?: string
@@ -164,6 +165,7 @@ export type Database = {
           amount: number
           active?: boolean
           created_at?: string
+          is_opening?: boolean
         }
         Update: {
           id?: string
@@ -174,6 +176,7 @@ export type Database = {
           amount?: number
           active?: boolean
           created_at?: string
+          is_opening?: boolean
         }
         Relationships: []
       }
@@ -1274,6 +1277,10 @@ export type Database = {
       }
     }
     Functions: {
+      sc_add_opening_balance: {
+        Args: { p_enrollment: string; p_amount: number; p_note?: string | null }
+        Returns: string
+      }
       sc_add_student: {
         Args: {
           p_full_name: string

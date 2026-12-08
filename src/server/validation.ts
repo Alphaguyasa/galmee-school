@@ -164,3 +164,18 @@ export const marksQuerySchema = z.object({
   subject: z.uuid().optional().catch(undefined),
   term: z.coerce.number().int().min(1).max(4).optional().catch(undefined),
 });
+
+export const openingAmountSchema = amountSchema.refine((n) => n <= 1_000_000);
+
+/** One balance from before, as the per-class form sends it. */
+export const openingBalanceSchema = z.object({
+  enrollmentId: z.uuid(),
+  amount: openingAmountSchema,
+  note: z
+    .string()
+    .trim()
+    .max(80)
+    .transform((v) => (v.length >= 2 ? v : null)),
+});
+
+export const openingQuerySchema = z.object({ class: z.uuid().optional().catch(undefined) });

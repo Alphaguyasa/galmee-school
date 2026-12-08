@@ -1,5 +1,6 @@
 import "server-only";
 import { sumMoney } from "@/lib/money";
+import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { createClient } from "@/lib/supabase/server";
 
 export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number };
@@ -232,4 +233,39 @@ export async function listCollections(from: Date, to: Date): Promise<CollectionR
     classLabel: `${r.grade} ${r.section}`,
     description: r.description,
   }));
+}
+
+/** Balances from before for these enrollments (one class) in the school year (owner/manager; RLS keeps it in the school). */
+export async function listOpeningEntries(enrollmentIds: string[], year: number): Promise<OpeningEntry[]> {
+  if (enrollmentIds.length === 0) return [];
+  const supabase = await createClient();
+  const plan = await supabase.from("sc_fee_plans").select("id").eq("is_opening", true).maybeSingle();
+  if (plan.error) throw new Error("Could not load balances from before");
+  if (!plan.data) return [];
+  const invoices = await supabase
+    .from("sc_fee_invoices")
+    .select("id, enrollment_id")
+    .eq("fee_plan_id", plan.data.id)
+    .eq("period_key", String(year))
+    .in("enrollment_id", enrollmentIds);
+  if (invoices.error) throw new Error("Could not load balances from before");
+  if (invoices.data.length === 0) return [];
+  const register = await supabase
+    .from("sc_invoice_register")
+    .select("invoice_id, enrollment_id, amount, remaining")
+    .in(
+      "invoice_id",
+      invoices.data.map((r) => r.id),
+    );
+  if (register.error) throw new Error("Could not load balances from before");
+  return register.data.map((r) => ({ enrollmentId: r.enrollment_id, amount: Number(r.amount), remaining: Number(r.remaining) }));
+}
+
+export type OpeningResult = { ok: true } | { ok: false; error: ReturnType<typeof openingErrorKey> };
+
+/** Adds one student's balance from before; the database allows owner/manager and one per student per year. */
+export async function addOpeningBalance(enrollmentId: string, amount: number, note: string | null): Promise<OpeningResult> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("sc_add_opening_balance", { p_enrollment: enrollmentId, p_amount: amount, p_note: note });
+  return error ? { ok: false, error: openingErrorKey(error.message) } : { ok: true };
 }
