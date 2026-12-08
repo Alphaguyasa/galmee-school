@@ -56,3 +56,40 @@ export function backwardMoves(classes: PromotionClass[], moves: Move[]): string[
     })
     .map((m) => m.from);
 }
+
+/**
+ * Which year to move from. Before Meskerem 1 the school is still in its year and prepares the next one;
+ * in Meskerem and Tikimt (months 1-2) the new year has started, so the move is from last year into this one.
+ */
+export function defaultFromYear(ethYear: number, ethMonth: number): number {
+  return ethMonth <= 2 ? ethYear - 1 : ethYear;
+}
+
+export type StudentChoice = "moves" | "repeats" | "leaves";
+
+/**
+ * What goes to the database: the class moves the owner settled on, and the students who repeat or leave.
+ * Moves only for classes that have students in the year; a class sent to a class that no longer exists is refused.
+ */
+export function promotionPlan(
+  classesWithStudents: string[],
+  moves: Move[],
+  choices: Record<string, StudentChoice>,
+  activeClassIds: string[],
+): { ok: true; moves: Move[]; repeat: string[]; leave: string[] } | { ok: false; badClass: string } {
+  const active = new Set(activeClassIds);
+  const wanted = new Set(classesWithStudents);
+  const out: Move[] = [];
+  for (const m of moves) {
+    if (!wanted.has(m.from)) continue;
+    if (m.to !== null && !active.has(m.to)) return { ok: false, badClass: m.from };
+    out.push(m);
+  }
+  const repeat: string[] = [];
+  const leave: string[] = [];
+  for (const [enrollment, choice] of Object.entries(choices)) {
+    if (choice === "repeats") repeat.push(enrollment);
+    else if (choice === "leaves") leave.push(enrollment);
+  }
+  return { ok: true, moves: out, repeat, leave };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backwardMoves, gradeRank, orderedGrades, suggestMoves } from "./promotion";
+import { backwardMoves, defaultFromYear, gradeRank, orderedGrades, promotionPlan, suggestMoves } from "./promotion";
 
 const c = (id: string, grade: string, section = "A") => ({ id, grade, section });
 
@@ -44,5 +44,30 @@ describe("backwardMoves", () => {
         { from: "a", to: null },
       ]),
     ).toEqual(["b", "d"]);
+  });
+});
+
+describe("defaultFromYear", () => {
+  it("prepares next year before Meskerem and moves from last year in Meskerem and Tikimt", () => {
+    expect(defaultFromYear(2018, 12)).toBe(2018);
+    expect(defaultFromYear(2018, 13)).toBe(2018);
+    expect(defaultFromYear(2019, 1)).toBe(2018);
+    expect(defaultFromYear(2019, 2)).toBe(2018);
+    expect(defaultFromYear(2019, 3)).toBe(2019);
+  });
+});
+
+describe("promotionPlan", () => {
+  const moves = [
+    { from: "a", to: "b" },
+    { from: "b", to: null },
+    { from: "empty", to: "b" },
+  ];
+  it("keeps moves of classes with students and splits repeat and leave", () => {
+    const plan = promotionPlan(["a", "b"], moves, { e1: "moves", e2: "repeats", e3: "leaves", e4: "repeats" }, ["a", "b"]);
+    expect(plan).toEqual({ ok: true, moves: [moves[0], moves[1]], repeat: ["e2", "e4"], leave: ["e3"] });
+  });
+  it("refuses a move into a class that is not active", () => {
+    expect(promotionPlan(["a"], [{ from: "a", to: "gone" }], {}, ["a", "b"])).toEqual({ ok: false, badClass: "a" });
   });
 });

@@ -1281,6 +1281,10 @@ export type Database = {
         Args: { p_enrollment: string; p_amount: number; p_note?: string | null }
         Returns: string
       }
+      sc_promote_students: {
+        Args: { p_from_year: number; p_moves: Json; p_repeat?: Json; p_leave?: Json }
+        Returns: Json
+      }
       sc_add_student: {
         Args: {
           p_full_name: string

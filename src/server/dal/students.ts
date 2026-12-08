@@ -263,3 +263,65 @@ export async function attendanceToday(
   }
   return { enrolled, marked };
 }
+
+export type RosterRowDTO = { enrollmentId: string; classId: string; rollNo: number | null; fullName: string };
+
+/** Every active student of the school year (for the new-year move), read in pages. */
+export async function listYearRoster(year: number): Promise<RosterRowDTO[]> {
+  const supabase = await createClient();
+  const PAGE = 1000;
+  const out: RosterRowDTO[] = [];
+  for (let from = 0; from < 20000; from += PAGE) {
+    const { data, error } = await supabase
+      .from("sc_student_register")
+      .select("enrollment_id, class_id, roll_no, full_name")
+      .eq("academic_year", year)
+      .eq("status", "active")
+      .order("enrollment_id")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error("Could not load the register");
+    out.push(...data.map((r) => ({ enrollmentId: r.enrollment_id, classId: r.class_id, rollNo: r.roll_no, fullName: r.full_name })));
+    if (data.length < PAGE) break;
+  }
+  return out;
+}
+
+export type PromoteCounts = { promoted: number; repeated: number; left: number; graduated: number; already: number; notMoved: number; toYear: number };
+export type PromoteResult = { ok: true; counts: PromoteCounts } | { ok: false; error: "errorRole" | "errorInput" | "errorClass" | "errorSave" };
+
+/** Moves the school into the next year in one database call (owner/manager). Running it again skips students already moved. */
+export async function promoteStudents(input: {
+  fromYear: number;
+  moves: { from: string; to: string | null }[];
+  repeat: string[];
+  leave: string[];
+}): Promise<PromoteResult> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("sc_promote_students", {
+    p_from_year: input.fromYear,
+    p_moves: input.moves,
+    p_repeat: input.repeat,
+    p_leave: input.leave,
+  });
+  if (error) {
+    const m = error.message;
+    if (m.includes("forbidden")) return { ok: false, error: "errorRole" };
+    if (m.includes("class_not_found")) return { ok: false, error: "errorClass" };
+    if (m.includes("bad_input") || m.includes("bad_year")) return { ok: false, error: "errorInput" };
+    return { ok: false, error: "errorSave" };
+  }
+  const d = (data ?? {}) as Record<string, unknown>;
+  const n = (k: string) => (typeof d[k] === "number" ? (d[k] as number) : 0);
+  return {
+    ok: true,
+    counts: {
+      promoted: n("promoted"),
+      repeated: n("repeated"),
+      left: n("left"),
+      graduated: n("graduated"),
+      already: n("already"),
+      notMoved: n("not_moved"),
+      toYear: n("to_year"),
+    },
+  };
+}
