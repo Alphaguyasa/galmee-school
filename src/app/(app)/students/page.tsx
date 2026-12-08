@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Contact, FileUp, IdCard, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
+import { CalendarPlus, Contact, FileUp, IdCard, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -58,6 +58,12 @@ export default async function StudentsPage({
             <Link href="/students/import" className={buttonVariants({ variant: "outline" })}>
               <FileUp aria-hidden />
               {ti("importLink")}
+            </Link>
+          ) : null}
+          {canManage && classes.length > 0 ? (
+            <Link href="/students/new-year" className={buttonVariants({ variant: "outline" })}>
+              <CalendarPlus aria-hidden />
+              {t("newYearLink")}
             </Link>
           ) : null}
           {canManage ? (

@@ -131,7 +131,8 @@
     "openingUnit": "birr",
     "openingHint": "What the student already owed in the old notebook. Leave empty if nothing.",
     "errorOpeningAmount": "Owed from before: an amount above 0 and at most 1,000,000 birr, or leave it empty.",
-    "openingFailed": "The student was added, but the balance from before was not saved. Enter it under Fees, Balances from before."
+    "openingFailed": "The student was added, but the balance from before was not saved. Enter it under Fees, Balances from before.",
+    "newYearLink": "New school year"
   },
   "fees": {
     "title": "Fees",
@@ -519,5 +520,34 @@
     "errorSave": "Could not save. Check the connection and try again.",
     "onceHint": "Each student can have one balance from before per school year. Check the amount before saving.",
     "unit": "birr"
+  },
+  "newYear": {
+    "title": "New school year",
+    "back": "Back to students",
+    "intro": "Move every class into the next school year in one step. Each class goes to the class you choose; students who repeat stay in their class, students who left are taken off the list. Fees, marks and attendance of the old year stay as they are.",
+    "fromTo": "From {from} to {to}",
+    "classes": "Where each class goes",
+    "goesTo": "{name} goes to",
+    "finishes": "Finishes school",
+    "backward": "This goes to the same or a lower grade. Check it.",
+    "students": "{count, plural, one {# student} other {# students}}",
+    "exceptions": "Students who repeat or leave",
+    "exceptionsHint": "Open a class to mark the few who repeat or left. Everyone else moves with the class.",
+    "moves": "Moves",
+    "repeats": "Repeats",
+    "leaves": "Left",
+    "summary": "{moving} move, {graduating} finish school, {repeating} repeat, {leaving} left",
+    "confirm": "I checked the classes and the students who repeat or left.",
+    "run": "Move to the new year",
+    "running": "Moving…",
+    "done": "Done: {promoted} moved up, {repeated} repeat, {graduated} finished school, {left} left.",
+    "doneAlready": "{count, plural, one {# student was already in the new year and was skipped.} other {# students were already in the new year and were skipped.}}",
+    "doneNotMoved": "{count, plural, one {# student was not moved: their class has no destination.} other {# students were not moved: their class has no destination.}}",
+    "noStudents": "No students in {year} yet.",
+    "errorRole": "Only the owner or a manager can do this.",
+    "errorInput": "Something in the form is not right. Reload the page and try again.",
+    "errorClass": "A class was not found or is no longer used. Reload the page and check the classes.",
+    "errorSave": "Could not save. Check the connection and try again.",
+    "yearLabel": "Move from"
   }
 }

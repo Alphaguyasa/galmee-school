@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { currentSchoolYear } from "@/lib/school-year";
 import { getSession } from "@/server/dal/session";
 import { addOpeningBalance } from "@/server/dal/fees";
-import { addStudent, createClass, enrollmentFor, listClasses, setStudentPhoto } from "@/server/dal/students";
+import { addStudent, createClass, enrollmentFor, listClasses, promoteStudents, setStudentPhoto, type PromoteResult } from "@/server/dal/students";
+import { promotionPlan } from "@/lib/promotion";
 import { importPayloadSchema, type ImportStudent } from "@/lib/student-import";
 import { z } from "zod";
 import { classSchema, formToObject, openingAmountSchema, studentSchema } from "@/server/validation";
@@ -104,4 +105,33 @@ export async function importStudentsAction(rows: ImportStudent[]): Promise<Impor
   await Promise.all(Array.from({ length: Math.min(5, queue.length) }, worker));
   if (added > 0) revalidatePath("/students", "layout");
   return { ok: true, added, duplicates, failed };
+}
+
+const promoteInput = z.object({
+  fromYear: z.number().int(),
+  moves: z.array(z.object({ from: z.uuid(), to: z.uuid().nullable() })).min(1).max(300),
+  choices: z.record(z.uuid(), z.enum(["moves", "repeats", "leaves"])),
+  confirmed: z.literal(true),
+});
+
+/** Owner or manager: move the school into the next year. Only last year or this year can be moved from. */
+export async function promoteStudentsAction(input: unknown): Promise<PromoteResult> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { ok: false, error: "errorRole" };
+  const parsed = promoteInput.safeParse(input);
+  if (!parsed.success || Object.keys(parsed.data.choices).length > 5000) return { ok: false, error: "errorInput" };
+  const current = currentSchoolYear();
+  if (parsed.data.fromYear !== current && parsed.data.fromYear !== current - 1) return { ok: false, error: "errorInput" };
+
+  const active = (await listClasses()).map((c) => c.id);
+  const plan = promotionPlan(
+    parsed.data.moves.map((m) => m.from),
+    parsed.data.moves,
+    parsed.data.choices,
+    active,
+  );
+  if (!plan.ok) return { ok: false, error: "errorClass" };
+  const result = await promoteStudents({ fromYear: parsed.data.fromYear, moves: plan.moves, repeat: plan.repeat, leave: plan.leave });
+  if (result.ok) revalidatePath("/", "layout");
+  return result;
 }

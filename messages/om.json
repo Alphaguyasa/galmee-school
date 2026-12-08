@@ -131,7 +131,8 @@
     "openingUnit": "qarshii",
     "openingHint": "Liqii barataan galmee duraanii keessatti qabu. Yoo hin jirre duwwaa dhiisi.",
     "errorOpeningAmount": "Liqii duraa: hanga 0 ol fi hanga qarshii 1,000,000, ykn duwwaa dhiisi.",
-    "openingFailed": "Barataan galmeeffameera, garuu liqiin duraa hin olkaa'amne. Kaffaltii, Liqii duraa jalatti galchi."
+    "openingFailed": "Barataan galmeeffameera, garuu liqiin duraa hin olkaa'amne. Kaffaltii, Liqii duraa jalatti galchi.",
+    "newYearLink": "Bara barnootaa haaraa"
   },
   "fees": {
     "title": "Kaffaltii",
@@ -519,5 +520,34 @@
     "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali.",
     "onceHint": "Barataan tokko bara barnootaa tokkotti liqii duraa tokko qofa qabaachuu danda'a. Osoo hin olkaa'in dura hanga isaa mirkaneessi.",
     "unit": "qarshii"
+  },
+  "newYear": {
+    "title": "Bara barnootaa haaraa",
+    "back": "Gara barattootaatti deebi'i",
+    "intro": "Kutaalee hunda tarkaanfii tokkoon gara bara barnootaa itti aanutti ceesisi. Kutaan tokkoon tokkoon gara kutaa ati filattuu deema; barattoonni irra deddeebi'an kutaa isaanii keessa turu, kanneen gadhiisan tarree irraa ni ba'u. Kaffaltii, qabxii fi argama bara duraa akkuma jirutti hafa.",
+    "fromTo": "{from} irraa gara {to}",
+    "classes": "Kutaan tokkoon tokkoon eessa deema",
+    "goesTo": "{name} gara",
+    "finishes": "Barnoota xumura",
+    "backward": "Kun gara kutaa walfakkaataa ykn gadi aanaatti deema. Mirkaneessi.",
+    "students": "{count, plural, one {barataa #} other {barattoota #}}",
+    "exceptions": "Barattoota irra deddeebi'an ykn gadhiisan",
+    "exceptionsHint": "Muraasa irra deddeebi'an ykn gadhiisan filachuuf kutaa bani. Kanneen biroo hundi kutaa waliin ce'u.",
+    "moves": "Ce'a",
+    "repeats": "Irra deddeebi'a",
+    "leaves": "Gadhiiseera",
+    "summary": "{moving} ni ce'u, {graduating} ni xumuru, {repeating} irra deddeebi'u, {leaving} gadhiisaniiru",
+    "confirm": "Kutaalee fi barattoota irra deddeebi'an ykn gadhiisan mirkaneesseera.",
+    "run": "Gara bara haaraatti ceesisi",
+    "running": "Ceesisaa jira…",
+    "done": "Xumurameera: {promoted} ol ce'aniiru, {repeated} irra deddeebi'u, {graduated} xumuraniiru, {left} gadhiisaniiru.",
+    "doneAlready": "{count, plural, one {Barataan # duraanuu bara haaraa keessa waan tureef darbameera.} other {Barattoonni # duraanuu bara haaraa keessa waan turaniif darbamaniiru.}}",
+    "doneNotMoved": "{count, plural, one {Barataan # hin ceene: kutaan isaa bakka itti deemu hin qabu.} other {Barattoonni # hin ceene: kutaan isaanii bakka itti deemu hin qabu.}}",
+    "noStudents": "Bara {year} keessa barataan ammaaf hin jiru.",
+    "errorRole": "Kana kan danda'u abbaa qabeenyaa ykn hoogganaa qofa.",
+    "errorInput": "Unka keessatti wanti sirrii hin taane jira. Fuula irra deebi'ii fe'iitii yaali.",
+    "errorClass": "Kutaan tokko hin argamne ykn hojiirra hin jiru. Fuula irra deebi'ii fe'iitii kutaalee mirkaneessi.",
+    "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali.",
+    "yearLabel": "Kan irraa ce'u"
   }
 }

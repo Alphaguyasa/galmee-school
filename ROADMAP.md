@@ -60,7 +60,7 @@
 - [x] Offline queue for fee payment with client_ref
 - [x] Report-card-ready Telegram batch
 - [x] Teacher role: restrict mark entry to own subjects (with audit log)
-- [ ] Academic-year roll-over (promote classes, close year)
+- [x] Academic-year roll-over: one screen moves every class to the class chosen for next year (suggested from the grades), marks who repeats or left, finishing classes leave as graduated; running it again skips students already moved
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
 - [x] Balances from before: when a school moves over mid-year, the owner or a manager enters what each student already owed, class by class or with the new student; it becomes a normal fee with a receipt and shows on the class's unpaid list
