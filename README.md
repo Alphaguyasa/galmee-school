@@ -43,8 +43,9 @@ npm run dev                  # http://localhost:3000
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL | `.env.local`, and the hosting project's settings |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The project's publishable (public) key | same |
+| `SENTRY_DSN` | Optional, server only. Sends server errors (`src/instrumentation.ts`) and screens that crash in the browser (`src/actions/errors.ts`, signed-in users only, rate-limited) to Sentry: error, stack and route pattern only, never cookies, query strings or form data. Unset means nothing is sent | the hosting project's settings |
 
-Nothing else goes in the app's environment. Server-only secrets (SMS and Telegram tokens, payment keys) are set as Supabase secrets.
+Nothing else goes in the app's environment. Server-only secrets of the platform (SMS and Telegram tokens, payment keys) are set as Supabase secrets.
 
 ### Database
 
