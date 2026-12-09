@@ -24,6 +24,18 @@ export const hasProfile = cache(async (userId: string): Promise<boolean> => {
   return Boolean(data);
 });
 
+/**
+ * For route handlers that answer with a status instead of redirecting: the signed-in user's role,
+ * or null when signed out, without a profile or deactivated.
+ */
+export const getActiveRole = cache(async (): Promise<Enums<"user_role"> | null> => {
+  const userId = await getUserId();
+  if (!userId) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("role, active").eq("user_id", userId).maybeSingle();
+  return data?.active ? data.role : null;
+});
+
 /** User, profile and tenant for logged-in screens. Redirects when any is missing. */
 export const getSession = cache(async (): Promise<SessionDTO> => {
   const userId = await getUserId();

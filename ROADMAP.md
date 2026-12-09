@@ -80,7 +80,7 @@
 ## M5: Client ready
 
 - [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
-- [ ] Data import from Excel/CSV
+- [x] Data import from Excel/CSV: students (with a check of every row) and balances from before (see M2)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, only when SENTRY_DSN is set
 - [x] README: setup, env vars, deploy steps
@@ -94,4 +94,4 @@
 - [x] Cross-tenant RLS test extended to this product's tables and passing
 - [x] Playwright screenshot script for 360 px and 1280 px
 - [x] `npm audit` clean, Dependabot active (CI fails on a high or critical advisory in production dependencies)
-- [ ] Self-audit (the security guidelines section 9) recorded in the dev log
+- [x] Self-audit (the security guidelines section 9) recorded in the dev log

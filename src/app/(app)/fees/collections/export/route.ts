@@ -4,17 +4,15 @@ import { collectionWindow, toCsv } from "@/lib/collections";
 import { formatEthiopianDate, parseGregorian } from "@/lib/ethiopian-date";
 import { payMethodKey } from "@/lib/pay-method";
 import { listCollections } from "@/server/dal/fees";
-import { getUserId } from "@/server/dal/session";
-import { createClient } from "@/lib/supabase/server";
+import { getActiveRole, getUserId } from "@/server/dal/session";
 import { collectionsQuerySchema } from "@/server/validation";
 
 /** Fee receipts of today or this Ethiopian month as CSV (owner and manager only). */
 export async function GET(request: Request) {
   const userId = await getUserId();
   if (!userId) return new Response("Unauthorized", { status: 401 });
-  const supabase = await createClient();
-  const { data: profile } = await supabase.from("profiles").select("role, active").eq("user_id", userId).maybeSingle();
-  if (!profile?.active || (profile.role !== "owner" && profile.role !== "manager")) {
+  const role = await getActiveRole();
+  if (role !== "owner" && role !== "manager") {
     return new Response("Forbidden", { status: 403 });
   }
 
