@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { ArrowLeft, CircleCheck, CircleDashed } from "lucide-react";
+import { toggleDiscountRuleAction } from "@/actions/discounts";
+import { DiscountRuleForm, RefreshSiblings } from "@/components/discount-forms";
+import { StatusBadge } from "@/components/galmee/status-badge";
+import { Button } from "@/components/ui/button";
+import type { Locale } from "@/i18n/config";
+import { canManageDiscounts } from "@/lib/discounts";
+import { formatBirr } from "@/lib/money";
+import { listDiscountRules } from "@/server/dal/discounts";
+import { getSession } from "@/server/dal/session";
+
+/** Discount rules (sibling, staff child, scholarship, sponsor): owner and managers. */
+export default async function DiscountsPage() {
+  const { profile } = await getSession();
+  if (!canManageDiscounts(profile.role)) redirect("/fees");
+  const [locale, t, rules] = await Promise.all([getLocale() as Promise<Locale>, getTranslations("discounts"), listDiscountRules()]);
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:max-w-xl">
+      <Link href="/fees" className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary">
+        <ArrowLeft className="size-4" aria-hidden />
+        {t("back")}
+      </Link>
+      <div className="grid gap-1">
+        <h1 className="text-[1.5625rem] leading-tight font-bold">{t("title")}</h1>
+        <p className="text-sm text-muted-foreground">{t("intro")}</p>
+      </div>
+
+      {rules === null ? (
+        <p role="status" className="rounded-md border bg-card p-3">
+          {t("notReady")}
+        </p>
+      ) : (
+        <>
+          <section aria-labelledby="rules-title" className="grid gap-2">
+            <h2 id="rules-title" className="font-bold">
+              {t("rules")}
+            </h2>
+            {rules.length === 0 ? (
+              <p className="rounded-md border bg-card p-3 text-sm">{t("none")}</p>
+            ) : (
+              <ul className="divide-y rounded-md border bg-card">
+                {rules.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 px-3 py-3">
+                    <span className="grid min-w-0 gap-0.5">
+                      <span className="font-semibold break-words">{r.name}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {t(`kind_${r.kind}`)} · {r.pct !== null ? t("pctOff", { pct: r.pct }) : t("amountOff", { amount: formatBirr(r.amount ?? 0, locale) })} ·{" "}
+                        {t("students", { count: r.students })}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <StatusBadge tone={r.active ? "ok" : "neutral"} icon={r.active ? CircleCheck : CircleDashed}>{r.active ? t("on") : t("off")}</StatusBadge>
+                      <form action={toggleDiscountRuleAction}>
+                        <input type="hidden" name="id" value={r.id} />
+                        <input type="hidden" name="active" value={r.active ? "0" : "1"} />
+                        <Button type="submit" variant="outline" className="min-h-12" aria-label={r.active ? t("turnOffNamed", { name: r.name }) : t("turnOnNamed", { name: r.name })}>
+                          {r.active ? t("turnOff") : t("turnOn")}
+                        </Button>
+                      </form>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="siblings-title" className="grid gap-2 rounded-md border bg-card p-4">
+            <h2 id="siblings-title" className="font-bold">
+              {t("siblingsTitle")}
+            </h2>
+            <p className="text-sm">{t("siblingsWhy")}</p>
+            <RefreshSiblings />
+          </section>
+
+          <section aria-labelledby="add-title" className="grid gap-3">
+            <h2 id="add-title" className="font-bold">
+              {t("addTitle")}
+            </h2>
+            <DiscountRuleForm />
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
