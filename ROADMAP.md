@@ -64,6 +64,7 @@
 - [x] Export everything to one Excel file (owner only)
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
 - [x] Balances from before: when a school moves over mid-year, the owner or a manager enters what each student already owed, class by class or with the new student; it becomes a normal fee with a receipt and shows on the class's unpaid list
+- [x] Fee forecast (owner and managers only): expected vs paid this week, the next four weeks, and the families who may need a reminder, worked out per family from how they paid earlier fee bills; never shown to teachers or parents, never printed or sent
 
 ## M3: Notifications
 

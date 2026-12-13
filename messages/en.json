@@ -215,7 +215,8 @@
     "csvGregorian": "Recorded at (UTC)",
     "csvAmount": "Amount (birr)",
     "paymentQueued": "No network: the payment of {amount} is saved on this phone and will be sent when the internet is back. The receipt is ready after that.",
-    "openingLink": "Balances from before"
+    "openingLink": "Balances from before",
+    "forecastLink": "Forecast"
   },
   "attendance": {
     "title": "Attendance",
@@ -549,5 +550,23 @@
     "errorClass": "A class was not found or is no longer used. Reload the page and check the classes.",
     "errorSave": "Could not save. Check the connection and try again.",
     "yearLabel": "Move from"
+  },
+  "forecast": {
+    "title": "Fee forecast",
+    "back": "Back to fees",
+    "intro": "What should come in, worked out from how each family has paid before. Only the owner and managers see this.",
+    "notEnough": "The forecast starts once one fee period has been due for a week. Until then there is nothing to learn from.",
+    "thisWeek": "This week (from {date})",
+    "expected": "Expected",
+    "paid": "Paid so far",
+    "sentence": "Expected this week {expected}, paid {paid}. {count, plural, =0 {No family needs a reminder.} one {# family may need a reminder.} other {# families may need a reminder.}}",
+    "nextWeeks": "Next weeks",
+    "weekOf": "Week from",
+    "remindTitle": "{count, plural, =0 {Families who may need a reminder} other {Families who may need a reminder (#)}}",
+    "remindWhy": "Families who often paid late or in parts and still owe. A friendly call usually helps. This list is never shown to teachers or parents.",
+    "remindNone": "None right now.",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "call": "Call {name}",
+    "how": "Learned from {basis} earlier fee bills. Families: {onTime} usually on time, {usual} usual, {reminder} may need a reminder, {fresh} too new to tell."
   }
 }

@@ -215,7 +215,8 @@
     "csvGregorian": "Yeroo galmaa'e (UTC)",
     "csvAmount": "Maallaqa (qarshii)",
     "paymentQueued": "Neetworkiin hin jiru: kaffaltiin {amount} bilbila kana irratti olkaa'ameera, yeroo interneetiin deebi'u ni ergama. Nagahee isaa booda qophaa'a.",
-    "openingLink": "Liqii duraa"
+    "openingLink": "Liqii duraa",
+    "forecastLink": "Tilmaama"
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -549,5 +550,23 @@
     "errorClass": "Kutaan tokko hin argamne ykn hojiirra hin jiru. Fuula irra deebi'ii fe'iitii kutaalee mirkaneessi.",
     "errorSave": "Olkaa'uun hin danda'amne. Walqunnamtii mirkaneessiitii irra deebi'ii yaali.",
     "yearLabel": "Kan irraa ce'u"
+  },
+  "forecast": {
+    "title": "Tilmaama kaffaltii",
+    "back": "Gara kaffaltiiwwaniitti deebi'i",
+    "intro": "Akkaataa maatiin tokkoon tokkoon isaanii duraan itti kaffalan irraa kan herregame. Abbaa qabeenyaa fi hoggantoota qofatu arga.",
+    "notEnough": "Tilmaamni kan jalqabu yeroon kaffaltii tokko erga gahee torban tokko booda.",
+    "thisWeek": "Torban kana ({date} irraa)",
+    "expected": "Kan eegamu",
+    "paid": "Hanga ammaatti kan kaffalame",
+    "sentence": "Torban kana kan eegamu {expected}, kan kaffalame {paid}. {count, plural, =0 {Maatiin yaadachiisa barbaadu hin jiru.} one {Maatiin # yaadachiisa barbaada ta'a.} other {Maatiiwwan # yaadachiisa barbaadu ta'a.}}",
+    "nextWeeks": "Torbanoota itti aanan",
+    "weekOf": "Torbanni kan jalqabu",
+    "remindTitle": "{count, plural, =0 {Maatiiwwan yaadachiisa barbaadan} other {Maatiiwwan yaadachiisa barbaadan (#)}}",
+    "remindWhy": "Maatiiwwan yeroo baay'ee turanii ykn walakkaan kaffalanii ammas kan hin xumurin. Bilbila gaariin yeroo baay'ee ni gargaara. Tarreen kun barsiisotaafis ta'e maatiif hin mul'atu.",
+    "remindNone": "Amma hin jiru.",
+    "children": "{count, plural, one {Daa'ima #} other {Daa'imman #}}",
+    "call": "{name} bilbili",
+    "how": "Waraqaa kaffaltii durii {basis} irraa kan baratame. Maatiiwwan: {onTime} yeroon, {usual} giddu galeessa, {reminder} yaadachiisa barbaadan, {fresh} ammaaf haaraa."
   }
 }
