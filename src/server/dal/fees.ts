@@ -1,4 +1,6 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { toInvoiceDiscount } from "@/lib/discounts";
 import { sumMoney } from "@/lib/money";
 import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { createClient } from "@/lib/supabase/server";
@@ -113,6 +115,27 @@ export async function listClassInvoices(classId: string, periodKey: string): Pro
     remaining: Number(r.remaining),
     status: r.status,
   }));
+}
+
+export type InvoiceDiscount = { name: string; amount: number };
+
+/**
+ * The discount taken off one fee bill when it was made (snapshot on the bill), or null when there was none or
+ * while the discount columns are not in the database yet (then every bill is shown as before).
+ */
+export async function getInvoiceDiscount(invoiceId: string): Promise<InvoiceDiscount | null> {
+  // discount_amount / discount_rule_name are newer than the generated types.
+  const supabase = (await createClient()) as unknown as SupabaseClient;
+  const { data, error } = await supabase
+    .from("sc_fee_invoices")
+    .select("discount_amount, discount_rule_name")
+    .eq("id", invoiceId)
+    .maybeSingle();
+  if (error) {
+    if (error.code === "42703" || error.code === "PGRST204") return null;
+    throw new Error("Could not load the discount");
+  }
+  return toInvoiceDiscount(data as { discount_amount: number | string | null; discount_rule_name: string | null } | null);
 }
 
 export async function getInvoice(invoiceId: string): Promise<InvoiceDetailDTO | null> {

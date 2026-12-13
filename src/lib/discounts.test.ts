@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canManageDiscounts, discountErrorKey, needsNote, parseRuleInput, parseSiblingRefresh } from "./discounts";
+import { canManageDiscounts, discountErrorKey, needsNote, parseRuleInput, parseSiblingRefresh, toInvoiceDiscount } from "./discounts";
 
 describe("parseRuleInput", () => {
   it("reads a percentage or an amount as people write them", () => {
@@ -39,5 +39,14 @@ describe("helpers", () => {
     expect(parseSiblingRefresh({ added: 2, removed: 0, excluded: 1, rule: true })).toEqual({ added: 2, removed: 0, excluded: 1, rule: true });
     expect(parseSiblingRefresh({ added: -1, removed: 0, excluded: 0, rule: true })).toBeNull();
     expect(parseSiblingRefresh(null)).toBeNull();
+  });
+});
+
+describe("toInvoiceDiscount", () => {
+  it("shows a discount only when something was taken off", () => {
+    expect(toInvoiceDiscount({ discount_amount: "200.00", discount_rule_name: "Sibling" })).toEqual({ name: "Sibling", amount: 200 });
+    expect(toInvoiceDiscount({ discount_amount: 0, discount_rule_name: null })).toBeNull();
+    expect(toInvoiceDiscount({ discount_amount: null, discount_rule_name: null })).toBeNull();
+    expect(toInvoiceDiscount(null)).toBeNull();
   });
 });

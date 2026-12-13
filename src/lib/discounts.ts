@@ -80,3 +80,13 @@ export function parseSiblingRefresh(data: unknown): SiblingRefresh | null {
   if (added === null || removed === null || excluded === null || typeof d.rule !== "boolean") return null;
   return { added, removed, excluded, rule: d.rule };
 }
+
+/** A bill's discount snapshot -> what the receipt shows, or null when nothing was taken off. */
+export function toInvoiceDiscount(
+  row: { discount_amount: number | string | null; discount_rule_name: string | null } | null,
+): { name: string; amount: number } | null {
+  if (!row) return null;
+  const amount = Number(row.discount_amount ?? 0);
+  if (!(amount > 0)) return null;
+  return { name: (row.discount_rule_name ?? "").trim(), amount: Math.round(amount * 100) / 100 };
+}

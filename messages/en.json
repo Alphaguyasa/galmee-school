@@ -217,7 +217,9 @@
     "paymentQueued": "No network: the payment of {amount} is saved on this phone and will be sent when the internet is back. The receipt is ready after that.",
     "openingLink": "Balances from before",
     "forecastLink": "Forecast",
-    "discountsLink": "Discounts"
+    "discountsLink": "Discounts",
+    "receiptDiscount": "Discount ({name}):",
+    "discountUnnamed": "discount"
   },
   "attendance": {
     "title": "Attendance",

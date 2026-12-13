@@ -217,7 +217,9 @@
     "paymentQueued": "ኔትወርክ የለም፦ የ{amount} ክፍያው በዚህ ስልክ ተቀምጧል፤ ኢንተርኔት ሲመለስ ይላካል። ደረሰኙ ከዚያ በኋላ ይዘጋጃል።",
     "openingLink": "ያለፈ ቀሪ ዕዳ",
     "forecastLink": "ትንበያ",
-    "discountsLink": "ቅናሾች"
+    "discountsLink": "ቅናሾች",
+    "receiptDiscount": "ቅናሽ ({name})፦",
+    "discountUnnamed": "ቅናሽ"
   },
   "attendance": {
     "title": "የተማሪዎች መገኘት",

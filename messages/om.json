@@ -217,7 +217,9 @@
     "paymentQueued": "Neetworkiin hin jiru: kaffaltiin {amount} bilbila kana irratti olkaa'ameera, yeroo interneetiin deebi'u ni ergama. Nagahee isaa booda qophaa'a.",
     "openingLink": "Liqii duraa",
     "forecastLink": "Tilmaama",
-    "discountsLink": "Hir'isa"
+    "discountsLink": "Hir'isa",
+    "receiptDiscount": "Hir'isa ({name}):",
+    "discountUnnamed": "hir'isa"
   },
   "attendance": {
     "title": "Argamuu barattootaa",

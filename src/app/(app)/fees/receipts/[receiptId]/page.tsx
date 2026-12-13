@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
-import { getReceipt } from "@/server/dal/fees";
+import { getInvoiceDiscount, getReceipt } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -36,6 +36,7 @@ export default async function ReceiptPage({
     getLocale() as Promise<Locale>,
   ]);
   if (!receipt) notFound();
+  const discount = await getInvoiceDiscount(receipt.invoiceId);
 
   const method = METHOD_KEYS[receipt.method] ? t(METHOD_KEYS[receipt.method]) : receipt.method;
   const paid = { label: `${t("receiptPaid")} (${method})`, amount: formatBirr(receipt.amount, locale) };
@@ -64,6 +65,9 @@ export default async function ReceiptPage({
             qty: "",
             amount: formatBirr(receipt.amount, locale),
           },
+          ...(discount
+            ? [{ name: t("receiptDiscount", { name: discount.name || t("discountUnnamed") }), qty: "", amount: `−${formatBirr(discount.amount, locale)}` }]
+            : []),
         ]}
         totals={totals}
         footer={t("receiptFooter")}

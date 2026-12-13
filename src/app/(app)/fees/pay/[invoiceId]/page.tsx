@@ -9,15 +9,16 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
-import { getInvoice, listInvoiceReceipts } from "@/server/dal/fees";
+import { getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
 import { uuidParam } from "@/server/validation";
 
 export default async function PayFeePage({ params }: { params: Promise<{ invoiceId: string }> }) {
   const { invoiceId } = await params;
   if (!uuidParam.safeParse(invoiceId).success) notFound();
-  const [invoice, receipts, t, locale] = await Promise.all([
+  const [invoice, receipts, discount, t, locale] = await Promise.all([
     getInvoice(invoiceId),
     listInvoiceReceipts(invoiceId),
+    getInvoiceDiscount(invoiceId),
     getTranslations("fees"),
     getLocale() as Promise<Locale>,
   ]);
@@ -38,6 +39,12 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
         <p className="text-muted-foreground">
           {invoice.description} · {periodLabel(invoice.periodKey, locale, (n) => t("term", { n }))}
         </p>
+        {discount ? (
+          <p className="text-sm">
+            {t("receiptDiscount", { name: discount.name || t("discountUnnamed") })}{" "}
+            <span className="num">−{formatBirr(discount.amount, locale)}</span>
+          </p>
+        ) : null}
       </div>
       {paid ? (
         <StatusBadge tone="ok" icon={CircleCheck} className="justify-self-start">
