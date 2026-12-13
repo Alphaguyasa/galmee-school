@@ -630,6 +630,25 @@
     "errorValue": "Write a percentage from 1 to 100, or an amount in birr.",
     "errorPriority": "Priority is a number from 0 to 1000.",
     "errorNotFound": "This rule is no longer there. Reload the page.",
-    "errorSave": "Could not save. Check the connection and try again."
+    "errorSave": "Could not save. Check the connection and try again.",
+    "holdersTitle": "{count, plural, =0 {Students with a discount} other {Students with a discount (#)}}",
+    "holdersNone": "No student has a discount yet.",
+    "sourceAuto": "found automatically",
+    "sourceManual": "given by hand",
+    "remove": "Take away",
+    "removeNamed": "Take the discount away from {name}",
+    "giveTitle": "Give a student a discount",
+    "student": "Student",
+    "pickStudent": "Choose a student",
+    "rule": "Discount",
+    "noteRequired": "Note (who pays, which office): required",
+    "noteOptional": "Note (optional)",
+    "give": "Give discount",
+    "assigned": "Discount given. It comes off the next fee bills.",
+    "errorPick": "Choose a student and a discount.",
+    "errorNote": "Write who pays for this scholarship or sponsor.",
+    "errorAlready": "This student already has this discount.",
+    "errorStudent": "This student is not active in the school.",
+    "errorSiblingAuto": "Brothers and sisters are found automatically."
   }
 }

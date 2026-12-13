@@ -65,6 +65,10 @@ export function discountErrorKey(message: string | undefined): string {
   if (m.includes("bad_name")) return "errorName";
   if (m.includes("bad_value") || m.includes("bad_kind")) return "errorValue";
   if (m.includes("rule_not_found")) return "errorNotFound";
+  if (m.includes("note_required")) return "errorNote";
+  if (m.includes("already_assigned")) return "errorAlready";
+  if (m.includes("student_not_found")) return "errorStudent";
+  if (m.includes("sibling_is_automatic")) return "errorSiblingAuto";
   return "errorSave";
 }
 

@@ -2,14 +2,15 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft, CircleCheck, CircleDashed } from "lucide-react";
-import { toggleDiscountRuleAction } from "@/actions/discounts";
-import { DiscountRuleForm, RefreshSiblings } from "@/components/discount-forms";
+import { removeDiscountAction, toggleDiscountRuleAction } from "@/actions/discounts";
+import { AssignDiscountForm, DiscountRuleForm, RefreshSiblings } from "@/components/discount-forms";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { canManageDiscounts } from "@/lib/discounts";
+import { canManageDiscounts, needsNote } from "@/lib/discounts";
+import { currentSchoolYear } from "@/lib/school-year";
 import { formatBirr } from "@/lib/money";
-import { listDiscountRules } from "@/server/dal/discounts";
+import { listDiscountHolders, listDiscountRules, listStudentOptions } from "@/server/dal/discounts";
 import { getSession } from "@/server/dal/session";
 
 /** Discount rules (sibling, staff child, scholarship, sponsor): owner and managers. */
@@ -17,6 +18,9 @@ export default async function DiscountsPage() {
   const { profile } = await getSession();
   if (!canManageDiscounts(profile.role)) redirect("/fees");
   const [locale, t, rules] = await Promise.all([getLocale() as Promise<Locale>, getTranslations("discounts"), listDiscountRules()]);
+  const students = rules === null ? [] : await listStudentOptions(currentSchoolYear());
+  const holders = rules === null ? [] : await listDiscountHolders(students, rules);
+  const manualRules = (rules ?? []).filter((r) => r.active && r.kind !== "sibling").map((r) => ({ id: r.id, name: r.name, needsNote: needsNote(r.kind) }));
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:max-w-xl">
@@ -75,6 +79,47 @@ export default async function DiscountsPage() {
             <p className="text-sm">{t("siblingsWhy")}</p>
             <RefreshSiblings />
           </section>
+
+          <section aria-labelledby="holders-title" className="grid gap-2">
+            <h2 id="holders-title" className="font-bold">
+              {t("holdersTitle", { count: holders.length })}
+            </h2>
+            {holders.length === 0 ? (
+              <p className="rounded-md border bg-card p-3 text-sm">{t("holdersNone")}</p>
+            ) : (
+              <ul className="divide-y rounded-md border bg-card">
+                {holders.map((h) => (
+                  <li key={h.id} className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
+                    <span className="grid min-w-0 gap-0.5">
+                      <span className="font-semibold break-words">{h.studentName}</span>
+                      <span className="text-sm text-muted-foreground break-words">
+                        {h.classLabel} · {h.ruleName} · {h.source === "auto_sibling" ? t("sourceAuto") : t("sourceManual")}
+                        {h.note ? ` · ${h.note}` : ""}
+                      </span>
+                    </span>
+                    <form action={removeDiscountAction}>
+                      <input type="hidden" name="id" value={h.id} />
+                      <Button type="submit" variant="outline" className="min-h-12" aria-label={t("removeNamed", { name: h.studentName })}>
+                        {t("remove")}
+                      </Button>
+                    </form>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {manualRules.length > 0 && students.length > 0 ? (
+            <section aria-labelledby="give-title" className="grid gap-3">
+              <h2 id="give-title" className="font-bold">
+                {t("giveTitle")}
+              </h2>
+              <AssignDiscountForm
+                students={students.map(({ id, name, classLabel }) => ({ id, name, classLabel }))}
+                rules={manualRules}
+              />
+            </section>
+          ) : null}
 
           <section aria-labelledby="add-title" className="grid gap-3">
             <h2 id="add-title" className="font-bold">

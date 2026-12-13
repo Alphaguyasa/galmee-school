@@ -630,6 +630,25 @@
     "errorValue": "Dhibbeentaa 1 hanga 100 ykn hanga birrii barreessi.",
     "errorPriority": "Dursi lakkoofsa 0 hanga 1000 ti.",
     "errorNotFound": "Seerri kun hin jiru. Fuula irra deebi'ii bani.",
-    "errorSave": "Hin olkaa'amne. Walqunnamtii ilaalii irra deebi'ii yaali."
+    "errorSave": "Hin olkaa'amne. Walqunnamtii ilaalii irra deebi'ii yaali.",
+    "holdersTitle": "{count, plural, =0 {Barattoota hir'isa qaban} other {Barattoota hir'isa qaban (#)}}",
+    "holdersNone": "Ammaaf barataan hir'isa qabu hin jiru.",
+    "sourceAuto": "ofiin kan argame",
+    "sourceManual": "harkaan kan kenname",
+    "remove": "Hir'isa fudhu",
+    "removeNamed": "Hir'isa {name} irraa fudhu",
+    "giveTitle": "Barataaf hir'isa kenni",
+    "student": "Barataa",
+    "pickStudent": "Barataa filadhu",
+    "rule": "Hir'isa",
+    "noteRequired": "Yaadannoo (eenyu kaffala, waajjira kam): dirqama",
+    "noteOptional": "Yaadannoo (yoo barbaachise)",
+    "give": "Hir'isa kenni",
+    "assigned": "Hir'isni kennameera. Waraqaa kaffaltii itti aanu irraa hir'ata.",
+    "errorPick": "Barataa fi hir'isa filadhu.",
+    "errorNote": "Deeggarsa barumsaa ykn sponsara kanaaf eenyu akka kaffalu barreessi.",
+    "errorAlready": "Barataan kun hir'isa kana qaba.",
+    "errorStudent": "Barataan kun mana barumsaa keessatti hin jiru.",
+    "errorSiblingAuto": "Obbolootni ofiin argamu."
   }
 }

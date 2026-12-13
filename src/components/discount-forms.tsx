@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
-import { refreshSiblingsAction, saveDiscountRuleAction } from "@/actions/discounts";
+import { assignDiscountAction, refreshSiblingsAction, saveDiscountRuleAction } from "@/actions/discounts";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,6 +77,62 @@ export function RefreshSiblings() {
         {t("refresh")}
       </Button>
       <FormFeedback state={state} t={t} />
+    </form>
+  );
+}
+
+/** Give one student a discount by hand. Brothers-and-sisters rules are not offered: they are found automatically. */
+export function AssignDiscountForm({
+  students,
+  rules,
+}: {
+  students: { id: string; name: string; classLabel: string }[];
+  rules: { id: string; name: string; needsNote: boolean }[];
+}) {
+  const t = useTranslations("discounts");
+  const [state, action, pending] = useActionState(assignDiscountAction, undefined);
+  const [rule, setRule] = useState(rules[0]?.id ?? "");
+  const noteNeeded = rules.find((r) => r.id === rule)?.needsNote ?? false;
+  const classes = [...new Set(students.map((s) => s.classLabel))];
+  return (
+    <form action={action} className="grid gap-4">
+      <div className="grid gap-2">
+        <Label htmlFor="give-student">{t("student")}</Label>
+        <Select id="give-student" name="student" required defaultValue="">
+          <option value="" disabled>
+            {t("pickStudent")}
+          </option>
+          {classes.map((c) => (
+            <optgroup key={c} label={c}>
+              {students
+                .filter((s) => s.classLabel === c)
+                .map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </Select>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="give-rule">{t("rule")}</Label>
+        <Select id="give-rule" name="rule" required value={rule} onChange={(e) => setRule(e.target.value)}>
+          {rules.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="give-note">{noteNeeded ? t("noteRequired") : t("noteOptional")}</Label>
+        <Input id="give-note" name="note" maxLength={200} required={noteNeeded} autoComplete="off" />
+      </div>
+      <FormFeedback state={state} t={t} />
+      <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
+        {t("give")}
+      </Button>
     </form>
   );
 }

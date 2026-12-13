@@ -630,6 +630,25 @@
     "errorValue": "ከ1 እስከ 100 መቶኛ ወይም የብር መጠን ይጻፉ።",
     "errorPriority": "ቅድሚያ ከ0 እስከ 1000 ያለ ቁጥር ነው።",
     "errorNotFound": "ይህ ደንብ የለም። ገጹን እንደገና ይክፈቱ።",
-    "errorSave": "አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።"
+    "errorSave": "አልተቀመጠም። ግንኙነቱን አረጋግጠው እንደገና ይሞክሩ።",
+    "holdersTitle": "{count, plural, =0 {ቅናሽ ያላቸው ተማሪዎች} other {ቅናሽ ያላቸው ተማሪዎች (#)}}",
+    "holdersNone": "እስካሁን ቅናሽ ያለው ተማሪ የለም።",
+    "sourceAuto": "በራሱ የተገኘ",
+    "sourceManual": "በእጅ የተሰጠ",
+    "remove": "ቅናሹን አንሳ",
+    "removeNamed": "ከ{name} ቅናሹን አንሳ",
+    "giveTitle": "ለተማሪ ቅናሽ ይስጡ",
+    "student": "ተማሪ",
+    "pickStudent": "ተማሪ ይምረጡ",
+    "rule": "ቅናሽ",
+    "noteRequired": "ማስታወሻ (ማን ይከፍላል፣ የትኛው ቢሮ)፦ ግዴታ",
+    "noteOptional": "ማስታወሻ (ካስፈለገ)",
+    "give": "ቅናሽ ስጥ",
+    "assigned": "ቅናሹ ተሰጥቷል። ከሚቀጥሉት የክፍያ ደረሰኞች ይቀነሳል።",
+    "errorPick": "ተማሪና ቅናሽ ይምረጡ።",
+    "errorNote": "ለዚህ ነፃ ትምህርት ወይም ስፖንሰር ማን እንደሚከፍል ይጻፉ።",
+    "errorAlready": "ይህ ተማሪ ይህ ቅናሽ አለው።",
+    "errorStudent": "ይህ ተማሪ በትምህርት ቤቱ ንቁ አይደለም።",
+    "errorSiblingAuto": "ወንድም/እህት በራሱ ይገኛል።"
   }
 }

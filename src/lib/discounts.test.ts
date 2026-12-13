@@ -34,6 +34,8 @@ describe("helpers", () => {
     expect(discountErrorKey("forbidden")).toBe("errorRole");
     expect(discountErrorKey("bad_value")).toBe("errorValue");
     expect(discountErrorKey("something else")).toBe("errorSave");
+    expect(discountErrorKey("note_required")).toBe("errorNote");
+    expect(discountErrorKey("already_assigned")).toBe("errorAlready");
   });
   it("reads the sibling refresh answer", () => {
     expect(parseSiblingRefresh({ added: 2, removed: 0, excluded: 1, rule: true })).toEqual({ added: 2, removed: 0, excluded: 1, rule: true });
