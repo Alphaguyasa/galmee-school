@@ -10,7 +10,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
   useReportError(error);
   return (
     <div role="alert" className="grid max-w-md gap-3">
-      <p>{t("load")}</p>
+      <h1 className="text-lg font-bold">{t("load")}</h1>
       <Button onClick={reset}>{tCommon("retry")}</Button>
     </div>
   );

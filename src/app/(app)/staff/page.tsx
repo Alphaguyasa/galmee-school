@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { StaffScreen } from "@/components/staff/staff-screen";
+import { staffStrings } from "@/lib/galmee/staff";
 import { getSession } from "@/server/dal/session";
 import { getStaffOverview } from "@/server/dal/staff";
 
@@ -10,13 +11,17 @@ export default async function StaffPage() {
   const [{ members, invites }, locale] = await Promise.all([getStaffOverview(), getLocale()]);
 
   return (
-    <StaffScreen
-      lang={locale}
-      business={session.tenant.name}
-      myRole={session.profile.role}
-      myUserId={session.userId}
-      members={members}
-      invites={invites}
-    />
+    <>
+      {/* The shared staff list titles itself with an h2; the page's own title is for screen readers. */}
+      <h1 className="sr-only">{staffStrings(locale).title}</h1>
+      <StaffScreen
+        lang={locale}
+        business={session.tenant.name}
+        myRole={session.profile.role}
+        myUserId={session.userId}
+        members={members}
+        invites={invites}
+      />
+    </>
   );
 }
