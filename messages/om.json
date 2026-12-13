@@ -568,5 +568,18 @@
     "children": "{count, plural, one {Daa'ima #} other {Daa'imman #}}",
     "call": "{name} bilbili",
     "how": "Waraqaa kaffaltii durii {basis} irraa kan baratame. Maatiiwwan: {onTime} yeroon, {usual} giddu galeessa, {reminder} yaadachiisa barbaadan, {fresh} ammaaf haaraa."
+  },
+  "demo": {
+    "title": "Mana barumsaa agarsiisaa",
+    "body": "Daawwannaa dura, agarsiisa kana jalqabatti deebisi: kutaalee 6, barattoota 120 maatii 100 irraa, kaffaltii bara kanaa nagahee waliin (ji'oota boodaa keessa kan hin kaffalle baay'ata), qabxii semisteera jalqabaa fi argama torban lamaa. Wanti sana booda galfame hundi ni haqama.",
+    "start": "Agarsiisa irra deebi'ii jalqabi",
+    "ask": "Wanti mana barumsaa agarsiisaa kana keessa jiru hundi haqamee fakkeenyi irra deebi'ee haa fe'amu?",
+    "confirm": "Eeyyee, amma jalqabi",
+    "cancel": "Dhiisi",
+    "working": "Deebi'aa jira…",
+    "done": "Manni barumsaa agarsiisaa jalqabatti deebi'eera.",
+    "error_not_ready": "Kun ammaaf hin banamne.",
+    "error_not_allowed": "Abbaan mana barumsaa agarsiisaa qofatu irra deebi'ee jalqabuu danda'a.",
+    "error_failed": "Hin milkoofne. Walqunnamtii ilaalii irra deebi'ii yaali."
   }
 }

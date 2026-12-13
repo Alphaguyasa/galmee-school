@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CalendarDays, CircleAlert, ChevronRight, Download, Users } from "lucide-react";
+import { DemoReset } from "@/components/demo-reset";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { attendanceBoard, isSchoolDay, pastCheckTime } from "@/lib/attendance-board";
+import { canResetDemo } from "@/lib/demo";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { currentPeriodKey } from "@/lib/fee-period";
 import { formatBirr, sumMoney } from "@/lib/money";
@@ -13,9 +15,9 @@ import { getSession } from "@/server/dal/session";
 import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
 import { cn } from "@/lib/utils";
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const year = currentSchoolYear();
-  const [{ profile }, counts, unpaidRows, t, tCommon, tExport, locale] = await Promise.all([
+  const [{ profile, tenant }, counts, unpaidRows, t, tCommon, tExport, locale] = await Promise.all([
     getSession(),
     registerCounts(year),
     listUnpaidByClass(year),
@@ -24,6 +26,9 @@ export default async function HomePage() {
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
+  const demo = canResetDemo(tenant.name, profile.role);
+  const tDemo = demo ? await getTranslations("demo") : null;
+  const demoDone = demo && (await searchParams).demo === "reset";
 
   // Director's morning check: classes that have not taken attendance yet (school days only).
   const today = addisToday();
@@ -139,6 +144,16 @@ export default async function HomePage() {
             {tExport("button")}
           </a>
         </section>
+      ) : null}
+      {demo ? (
+        <div className="grid gap-3 md:max-w-md">
+          {demoDone && tDemo ? (
+            <p role="status" className="rounded-md border bg-card p-3">
+              {tDemo("done")}
+            </p>
+          ) : null}
+          <DemoReset />
+        </div>
       ) : null}
     </div>
   );

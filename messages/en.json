@@ -568,5 +568,18 @@
     "children": "{count, plural, one {# child} other {# children}}",
     "call": "Call {name}",
     "how": "Learned from {basis} earlier fee bills. Families: {onTime} usually on time, {usual} usual, {reminder} may need a reminder, {fresh} too new to tell."
+  },
+  "demo": {
+    "title": "Demo school",
+    "body": "Before a visit, put this demo back to its start: 6 classes, 120 students in 100 families, this year's fees with payments and receipts (later months less paid), first-term marks and two weeks of attendance. Everything typed in it since is removed.",
+    "start": "Reset the demo",
+    "ask": "Remove everything in this demo school and load the sample school again?",
+    "confirm": "Yes, reset now",
+    "cancel": "Cancel",
+    "working": "Resetting…",
+    "done": "The demo school is back to its start.",
+    "error_not_ready": "Reset is not switched on yet.",
+    "error_not_allowed": "Only the owner of the demo school can reset it.",
+    "error_failed": "Could not reset. Check the connection and try again."
   }
 }
