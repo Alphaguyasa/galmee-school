@@ -419,3 +419,43 @@ export async function getStudentProfile(studentId: string, since: string): Promi
     attendance: attendance.data,
   };
 }
+
+export type AbsenceStudentDTO = {
+  enrollmentId: string;
+  studentId: string;
+  fullName: string;
+  classLabel: string;
+  guardianName: string | null;
+  guardianPhone: string | null;
+};
+
+/** Attendance marks of this school year since `since`, with the students they belong to (active this year). */
+export async function attendanceSince(year: number, since: string): Promise<{
+  marks: { enrollmentId: string; day: string; status: string }[];
+  students: Map<string, AbsenceStudentDTO>;
+  capped: boolean;
+}> {
+  const supabase = await createClient();
+  const CAP = 20_000;
+  const [marks, reg] = await Promise.all([
+    supabase.from("sc_attendance").select("enrollment_id, day, status").gte("day", since).order("day", { ascending: false }).limit(CAP),
+    supabase
+      .from("sc_student_register")
+      .select("enrollment_id, student_id, full_name, grade, section, guardian_name, guardian_phone")
+      .eq("academic_year", year)
+      .eq("status", "active")
+      .limit(5000),
+  ]);
+  if (marks.error || reg.error) throw new Error("Could not load attendance");
+  const students = new Map(
+    reg.data.map((r) => [
+      r.enrollment_id,
+      { enrollmentId: r.enrollment_id, studentId: r.student_id, fullName: r.full_name, classLabel: `${r.grade} ${r.section}`, guardianName: r.guardian_name, guardianPhone: r.guardian_phone },
+    ]),
+  );
+  return {
+    marks: marks.data.filter((m) => students.has(m.enrollment_id)).map((m) => ({ enrollmentId: m.enrollment_id, day: m.day, status: m.status })),
+    students,
+    capped: marks.data.length >= CAP,
+  };
+}

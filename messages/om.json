@@ -674,5 +674,18 @@
     "noAttendance": "Guyyoota 30 darban argamni hin galmoofne.",
     "attendanceLine": "Guyyaa {marked} galmaa'e: {present} argame, {absent} hafe, {late} turee dhufe",
     "lastAbsent": "Yeroo dhumaaf kan hafe: {date}"
+  },
+  "followUp": {
+    "back": "Argamuu",
+    "title": "Hafuu hordofamuu qabu",
+    "intro": "Barattoota guyyoota galmaa'an dhumaa lama ykn isaa ol hafan, ykn torban lamaan darban si'a sadii fi isaa ol hafan. Osoo barnoota hin dhiisin maatii bilbili.",
+    "empty": "Kan hordofamu hin jiru: torban lamaan darban barataan guyyaa lama walitti aansee ykn si'a sadii hafe hin jiru.",
+    "noParent": "Maatiin hin galmoofne",
+    "away": "{count, plural, other {Guyyoota galmaa'an dhumaa # hafe}}",
+    "often": "Guyyoota galmaa'an {marked} keessaa {absent} hafe",
+    "last": "Yeroo dhumaaf kan hafe: {date}",
+    "call": "{name} bilbili",
+    "capped": "Galmee argamuu dhumaa 20000 qofatu dubbifame.",
+    "link": "Hafuu hordofamuu qabu"
   }
 }

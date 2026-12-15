@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, UserSearch } from "lucide-react";
 import { AttendanceForm } from "@/components/attendance-form";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -23,6 +23,7 @@ export default async function AttendancePage({
     getTranslations("attendance"),
     getLocale() as Promise<Locale>,
   ]);
+  const tf = await getTranslations("followUp");
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const register = selected ? await listRegister({ year: currentSchoolYear(), classId: selected.id }) : [];
   const saved = await listAttendance(day, register.map((r) => r.enrollmentId));
@@ -36,6 +37,10 @@ export default async function AttendancePage({
   return (
     <div className="grid gap-4">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <Link href="/attendance/follow-up" className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+        <UserSearch className="size-4" aria-hidden />
+        {tf("link")}
+      </Link>
 
       {!selected ? (
         <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("noClasses")}</p>

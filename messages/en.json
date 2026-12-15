@@ -674,5 +674,18 @@
     "noAttendance": "No attendance marked in the last 30 days.",
     "attendanceLine": "{marked} days marked: {present} present, {absent} absent, {late} late",
     "lastAbsent": "Last absent: {date}"
+  },
+  "followUp": {
+    "back": "Attendance",
+    "title": "Absences to follow up",
+    "intro": "Students away on each of the last two or more days marked, or absent three times or more in the last two weeks. Call the parent before it becomes a dropout.",
+    "empty": "Nobody to follow up: no student was away two days running or three times in the last two weeks.",
+    "noParent": "No parent recorded",
+    "away": "{count, plural, other {Away the last # days marked}}",
+    "often": "Absent {absent} of {marked} days marked",
+    "last": "Last absent: {date}",
+    "call": "Call {name}",
+    "capped": "Only the latest 20000 attendance marks were read.",
+    "link": "Absences to follow up"
   }
 }
