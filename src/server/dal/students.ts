@@ -338,6 +338,7 @@ export type StudentProfileDTO = {
   classLabel: string;
   rollNo: number | null;
   status: string;
+  guardianId: string | null;
   guardianName: string | null;
   guardianPhone: string | null;
   siblings: { studentId: string; fullName: string; classLabel: string }[];
@@ -402,6 +403,7 @@ export async function getStudentProfile(studentId: string, since: string): Promi
     classLabel: `${r.grade} ${r.section}`,
     rollNo: r.roll_no,
     status: r.status,
+    guardianId: r.guardian_id,
     guardianName: r.guardian_name,
     guardianPhone: r.guardian_phone,
     siblings: siblings.data.map((s) => ({ studentId: s.student_id, fullName: s.full_name, classLabel: `${s.grade} ${s.section}` })),
@@ -457,5 +459,50 @@ export async function attendanceSince(year: number, since: string): Promise<{
     marks: marks.data.filter((m) => students.has(m.enrollment_id)).map((m) => ({ enrollmentId: m.enrollment_id, day: m.day, status: m.status })),
     students,
     capped: marks.data.length >= CAP,
+  };
+}
+
+export type FamilyStatementDTO = {
+  guardianName: string | null;
+  guardianPhone: string | null;
+  children: {
+    studentId: string;
+    fullName: string;
+    classLabel: string;
+    bills: { invoiceId: string; periodKey: string; description: string; amount: number; remaining: number; dueDate: string | null }[];
+  }[];
+};
+
+/** Every child of one parent this school year with their unpaid fee bills, for a printed family statement. */
+export async function getFamilyStatement(guardianId: string, year: number): Promise<FamilyStatementDTO | null> {
+  const supabase = await createClient();
+  const { data: kids, error } = await supabase
+    .from("sc_student_register")
+    .select("student_id, full_name, grade, section, guardian_name, guardian_phone, sort_order")
+    .eq("guardian_id", guardianId)
+    .eq("academic_year", year)
+    .order("sort_order")
+    .limit(20);
+  if (error) throw new Error("Could not load the family");
+  if (kids.length === 0) return null;
+  const { data: bills, error: billsError } = await supabase
+    .from("sc_invoice_register")
+    .select("invoice_id, student_id, period_key, description, amount, remaining, due_date")
+    .in("student_id", kids.map((k) => k.student_id))
+    .gt("remaining", 0)
+    .order("period_key")
+    .limit(200);
+  if (billsError) throw new Error("Could not load the family");
+  return {
+    guardianName: kids[0].guardian_name,
+    guardianPhone: kids[0].guardian_phone,
+    children: kids.map((k) => ({
+      studentId: k.student_id,
+      fullName: k.full_name,
+      classLabel: `${k.grade} ${k.section}`,
+      bills: bills
+        .filter((b) => b.student_id === k.student_id)
+        .map((b) => ({ invoiceId: b.invoice_id, periodKey: b.period_key, description: b.description, amount: Number(b.amount), remaining: Number(b.remaining), dueDate: b.due_date })),
+    })),
   };
 }

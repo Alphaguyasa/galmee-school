@@ -18,10 +18,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   if (!uuidParam.safeParse(id).success) notFound();
   const today = addisToday();
   const since = shiftDay(today, -30);
-  const [s, t, tf, locale] = await Promise.all([
+  const [s, t, tf, tfam, locale] = await Promise.all([
     getStudentProfile(id, since),
     getTranslations("student"),
     getTranslations("fees"),
+    getTranslations("family"),
     getLocale() as Promise<Locale>,
   ]);
   if (!s) notFound();
@@ -61,6 +62,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             <Phone className="size-4" aria-hidden />
             {s.guardianPhone}
           </a>
+        ) : null}
+        {s.guardianId ? (
+          <Link href={`/students/family/${s.guardianId}`} className="text-sm font-semibold text-primary underline underline-offset-4">
+            {tfam("link")}
+          </Link>
         ) : null}
         {s.siblings.length > 0 ? (
           <p className="text-sm">

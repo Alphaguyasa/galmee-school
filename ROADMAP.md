@@ -30,6 +30,7 @@
 - [x] Parent contact list
 - [x] Student page (tap a name in the register): class, roll and ID, parent with a call link, brothers and sisters in the school, every fee bill with what is left (opens the pay screen), latest receipts, and attendance of the last 30 days
 - [x] Absences to follow up (Attendance → Absences to follow up): students away on the last two or more days marked, or absent three times in two weeks, still-away first, with a call button for the parent
+- [x] Family fee statement (from the student page): every child of one parent this year with their unpaid bills, past-due marked, and the total, ready to print and hand over
 - [x] Migration: sc_students
 - [x] Migration: sc_guardians
 - [x] Migration: sc_classes

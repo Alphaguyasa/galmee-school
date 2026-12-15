@@ -687,5 +687,16 @@
     "call": "{name} bilbili",
     "capped": "Galmee argamuu dhumaa 20000 qofatu dubbifame.",
     "link": "Hafuu hordofamuu qabu"
+  },
+  "family": {
+    "title": "Ibsa kaffaltii maatii",
+    "print": "Maxxansi",
+    "noParent": "Maatiin hin galmoofne",
+    "asOf": "Hanga {date}",
+    "nothingOwed": "Kan hin kaffalamne hin jiru",
+    "overdue": "yeroon darbe",
+    "total": "Waliigala kan hin kaffalamne",
+    "footer": "Maaloo waajjira mana barumsaatti kaffalaa; nagahee keessan qabadhaa.",
+    "link": "Ibsa maatii"
   }
 }

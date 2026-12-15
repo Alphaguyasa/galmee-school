@@ -687,5 +687,16 @@
     "call": "Call {name}",
     "capped": "Only the latest 20000 attendance marks were read.",
     "link": "Absences to follow up"
+  },
+  "family": {
+    "title": "Family fee statement",
+    "print": "Print",
+    "noParent": "Parent not recorded",
+    "asOf": "As of {date}",
+    "nothingOwed": "Nothing owed",
+    "overdue": "past due",
+    "total": "Total owed",
+    "footer": "Please pay at the school office and keep your receipt.",
+    "link": "Family statement"
   }
 }
