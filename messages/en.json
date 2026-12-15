@@ -650,5 +650,29 @@
     "errorAlready": "This student already has this discount.",
     "errorStudent": "This student is not active in the school.",
     "errorSiblingAuto": "Brothers and sisters are found automatically."
+  },
+  "student": {
+    "roll": "No. {n}",
+    "number": "ID {no}",
+    "status": {
+      "left": "Left",
+      "graduated": "Graduated"
+    },
+    "parent": "Parent or guardian",
+    "noParent": "No parent recorded",
+    "siblings": "Brothers and sisters here:",
+    "feesHeading": "Fees",
+    "owed": "Still owed",
+    "overdue": "{count, plural, one {# bill past its due date} other {# bills past their due date}}",
+    "paid": "Paid",
+    "ofBilled": "of {total} billed",
+    "noBills": "No fee bills yet.",
+    "left": "{amount} left of {total}",
+    "receipts": "Latest receipts",
+    "receiptNo": "Receipt {no}",
+    "attendanceHeading": "Attendance, last 30 days",
+    "noAttendance": "No attendance marked in the last 30 days.",
+    "attendanceLine": "{marked} days marked: {present} present, {absent} absent, {late} late",
+    "lastAbsent": "Last absent: {date}"
   }
 }

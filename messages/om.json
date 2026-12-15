@@ -650,5 +650,29 @@
     "errorAlready": "Barataan kun hir'isa kana qaba.",
     "errorStudent": "Barataan kun mana barumsaa keessatti hin jiru.",
     "errorSiblingAuto": "Obbolootni ofiin argamu."
+  },
+  "student": {
+    "roll": "Lak. {n}",
+    "number": "Eenyummaa {no}",
+    "status": {
+      "left": "Ba'eera",
+      "graduated": "Eebbifameera"
+    },
+    "parent": "Maatii ykn guddisaa",
+    "noParent": "Maatiin hin galmoofne",
+    "siblings": "Obboloota asii:",
+    "feesHeading": "Kaffaltii",
+    "owed": "Kan hin kaffalamne",
+    "overdue": "{count, plural, one {Herrega # guyyaan isaa darbe} other {Herregoota # guyyaan isaanii darbe}}",
+    "paid": "Kan kaffalame",
+    "ofBilled": "{total} gaafatame keessaa",
+    "noBills": "Ammaaf herregni kaffaltii hin jiru.",
+    "left": "{total} keessaa {amount} hafe",
+    "receipts": "Nagahee dhihoo",
+    "receiptNo": "Nagahee {no}",
+    "attendanceHeading": "Argamuu, guyyoota 30 darban",
+    "noAttendance": "Guyyoota 30 darban argamni hin galmoofne.",
+    "attendanceLine": "Guyyaa {marked} galmaa'e: {present} argame, {absent} hafe, {late} turee dhufe",
+    "lastAbsent": "Yeroo dhumaaf kan hafe: {date}"
   }
 }

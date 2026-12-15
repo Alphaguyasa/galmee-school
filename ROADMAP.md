@@ -28,6 +28,7 @@
 - [x] Grade entry and report card print
 - [x] Attendance
 - [x] Parent contact list
+- [x] Student page (tap a name in the register): class, roll and ID, parent with a call link, brothers and sisters in the school, every fee bill with what is left (opens the pay screen), latest receipts, and attendance of the last 30 days
 - [x] Migration: sc_students
 - [x] Migration: sc_guardians
 - [x] Migration: sc_classes

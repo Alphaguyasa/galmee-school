@@ -135,7 +135,11 @@ export default async function StudentsPage({
                       {r.rollNo ?? ""}
                     </span>
                   }
-                  title={r.fullName}
+                  title={
+                    <Link href={`/students/${r.studentId}`} className="underline-offset-4 hover:underline">
+                      {r.fullName}
+                    </Link>
+                  }
                   sub={
                     <span className="truncate">
                       {q ? `${r.classLabel} · ` : ""}

@@ -325,3 +325,97 @@ export async function promoteStudents(input: {
     },
   };
 }
+
+export type StudentProfileDTO = {
+  studentId: string;
+  fullName: string;
+  studentNo: string | null;
+  gender: string | null;
+  photoPath: string | null;
+  enrollmentId: string;
+  academicYear: number;
+  classId: string;
+  classLabel: string;
+  rollNo: number | null;
+  status: string;
+  guardianName: string | null;
+  guardianPhone: string | null;
+  siblings: { studentId: string; fullName: string; classLabel: string }[];
+  invoices: { invoiceId: string; periodKey: string; description: string; amount: number; paid: number; remaining: number; status: string; dueDate: string | null }[];
+  receipts: { receiptId: string; receiptNo: number; amount: number; createdAt: string; periodKey: string }[];
+  attendance: { day: string; status: string }[];
+};
+
+/** One student's page: latest enrollment, parent, brothers and sisters, fee bills, receipts and 30 days of attendance. */
+export async function getStudentProfile(studentId: string, since: string): Promise<StudentProfileDTO | null> {
+  const supabase = await createClient();
+  const { data: reg, error } = await supabase
+    .from("sc_student_register")
+    .select("enrollment_id, academic_year, roll_no, class_id, grade, section, student_id, full_name, student_no, gender, status, guardian_id, guardian_name, guardian_phone, photo_path")
+    .eq("student_id", studentId)
+    .order("academic_year", { ascending: false })
+    .limit(1);
+  if (error) throw new Error("Could not load the student");
+  const r = reg[0];
+  if (!r) return null;
+
+  const [siblings, invoices, attendance] = await Promise.all([
+    r.guardian_id
+      ? supabase
+          .from("sc_student_register")
+          .select("student_id, full_name, grade, section")
+          .eq("guardian_id", r.guardian_id)
+          .eq("academic_year", r.academic_year)
+          .neq("student_id", studentId)
+          .limit(10)
+      : Promise.resolve({ data: [], error: null }),
+    supabase
+      .from("sc_invoice_register")
+      .select("invoice_id, period_key, description, amount, paid, remaining, status, due_date")
+      .eq("student_id", studentId)
+      .order("period_key", { ascending: false })
+      .limit(60),
+    supabase.from("sc_attendance").select("day, status").eq("enrollment_id", r.enrollment_id).gte("day", since).order("day").limit(60),
+  ]);
+  if (siblings.error || invoices.error || attendance.error) throw new Error("Could not load the student");
+
+  const ids = invoices.data.map((i) => i.invoice_id);
+  const receipts = ids.length
+    ? await supabase
+        .from("sc_receipt_details")
+        .select("receipt_id, receipt_no, amount, created_at, period_key")
+        .in("invoice_id", ids)
+        .order("created_at", { ascending: false })
+        .limit(10)
+    : { data: [], error: null };
+  if (receipts.error) throw new Error("Could not load the student");
+
+  return {
+    studentId: r.student_id,
+    fullName: r.full_name,
+    studentNo: r.student_no,
+    gender: r.gender,
+    photoPath: r.photo_path,
+    enrollmentId: r.enrollment_id,
+    academicYear: r.academic_year,
+    classId: r.class_id,
+    classLabel: `${r.grade} ${r.section}`,
+    rollNo: r.roll_no,
+    status: r.status,
+    guardianName: r.guardian_name,
+    guardianPhone: r.guardian_phone,
+    siblings: siblings.data.map((s) => ({ studentId: s.student_id, fullName: s.full_name, classLabel: `${s.grade} ${s.section}` })),
+    invoices: invoices.data.map((i) => ({
+      invoiceId: i.invoice_id,
+      periodKey: i.period_key,
+      description: i.description,
+      amount: Number(i.amount),
+      paid: Number(i.paid),
+      remaining: Number(i.remaining),
+      status: i.status,
+      dueDate: i.due_date,
+    })),
+    receipts: receipts.data.map((x) => ({ receiptId: x.receipt_id, receiptNo: x.receipt_no, amount: Number(x.amount), createdAt: x.created_at, periodKey: x.period_key })),
+    attendance: attendance.data,
+  };
+}

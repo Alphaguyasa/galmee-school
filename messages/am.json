@@ -650,5 +650,29 @@
     "errorAlready": "ይህ ተማሪ ይህ ቅናሽ አለው።",
     "errorStudent": "ይህ ተማሪ በትምህርት ቤቱ ንቁ አይደለም።",
     "errorSiblingAuto": "ወንድም/እህት በራሱ ይገኛል።"
+  },
+  "student": {
+    "roll": "ተራ ቁ. {n}",
+    "number": "መለያ {no}",
+    "status": {
+      "left": "ለቋል",
+      "graduated": "ተመርቋል"
+    },
+    "parent": "ወላጅ ወይም አሳዳጊ",
+    "noParent": "ወላጅ አልተመዘገበም",
+    "siblings": "እዚህ ያሉ ወንድሞችና እህቶች፦",
+    "feesHeading": "ክፍያ",
+    "owed": "ያልተከፈለ",
+    "overdue": "{count, plural, one {የመክፈያ ቀኑ ያለፈ # ደረሰኝ} other {የመክፈያ ቀናቸው ያለፉ # ደረሰኞች}}",
+    "paid": "የተከፈለ",
+    "ofBilled": "ከተጠየቀው {total}",
+    "noBills": "እስካሁን የክፍያ ጥያቄ የለም።",
+    "left": "ከ{total} {amount} ቀርቷል",
+    "receipts": "የቅርብ ደረሰኞች",
+    "receiptNo": "ደረሰኝ {no}",
+    "attendanceHeading": "መገኘት፣ ያለፉት 30 ቀናት",
+    "noAttendance": "ባለፉት 30 ቀናት መገኘት አልተመዘገበም።",
+    "attendanceLine": "{marked} ቀን ተመዝግቧል፦ {present} ተገኝቷል፣ {absent} ቀርቷል፣ {late} አርፍዷል",
+    "lastAbsent": "መጨረሻ የቀረበት፦ {date}"
   }
 }
