@@ -103,4 +103,5 @@
 - [x] `npm audit` clean, Dependabot active (CI fails on a high or critical advisory in production dependencies)
 - [x] Self-audit (the security guidelines section 9) recorded in the dev log
 - [x] Public "Your data and Galmee" page (`/trust`, am/om/en): whose data it is, who sees it, payments that cannot be edited, fee payments without network, leaving with your data, how to report a problem; each sentence is shown only when the feature behind it has shipped here (claims checklist checked by tests). `/.well-known/security.txt`; link on the login and sign-up pages
+- [x] Student page: this school year's attendance line (days marked, present, absent, late) under the last 30 days
 - [x] Attendance by class (`/attendance/classes`, link on Attendance): share of marked student-days present over the last 14, 30 or 60 days, late counted as present, excused left out, lowest class first, whole-school figure on top (am/om/en)

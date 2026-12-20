@@ -29,6 +29,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const photo = s.photoPath ? (await signedPhotoUrls([s.photoPath]))[s.photoPath] : undefined;
   const fees = feeSummary(s.invoices, today);
   const att = attendanceSummary(s.attendance, since, today);
+  const year = attendanceSummary(s.yearAttendance, "0000-01-01", today);
   const period = (key: string) => periodLabel(key, locale, (n) => tf("term", { n }));
 
   return (
@@ -147,6 +148,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             {att.lastAbsent ? <p className="text-sm text-muted-foreground">{t("lastAbsent", { date: formatEthiopianDate(att.lastAbsent, locale) })}</p> : null}
           </>
         )}
+        {year.marked > att.marked ? (
+          <p className="text-sm">{t("yearLine", { marked: year.marked, present: year.present, absent: year.absent, late: year.late })}</p>
+        ) : null}
       </section>
     </div>
   );

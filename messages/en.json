@@ -673,7 +673,8 @@
     "attendanceHeading": "Attendance, last 30 days",
     "noAttendance": "No attendance marked in the last 30 days.",
     "attendanceLine": "{marked} days marked: {present} present, {absent} absent, {late} late",
-    "lastAbsent": "Last absent: {date}"
+    "lastAbsent": "Last absent: {date}",
+    "yearLine": "This school year: {marked} days marked, {present} present, {absent} absent, {late} late"
   },
   "followUp": {
     "back": "Attendance",

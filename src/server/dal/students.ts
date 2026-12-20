@@ -345,6 +345,8 @@ export type StudentProfileDTO = {
   invoices: { invoiceId: string; periodKey: string; description: string; amount: number; paid: number; remaining: number; status: string; dueDate: string | null }[];
   receipts: { receiptId: string; receiptNo: number; amount: number; createdAt: string; periodKey: string }[];
   attendance: { day: string; status: string }[];
+  /** Every mark of this enrollment (this school year), for the year line. */
+  yearAttendance: { day: string; status: string }[];
 };
 
 /** One student's page: latest enrollment, parent, brothers and sisters, fee bills, receipts and 30 days of attendance. */
@@ -360,7 +362,7 @@ export async function getStudentProfile(studentId: string, since: string): Promi
   const r = reg[0];
   if (!r) return null;
 
-  const [siblings, invoices, attendance] = await Promise.all([
+  const [siblings, invoices, attendance, yearAttendance] = await Promise.all([
     r.guardian_id
       ? supabase
           .from("sc_student_register")
@@ -377,8 +379,10 @@ export async function getStudentProfile(studentId: string, since: string): Promi
       .order("period_key", { ascending: false })
       .limit(60),
     supabase.from("sc_attendance").select("day, status").eq("enrollment_id", r.enrollment_id).gte("day", since).order("day").limit(60),
+    // A school year has about 200 school days; one enrollment is one school year.
+    supabase.from("sc_attendance").select("day, status").eq("enrollment_id", r.enrollment_id).order("day").limit(400),
   ]);
-  if (siblings.error || invoices.error || attendance.error) throw new Error("Could not load the student");
+  if (siblings.error || invoices.error || attendance.error || yearAttendance.error) throw new Error("Could not load the student");
 
   const ids = invoices.data.map((i) => i.invoice_id);
   const receipts = ids.length
@@ -419,6 +423,7 @@ export async function getStudentProfile(studentId: string, since: string): Promi
     })),
     receipts: receipts.data.map((x) => ({ receiptId: x.receipt_id, receiptNo: x.receipt_no, amount: Number(x.amount), createdAt: x.created_at, periodKey: x.period_key })),
     attendance: attendance.data,
+    yearAttendance: yearAttendance.data,
   };
 }
 

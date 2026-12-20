@@ -673,7 +673,8 @@
     "attendanceHeading": "Argamuu, guyyoota 30 darban",
     "noAttendance": "Guyyoota 30 darban argamni hin galmoofne.",
     "attendanceLine": "Guyyaa {marked} galmaa'e: {present} argame, {absent} hafe, {late} turee dhufe",
-    "lastAbsent": "Yeroo dhumaaf kan hafe: {date}"
+    "lastAbsent": "Yeroo dhumaaf kan hafe: {date}",
+    "yearLine": "Bara barnootaa kana: guyyaa {marked} galmaa'e; {present} argame, {absent} hafe, {late} turee dhufe"
   },
   "followUp": {
     "back": "Argamuu",
