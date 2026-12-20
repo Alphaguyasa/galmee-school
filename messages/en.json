@@ -698,5 +698,19 @@
     "total": "Total owed",
     "footer": "Please pay at the school office and keep your receipt.",
     "link": "Family statement"
+  },
+  "classAttendance": {
+    "back": "Attendance",
+    "title": "Attendance by class",
+    "intro": "Share of marked student-days present (late counts as present, excused is left out). Lowest class first.",
+    "period": "Period",
+    "lastDays": "Last {count} days",
+    "school": "Whole school",
+    "counts": "Present {present} · late {late} · absent {absent}",
+    "marked": "{days, plural, one {# day marked} other {# days marked}} · {students, plural, one {# student} other {# students}}",
+    "excused": "{count} excused",
+    "empty": "No attendance marked in this period.",
+    "capped": "Only the latest 20000 attendance marks were read.",
+    "link": "Attendance by class"
   }
 }

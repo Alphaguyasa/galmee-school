@@ -123,6 +123,15 @@ export const attendanceQuerySchema = z.object({
   day: attendanceDaySchema.optional().catch(undefined),
 });
 
+/** Periods offered on the attendance-by-class page (days back from today). */
+export const CLASS_ATTENDANCE_DAYS = [14, 30, 60] as const;
+export const classAttendanceQuerySchema = z.object({
+  days: z.coerce
+    .number()
+    .refine((n): n is (typeof CLASS_ATTENDANCE_DAYS)[number] => (CLASS_ATTENDANCE_DAYS as readonly number[]).includes(n))
+    .catch(30),
+});
+
 export const TERMS = [1, 2, 3, 4] as const;
 
 const markSchema = z

@@ -698,5 +698,19 @@
     "total": "Waliigala kan hin kaffalamne",
     "footer": "Maaloo waajjira mana barumsaatti kaffalaa; nagahee keessan qabadhaa.",
     "link": "Ibsa maatii"
+  },
+  "classAttendance": {
+    "back": "Argamuu",
+    "title": "Argamuu kutaadhaan",
+    "intro": "Guyyoota barataa galmaa'an keessaa kan argaman (kan turee dhufe akka argameetti lakkaa'ama; kan hayyamaan hafe hin lakkaa'amu). Kutaan gadi aanaan jalqaba.",
+    "period": "Yeroo",
+    "lastDays": "Guyyoota {count} darban",
+    "school": "Mana barumsaa guutuu",
+    "counts": "Argaman {present} · turanii dhufan {late} · hafan {absent}",
+    "marked": "Guyyaa {days} galmaa'e · barattoota {students}",
+    "excused": "{count} hayyamaan",
+    "empty": "Yeroo kana keessatti argamuun galmaa'e hin jiru.",
+    "capped": "Galmee argamuu dhiyoo 20000 qofatu dubbifame.",
+    "link": "Argamuu kutaadhaan"
   }
 }
