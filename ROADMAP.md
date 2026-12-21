@@ -74,6 +74,7 @@
 
 - [x] Class results for a term (office only): each subject's average out of 100, weakest first, highest and lowest mark, how many students are under half marks, the class average and how many students have every mark; linked from the marks screen; prints on one clean page for staff meetings
 - [x] Student page (office only): this year's marks per term, average and place in class, with a link to that term's report card
+- [x] Family statement can be shared from the phone's share menu (Telegram, WhatsApp, SMS, or copy): what each child still owes and the total
 
 ## M3: Notifications
 

@@ -10,6 +10,8 @@ import { formatBirr } from "@/lib/money";
 import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { getFamilyStatement } from "@/server/dal/students";
 import { getSession } from "@/server/dal/session";
+import { ShareTextButton } from "@/components/galmee/share-text-button";
+import { familyShareText } from "@/lib/family-share";
 import { uuidParam } from "@/server/validation";
 
 export default async function FamilyStatementPage({ params }: { params: Promise<{ guardianId: string }> }) {
@@ -33,8 +35,12 @@ export default async function FamilyStatementPage({ params }: { params: Promise<
         <ArrowLeft className="size-4" aria-hidden />
         {family.children[0].fullName}
       </Link>
-      <div className="print:hidden">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
         <PrintButton label={t("print")} />
+        <ShareTextButton
+          lang={locale}
+          text={familyShareText({ lang: locale, school: session.tenant.name, guardian: family.guardianName, children: family.children })}
+        />
       </div>
       <article className="grid gap-4 rounded-lg border bg-card p-4 print:border-0 print:p-0">
         <header className="grid gap-0.5 border-b pb-2">
