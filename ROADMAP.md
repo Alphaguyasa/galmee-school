@@ -112,3 +112,4 @@
 - [x] Student page: this school year's attendance line (days marked, present, absent, late) under the last 30 days
 - [x] Attendance by class (`/attendance/classes`, link on Attendance): share of marked student-days present over the last 14, 30 or 60 days, late counted as present, excused left out, lowest class first, whole-school figure on top (am/om/en)
 - [x] Screen theme: Light, Dark or follow the phone (at the end of home on a phone, in the side bar on wide screens); kept per browser and painted by the server, so there is no flash; dark colours pass WCAG AA (contrast test, and axe in both themes in the screenshots script)
+- [x] The phone's address bar follows the chosen screen theme (the header colour in light and in dark, both with media queries when following the phone)
