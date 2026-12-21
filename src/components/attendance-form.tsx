@@ -6,10 +6,11 @@ import { saveAttendanceAction } from "@/actions/attendance";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 
+// Text on a filled tone: white in the light theme, dark ink in the dark one (--destructive-foreground).
 const STATUSES = [
-  { value: "present", active: "peer-checked:border-paid peer-checked:bg-paid peer-checked:text-white" },
-  { value: "absent", active: "peer-checked:border-margin peer-checked:bg-margin peer-checked:text-white" },
-  { value: "late", active: "peer-checked:border-warning peer-checked:bg-warning peer-checked:text-white" },
+  { value: "present", active: "peer-checked:border-paid peer-checked:bg-paid peer-checked:text-destructive-foreground" },
+  { value: "absent", active: "peer-checked:border-margin peer-checked:bg-margin peer-checked:text-destructive-foreground" },
+  { value: "late", active: "peer-checked:border-warning peer-checked:bg-warning peer-checked:text-destructive-foreground" },
   { value: "excused", active: "peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground" },
 ] as const;
 

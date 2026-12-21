@@ -14,6 +14,7 @@ import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
 import { cn } from "@/lib/utils";
+import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const year = currentSchoolYear();
@@ -155,6 +156,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <DemoReset />
         </div>
       ) : null}
+      {/* On a phone the header has no room: the screen theme sits at the end of home (the side bar has it on wide screens). */}
+      <ThemeSetting className="md:hidden" />
     </div>
   );
 }
