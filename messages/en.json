@@ -687,7 +687,11 @@
     "noAttendance": "No attendance marked in the last 30 days.",
     "attendanceLine": "{marked} days marked: {present} present, {absent} absent, {late} late",
     "lastAbsent": "Last absent: {date}",
-    "yearLine": "This school year: {marked} days marked, {present} present, {absent} absent, {late} late"
+    "yearLine": "This school year: {marked} days marked, {present} present, {absent} absent, {late} late",
+    "marksHeading": "Marks this year",
+    "marksTermLine": "average {average} · {rank} of {size} in class",
+    "noMarks": "No marks yet this year.",
+    "reportCard": "Report card"
   },
   "followUp": {
     "back": "Attendance",

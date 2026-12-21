@@ -28,3 +28,16 @@ export function attendanceSummary(marks: ProfileAttendance[], from: string, to: 
     lastAbsent: absentDays[0] ?? null,
   };
 }
+
+export type TermLine = { term: number; average: number; rank: number; size: number };
+
+/** The student's own line from each term's class ranks (terms 1..n in order); terms without marks are left out. */
+export function termLines(
+  ranksByTerm: Record<string, { average: number; rank: number; classSize: number }>[],
+  enrollmentId: string,
+): TermLine[] {
+  return ranksByTerm.flatMap((ranks, i) => {
+    const r = ranks[enrollmentId];
+    return r ? [{ term: i + 1, average: Math.round(r.average * 10) / 10, rank: r.rank, size: r.classSize }] : [];
+  });
+}

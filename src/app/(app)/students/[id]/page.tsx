@@ -9,7 +9,9 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { addisToday, shiftDay } from "@/lib/school-year";
-import { attendanceSummary, feeSummary, orderInvoices } from "@/lib/student-profile";
+import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
+import { listClassTermRanks } from "@/server/dal/marks";
+import { getSession } from "@/server/dal/session";
 import { getStudentProfile, signedPhotoUrls } from "@/server/dal/students";
 import { uuidParam } from "@/server/validation";
 
@@ -18,14 +20,21 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   if (!uuidParam.safeParse(id).success) notFound();
   const today = addisToday();
   const since = shiftDay(today, -30);
-  const [s, t, tf, tfam, locale] = await Promise.all([
+  const [s, t, tf, tfam, tm, locale, session] = await Promise.all([
     getStudentProfile(id, since),
     getTranslations("student"),
     getTranslations("fees"),
     getTranslations("family"),
+    getTranslations("marks"),
     getLocale() as Promise<Locale>,
+    getSession(),
   ]);
   if (!s) notFound();
+  // Whole-report marks are for the office; teachers see their own subjects on the marks screen.
+  const office = session.profile.role === "owner" || session.profile.role === "manager";
+  const terms = office
+    ? termLines(await Promise.all([1, 2, 3, 4].map((n) => listClassTermRanks(s.classId, s.academicYear, n))), s.enrollmentId)
+    : [];
   const photo = s.photoPath ? (await signedPhotoUrls([s.photoPath]))[s.photoPath] : undefined;
   const fees = feeSummary(s.invoices, today);
   const att = attendanceSummary(s.attendance, since, today);
@@ -135,6 +144,30 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               />
             ))}
           </ListSheet>
+        </section>
+      ) : null}
+
+      {office ? (
+        <section aria-labelledby="marks" className="grid gap-1 rounded-lg border bg-card p-4">
+          <h2 id="marks" className="font-semibold">{t("marksHeading")}</h2>
+          {terms.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("noMarks")}</p>
+          ) : (
+            <ul className="grid gap-1">
+              {terms.map((l) => (
+                <li key={l.term} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                  <span>
+                    <span className="font-semibold">{tm("termN", { n: l.term })}</span>
+                    {": "}
+                    <span className="num">{t("marksTermLine", { average: l.average, rank: l.rank, size: l.size })}</span>
+                  </span>
+                  <Link href={`/marks/report-cards?class=${s.classId}&term=${l.term}`} className="flex min-h-11 items-center text-primary underline-offset-4 hover:underline">
+                    {t("reportCard")}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ) : null}
 

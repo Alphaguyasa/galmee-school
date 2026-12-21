@@ -687,7 +687,11 @@
     "noAttendance": "ባለፉት 30 ቀናት መገኘት አልተመዘገበም።",
     "attendanceLine": "{marked} ቀን ተመዝግቧል፦ {present} ተገኝቷል፣ {absent} ቀርቷል፣ {late} አርፍዷል",
     "lastAbsent": "መጨረሻ የቀረበት፦ {date}",
-    "yearLine": "በዚህ የትምህርት ዘመን፦ {marked} ቀን ተመዝግቧል፤ {present} ተገኝቷል፣ {absent} ቀርቷል፣ {late} አርፍዷል"
+    "yearLine": "በዚህ የትምህርት ዘመን፦ {marked} ቀን ተመዝግቧል፤ {present} ተገኝቷል፣ {absent} ቀርቷል፣ {late} አርፍዷል",
+    "marksHeading": "የዘንድሮ ውጤት",
+    "marksTermLine": "አማካይ {average} · ከ{size} {rank}ኛ",
+    "noMarks": "በዚህ ዓመት ገና ውጤት የለም።",
+    "reportCard": "የውጤት ካርድ"
   },
   "followUp": {
     "back": "መገኘት",
