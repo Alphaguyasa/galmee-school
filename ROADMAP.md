@@ -72,7 +72,7 @@
 
 ## M-polish: for the director
 
-- [x] Class results for a term (office only): each subject's average out of 100, weakest first, highest and lowest mark, how many students are under half marks, the class average and how many students have every mark; linked from the marks screen
+- [x] Class results for a term (office only): each subject's average out of 100, weakest first, highest and lowest mark, how many students are under half marks, the class average and how many students have every mark; linked from the marks screen; prints on one clean page for staff meetings
 
 ## M3: Notifications
 

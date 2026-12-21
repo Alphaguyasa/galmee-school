@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, ClipboardList } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
+import { PrintButton } from "@/components/print-button";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import type { ClassResults } from "@/lib/class-results";
 import { cn } from "@/lib/utils";
@@ -19,7 +20,7 @@ export async function ClassResultsView({ classId, classLabel, term, r }: { class
 
   return (
     <div className="grid max-w-2xl gap-4">
-      <Link href={`/marks?class=${classId}&term=${term}`} className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary">
+      <Link href={`/marks?class=${classId}&term=${term}`} className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary print:hidden">
         <ArrowLeft className="size-4" aria-hidden />
         {t("back")}
       </Link>
@@ -29,7 +30,7 @@ export async function ClassResultsView({ classId, classLabel, term, r }: { class
         </h1>
         <p className="text-muted-foreground">{t("intro")}</p>
       </div>
-      <nav aria-label={tm("term")} className="flex flex-wrap gap-2">
+      <nav aria-label={tm("term")} className="flex flex-wrap gap-2 print:hidden">
         {[1, 2, 3, 4].map((n) => (
           <Link
             key={n}
@@ -54,6 +55,7 @@ export async function ClassResultsView({ classId, classLabel, term, r }: { class
             </p>
             <p className="text-sm text-muted-foreground">{t("complete", { complete: r.complete, students: r.students })}</p>
           </div>
+          {r.overallPct !== null ? <PrintButton label={t("print")} /> : null}
           <ListSheet>
             {r.subjects.map((s) => (
               <ListRow

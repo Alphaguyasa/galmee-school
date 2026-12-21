@@ -319,7 +319,8 @@
     "underHalf": "{count, plural, =0 {Nobody under half marks} =1 {1 student under half marks} other {# students under half marks}}",
     "complete": "{complete} of {students} students have every mark this term",
     "notEntered": "No marks yet",
-    "empty": "No marks entered for this term yet."
+    "empty": "No marks entered for this term yet.",
+    "print": "Print"
   },
   "offlineQueue": {
     "queuedPayment": "Fee payment · {amount}",

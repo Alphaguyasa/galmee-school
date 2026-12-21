@@ -319,7 +319,8 @@
     "underHalf": "{count, plural, =0 {ከግማሽ በታች ያመጣ የለም} other {# ተማሪዎች ከግማሽ በታች}}",
     "complete": "ከ{students} ተማሪዎች {complete}ቱ የሁሉም ትምህርት ውጤት አላቸው",
     "notEntered": "ገና ውጤት የለም",
-    "empty": "ለዚህ ወሰነ ትምህርት ገና ውጤት አልገባም።"
+    "empty": "ለዚህ ወሰነ ትምህርት ገና ውጤት አልገባም።",
+    "print": "አትም"
   },
   "offlineQueue": {
     "queuedPayment": "የክፍያ ገቢ · {amount}",
