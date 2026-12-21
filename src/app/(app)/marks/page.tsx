@@ -33,6 +33,7 @@ export default async function MarksPage({
     getTranslations("marks"),
     getLocale() as Promise<Locale>,
   ]);
+  const tr = await getTranslations("classResults");
   const canManage = profile.role !== "staff";
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const term = query.term ?? 1;
@@ -122,6 +123,14 @@ export default async function MarksPage({
                     className="flex h-12 items-center text-sm text-primary underline-offset-4 hover:underline"
                   >
                     {t("reportCards")}
+                  </Link>
+                ) : null}
+                {register.length > 0 && canManage ? (
+                  <Link
+                    href={`/marks/results?class=${selected.id}&term=${term}`}
+                    className="flex h-12 items-center text-sm text-primary underline-offset-4 hover:underline"
+                  >
+                    {tr("link")}
                   </Link>
                 ) : null}
               </div>

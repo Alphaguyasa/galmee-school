@@ -70,6 +70,10 @@
 - [x] Fee forecast (owner and managers only): expected vs paid this week, the next four weeks, and the families who may need a reminder, worked out per family from how they paid earlier fee bills; never shown to teachers or parents, never printed or sent
 - [ ] Sibling and scholarship discounts: rules (brothers and sisters, staff child, scholarship, sponsor; a percentage or a fixed amount), brothers and sisters found from the shared parent (the child in the highest class pays in full), scholarships and sponsors given by hand with a note. Rules screen and the discount line on the fee bill and its receipt done; they switch on once the database part is applied (new fee bills then take the discount off). Students with a discount (found or given, with take-away) and "give a student a discount" on the same screen. Next: the billing preview and the report column
 
+## M-polish: for the director
+
+- [x] Class results for a term (office only): each subject's average out of 100, weakest first, highest and lowest mark, how many students are under half marks, the class average and how many students have every mark; linked from the marks screen
+
 ## M3: Notifications
 
 - [ ] SMS/Telegram to parents: fee due, payment received, report card ready, absence

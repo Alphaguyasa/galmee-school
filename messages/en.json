@@ -309,6 +309,18 @@
     "changeBy": "{name} · {date} {time}",
     "changeByUnknown": "Former staff member"
   },
+  "classResults": {
+    "back": "Back to marks",
+    "link": "Class results",
+    "title": "Class results",
+    "intro": "Each subject's average this term out of 100, weakest subject first.",
+    "overall": "Class average",
+    "counts": "{entered} of {students} entered · highest {highest} · lowest {lowest} (out of {max})",
+    "underHalf": "{count, plural, =0 {Nobody under half marks} =1 {1 student under half marks} other {# students under half marks}}",
+    "complete": "{complete} of {students} students have every mark this term",
+    "notEntered": "No marks yet",
+    "empty": "No marks entered for this term yet."
+  },
   "offlineQueue": {
     "queuedPayment": "Fee payment · {amount}",
     "error_overpayment": "More than was left to pay on this invoice.",
