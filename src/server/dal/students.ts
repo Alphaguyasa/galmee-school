@@ -1,4 +1,5 @@
 import "server-only";
+import { sortClasses } from "@/lib/promotion";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { cleanSearchTerm } from "@/server/validation";
@@ -24,12 +25,9 @@ export async function listClasses(): Promise<ClassDTO[]> {
   const { data, error } = await supabase
     .from("sc_classes")
     .select("id, grade, section")
-    .eq("active", true)
-    .order("sort_order")
-    .order("grade")
-    .order("section");
+    .eq("active", true);
   if (error) throw new Error("Could not load classes");
-  return data;
+  return sortClasses(data);
 }
 
 /** One class in roll order, or a search across the whole school when `q` is given. */
@@ -158,10 +156,87 @@ function toResult(error: { code?: string } | null): WriteResult {
   return { ok: false, reason: error.code === "23505" ? "duplicate" : "error" };
 }
 
+/** Adds a class, or brings back a hidden one of the same name. */
 export async function createClass(input: { grade: string; section: string }): Promise<WriteResult> {
   const supabase = await createClient();
-  const { error } = await supabase.from("sc_classes").insert({ grade: input.grade, section: input.section });
-  return toResult(error);
+  const { data: back, error: backError } = await supabase
+    .from("sc_classes")
+    .update({ active: true })
+    .eq("grade", input.grade)
+    .eq("section", input.section)
+    .eq("active", false)
+    .select("id");
+  if (backError) return toResult(backError);
+  if (back.length === 0) {
+    const { error } = await supabase.from("sc_classes").insert({ grade: input.grade, section: input.section });
+    if (error) return toResult(error);
+  }
+  await numberClasses();
+  return { ok: true };
+}
+
+/** Stores the order of the classes, because the register, fee and report lists sort by it. */
+async function numberClasses(): Promise<void> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("sc_classes").select("id, grade, section, sort_order").eq("active", true);
+  const moved = sortClasses(data ?? []).flatMap((c, i) => (c.sort_order === i ? [] : [{ id: c.id, sort_order: i }]));
+  // A failed one only leaves that class in its old place; the next change to a class puts it right.
+  await Promise.all(moved.map((m) => supabase.from("sc_classes").update({ sort_order: m.sort_order }).eq("id", m.id)));
+}
+
+export type ClassChange = { ok: true } | { ok: false; reason: "duplicate" | "error" | "fee" | "subject" | "students" | "gone" };
+
+/**
+ * Renames a class. Fees and subjects are kept by grade name, so the grade cannot change while one is set for it:
+ * the class would silently lose that fee or subject.
+ */
+export async function renameClass(id: string, input: { grade: string; section: string }): Promise<ClassChange> {
+  const supabase = await createClient();
+  const { data: now, error } = await supabase.from("sc_classes").select("grade").eq("id", id).eq("active", true).maybeSingle();
+  if (error) return { ok: false, reason: "error" };
+  if (!now) return { ok: false, reason: "gone" };
+  if (now.grade !== input.grade) {
+    const [fees, subjects] = await Promise.all([
+      supabase.from("sc_fee_plans").select("id").eq("grade", now.grade).eq("active", true).limit(1),
+      supabase.from("sc_subjects").select("id").eq("grade", now.grade).limit(1),
+    ]);
+    if (fees.error || subjects.error) return { ok: false, reason: "error" };
+    if (fees.data.length > 0) return { ok: false, reason: "fee" };
+    if (subjects.data.length > 0) return { ok: false, reason: "subject" };
+  }
+  const { data: saved, error: saveError } = await supabase.from("sc_classes").update({ grade: input.grade, section: input.section }).eq("id", id).select("id");
+  if (saveError) return { ok: false, reason: saveError.code === "23505" ? "duplicate" : "error" };
+  if (saved.length === 0) return { ok: false, reason: "gone" };
+  await numberClasses();
+  return { ok: true };
+}
+
+/** Hides a class that has no active students this year. Its old attendance, marks and bills stay. */
+export async function hideClass(id: string, year: number): Promise<ClassChange> {
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("sc_student_register")
+    .select("enrollment_id", { count: "exact", head: true })
+    .eq("class_id", id)
+    .eq("status", "active")
+    .gte("academic_year", year);
+  if (error || count === null) return { ok: false, reason: "error" };
+  if (count > 0) return { ok: false, reason: "students" };
+  const { data, error: saveError } = await supabase.from("sc_classes").update({ active: false }).eq("id", id).select("id");
+  if (saveError) return { ok: false, reason: "error" };
+  return data.length ? { ok: true } : { ok: false, reason: "gone" };
+}
+
+/** How many active students each class has this year. */
+export async function classSizes(year: number): Promise<Map<string, number>> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) => supabase.from("sc_student_register").select("class_id").eq("academic_year", year).eq("status", "active").order("enrollment_id").range(from, to),
+    20_000,
+  );
+  const sizes = new Map<string, number>();
+  for (const r of rows) sizes.set(r.class_id, (sizes.get(r.class_id) ?? 0) + 1);
+  return sizes;
 }
 
 export async function addStudent(input: {

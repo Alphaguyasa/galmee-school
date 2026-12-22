@@ -1,19 +1,13 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { discountErrorKey, isDiscountKind, parseSiblingRefresh, type DiscountRule, type RuleInput, type SiblingRefresh } from "@/lib/discounts";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
-
-// sc_discount_rules / sc_student_discounts are newer than the generated types.
-async function db(): Promise<SupabaseClient> {
-  return (await createClient()) as unknown as SupabaseClient;
-}
 
 const MISSING = new Set(["42P01", "PGRST205", "PGRST202", "42883"]);
 
 /** The rules and how many students have each, or null while the discount tables are not in the database yet. */
 export async function listDiscountRules(): Promise<DiscountRule[] | null> {
-  const supabase = await db();
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from("sc_discount_rules")
     .select("id, name, kind, pct, amount, priority, active")
@@ -25,12 +19,12 @@ export async function listDiscountRules(): Promise<DiscountRule[] | null> {
     throw new Error("Could not load discounts");
   }
   const counts = new Map<string, number>();
-  const { rows: given } = await readPages<{ rule_id: string }>(
+  const { rows: given } = await readPages(
     (from, to) => supabase.from("sc_student_discounts").select("rule_id").eq("active", true).order("id").range(from, to),
     20_000,
   );
   for (const g of given) counts.set(g.rule_id, (counts.get(g.rule_id) ?? 0) + 1);
-  return (data as { id: string; name: string; kind: string; pct: number | null; amount: number | null; priority: number; active: boolean }[])
+  return data
     .filter((r) => isDiscountKind(r.kind))
     .map((r) => ({
       id: r.id,
@@ -45,26 +39,27 @@ export async function listDiscountRules(): Promise<DiscountRule[] | null> {
 }
 
 export async function saveDiscountRule(id: string | null, rule: RuleInput): Promise<{ ok: true } | { ok: false; error: string }> {
-  const supabase = await db();
+  const supabase = await createClient();
   const { error } = await supabase.rpc("sc_save_discount_rule", {
-    p_id: id,
+    // Null is a new rule, and a rule has either a percent or an amount; the generated types leave the nulls out.
+    p_id: id as string,
     p_name: rule.name,
     p_kind: rule.kind,
-    p_pct: rule.pct,
-    p_amount: rule.amount,
+    p_pct: rule.pct as number,
+    p_amount: rule.amount as number,
     p_priority: rule.priority,
   });
   return error ? { ok: false, error: discountErrorKey(error.message) } : { ok: true };
 }
 
 export async function toggleDiscountRule(id: string, active: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
-  const supabase = await db();
+  const supabase = await createClient();
   const { error } = await supabase.rpc("sc_toggle_discount_rule", { p_id: id, p_active: active });
   return error ? { ok: false, error: discountErrorKey(error.message) } : { ok: true };
 }
 
 export async function refreshSiblingDiscounts(): Promise<{ ok: true; result: SiblingRefresh } | { ok: false; error: string }> {
-  const supabase = await db();
+  const supabase = await createClient();
   const { data, error } = await supabase.rpc("sc_refresh_sibling_discounts");
   if (error) return { ok: false, error: discountErrorKey(error.message) };
   const result = parseSiblingRefresh(data);
@@ -104,19 +99,14 @@ export async function listStudentOptions(year: number): Promise<StudentOption[]>
 
 /** Students who have a discount now (active), with their class this year. */
 export async function listDiscountHolders(students: StudentOption[], rules: DiscountRule[]): Promise<DiscountHolder[]> {
-  const supabase = await db();
-  const { data, error } = await supabase
-    .from("sc_student_discounts")
-    .select("id, student_id, rule_id, source, note")
-    .eq("active", true)
-    .limit(5000);
-  if (error) {
-    if (MISSING.has(error.code)) return [];
-    throw new Error("Could not load discounts");
-  }
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) => supabase.from("sc_student_discounts").select("id, student_id, rule_id, source, note").eq("active", true).order("id").range(from, to),
+    20_000,
+  );
   const byId = new Map(students.map((s) => [s.id, s]));
   const ruleName = new Map(rules.map((r) => [r.id, r.name]));
-  return (data as { id: string; student_id: string; rule_id: string; source: string; note: string | null }[])
+  return rows
     .flatMap((r) => {
       const s = byId.get(r.student_id);
       const name = ruleName.get(r.rule_id);
@@ -136,12 +126,12 @@ export async function listDiscountHolders(students: StudentOption[], rules: Disc
 }
 
 export async function assignDiscount(studentId: string, ruleId: string, note: string | null): Promise<{ ok: true } | { ok: false; error: string }> {
-  const supabase = await db();
-  const { error } = await supabase.rpc("sc_assign_discount", { p_student: studentId, p_rule: ruleId, p_note: note });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("sc_assign_discount", { p_student: studentId, p_rule: ruleId, p_note: note as string });
   return error ? { ok: false, error: discountErrorKey(error.message) } : { ok: true };
 }
 
 export async function removeDiscount(assignmentId: string): Promise<void> {
-  const supabase = await db();
+  const supabase = await createClient();
   await supabase.rpc("sc_remove_discount", { p_assignment: assignmentId });
 }

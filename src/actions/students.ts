@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { currentSchoolYear } from "@/lib/school-year";
 import { getSession } from "@/server/dal/session";
 import { addOpeningBalance } from "@/server/dal/fees";
-import { addStudent, createClass, enrollmentFor, listClasses, promoteStudents, setStudentPhoto, type PromoteResult } from "@/server/dal/students";
+import { addStudent, createClass, enrollmentFor, hideClass, listClasses, renameClass, type ClassChange, promoteStudents, setStudentPhoto, type PromoteResult } from "@/server/dal/students";
 import { changeStudent, getStudentForEdit, setStudentStatus } from "@/server/dal/student-edit";
 import { promotionPlan } from "@/lib/promotion";
 import { importPayloadSchema, type ImportStudent } from "@/lib/student-import";
@@ -24,6 +24,40 @@ export async function addClassAction(_prev: FormState, formData: FormData): Prom
   if (!result.ok) return { error: result.reason === "duplicate" ? "errorClassDuplicate" : "errorSave" };
   revalidatePath("/students", "layout");
   return { info: "classAdded" };
+}
+
+const CLASS_ERRORS: Record<Extract<ClassChange, { ok: false }>["reason"], string> = {
+  duplicate: "errorClassDuplicate",
+  fee: "errorClassFee",
+  subject: "errorClassSubject",
+  students: "errorClassStudents",
+  gone: "errorSave",
+  error: "errorSave",
+};
+
+/** Owner or manager: change a class's grade or section name. */
+export async function renameClassAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const id = z.uuid().safeParse(formData.get("id"));
+  const parsed = classSchema.safeParse(formToObject(formData, ["grade", "section"]));
+  if (!id.success || !parsed.success) return { error: "errorClassRequired" };
+  const result = await renameClass(id.data, parsed.data);
+  if (!result.ok) return { error: CLASS_ERRORS[result.reason] };
+  revalidatePath("/", "layout");
+  return { info: "classSaved" };
+}
+
+/** Owner or manager: hide a class that has no students this year. */
+export async function hideClassAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const id = z.uuid().safeParse(formData.get("id"));
+  if (!id.success) return { error: "errorSave" };
+  const result = await hideClass(id.data, currentSchoolYear());
+  if (!result.ok) return { error: CLASS_ERRORS[result.reason] };
+  revalidatePath("/", "layout");
+  return { info: "classHidden" };
 }
 
 export async function addStudentAction(_prev: FormState, formData: FormData): Promise<FormState> {

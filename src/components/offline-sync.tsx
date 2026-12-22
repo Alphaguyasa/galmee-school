@@ -49,6 +49,9 @@ export function OfflineSync({ role }: { role: string }) {
       <SyncChip
         state={state}
         lang={locale}
+        // On a phone the chip sits on the dark header band, where its green, amber and red are too faint; with nothing
+        // waiting it leaves the room to the business name.
+        className="max-md:bg-card max-md:data-[sync=synced]:hidden"
         onOpen={() => {
           setNow(Date.now());
           setOpen(true);

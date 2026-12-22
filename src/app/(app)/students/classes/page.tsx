@@ -3,15 +3,17 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { ClassForm } from "@/components/class-form";
+import { ClassRow } from "@/components/class-row";
+import { currentSchoolYear } from "@/lib/school-year";
 import { getSession } from "@/server/dal/session";
-import { listClasses } from "@/server/dal/students";
+import { classSizes, listClasses } from "@/server/dal/students";
 
 export default async function ClassesPage() {
-  const [{ profile }, classes, t] = await Promise.all([getSession(), listClasses(), getTranslations("students")]);
+  const [{ profile }, classes, sizes, t] = await Promise.all([getSession(), listClasses(), classSizes(currentSchoolYear()), getTranslations("students")]);
   if (profile.role === "staff") redirect("/students");
 
   return (
-    <div className="grid max-w-md gap-4">
+    <div className="grid max-w-md grid-cols-1 gap-4">
       <Link href="/students" className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary">
         <ArrowLeft className="size-4" aria-hidden />
         {t("backToRegister")}
@@ -21,12 +23,7 @@ export default async function ClassesPage() {
       {classes.length > 0 ? (
         <ul className="border-t">
           {classes.map((c) => (
-            <li key={c.id} className="grid min-h-12 grid-cols-[2.75rem_1fr] border-b">
-              <span className="border-r-2 border-margin" aria-hidden />
-              <span className="flex items-center pl-3">
-                {c.grade} {c.section}
-              </span>
-            </li>
+            <ClassRow key={c.id} id={c.id} grade={c.grade} section={c.section} students={sizes.get(c.id) ?? 0} />
           ))}
         </ul>
       ) : null}

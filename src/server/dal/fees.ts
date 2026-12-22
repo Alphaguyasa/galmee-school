@@ -303,6 +303,6 @@ export type OpeningResult = { ok: true } | { ok: false; error: ReturnType<typeof
 /** Adds one student's balance from before; the database allows owner/manager and one per student per year. */
 export async function addOpeningBalance(enrollmentId: string, amount: number, note: string | null): Promise<OpeningResult> {
   const supabase = await createClient();
-  const { error } = await supabase.rpc("sc_add_opening_balance", { p_enrollment: enrollmentId, p_amount: amount, p_note: note });
+  const { error } = await supabase.rpc("sc_add_opening_balance", { p_enrollment: enrollmentId, p_amount: amount, p_note: note as string });
   return error ? { ok: false, error: openingErrorKey(error.message) } : { ok: true };
 }

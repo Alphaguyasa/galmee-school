@@ -6,11 +6,12 @@
 export type PromotionClass = { id: string; grade: string; section: string };
 export type Move = { from: string; to: string | null };
 
-const KG = /^(kg|k\.g|kindergarten|nursery|pre|lkg|ukg|ኬጂ|ቅድመ|መዋዕለ|mana\s*ijoollee|kgi)/i;
+const KG = /^(kg|k\.g|kindergarten|nursery|pre(?!paratory)|lkg|ukg|ኬጂ|ቅድመ|መዋዕለ|mana\s*ijoollee|kgi)/i;
 
 /**
  * Order of a grade name: kindergarten levels first, then by the first number in the name
  * ("Grade 2" before "Grade 10"), names without a number last in their given order.
+ * "Preparatory" is the last school years, not kindergarten.
  */
 export function gradeRank(grade: string): number {
   const text = grade.trim();
@@ -28,6 +29,16 @@ export function orderedGrades(classes: PromotionClass[]): string[] {
     .map((g, i) => ({ g, i, r: gradeRank(g) }))
     .sort((a, b) => (a.r === b.r ? a.i - b.i : a.r - b.r))
     .map((x) => x.g);
+}
+
+/** Classes the way a school lists them: by grade (KG, 1, 2 … 10), then by section. */
+export function sortClasses<T extends { grade: string; section: string }>(classes: readonly T[]): T[] {
+  const rank = new Map(classes.map((c) => [c.grade, gradeRank(c.grade)]));
+  const byName = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
+  return [...classes].sort((a, b) => {
+    const [x, y] = [rank.get(a.grade)!, rank.get(b.grade)!];
+    return (x === y ? 0 : x - y) || byName(a.grade, b.grade) || byName(a.section, b.section);
+  });
 }
 
 const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();

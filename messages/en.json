@@ -147,7 +147,18 @@
     "leftYes": "Yes, left",
     "leftNo": "No",
     "backHint": "This student is marked as left.",
-    "markBack": "Back at the school"
+    "markBack": "Back at the school",
+    "classEdit": "Change",
+    "classSave": "Save",
+    "classCancel": "Cancel",
+    "classHide": "Hide this class",
+    "classHideHint": "No students this year. Old marks, attendance and bills stay; add the class again to bring it back.",
+    "classHasStudents": "A class with students cannot be hidden.",
+    "classSaved": "Class saved.",
+    "classHidden": "Class hidden.",
+    "errorClassFee": "A fee is set for this grade, so its name cannot change. Stop that fee first, or change only the section.",
+    "errorClassSubject": "A subject is set for this grade, so its name cannot change. You can change the section.",
+    "errorClassStudents": "This class has students this year. Move them first."
   },
   "fees": {
     "title": "Fees",

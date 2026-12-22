@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backwardMoves, defaultFromYear, gradeRank, orderedGrades, promotionPlan, suggestMoves } from "./promotion";
+import { backwardMoves, defaultFromYear, gradeRank, orderedGrades, promotionPlan, sortClasses, suggestMoves } from "./promotion";
 
 const c = (id: string, grade: string, section = "A") => ({ id, grade, section });
 
@@ -69,5 +69,13 @@ describe("promotionPlan", () => {
   });
   it("refuses a move into a class that is not active", () => {
     expect(promotionPlan(["a"], [{ from: "a", to: "gone" }], {}, ["a", "b"])).toEqual({ ok: false, badClass: "a" });
+  });
+});
+
+describe("sortClasses", () => {
+  it("lists kindergarten first, Grade 2 before Grade 10, and sections in order", () => {
+    const c = (grade: string, section = "A") => ({ grade, section });
+    const list = [c("Grade 10"), c("Grade 2", "B"), c("Preparatory"), c("KG 2"), c("Grade 2"), c("KG 1")];
+    expect(sortClasses(list).map((x) => `${x.grade} ${x.section}`)).toEqual(["KG 1 A", "KG 2 A", "Grade 2 A", "Grade 2 B", "Grade 10 A", "Preparatory A"]);
   });
 });

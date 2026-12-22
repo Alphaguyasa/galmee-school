@@ -147,7 +147,18 @@
     "leftYes": "Eeyyee, gadhiise",
     "leftNo": "Lakki",
     "backHint": "Barataan kun akka gadhiisetti galmaa'eera.",
-    "markBack": "Mana barumsaatti deebi'e"
+    "markBack": "Mana barumsaatti deebi'e",
+    "classEdit": "Jijjiiri",
+    "classSave": "Olkaa'i",
+    "classCancel": "Dhiisi",
+    "classHide": "Kutaa kana dhoksi",
+    "classHideHint": "Bara kana barataa hin qabu. Qabxiin, argamniifi kaffaltiin duraanii ni turu; deebisuuf kutaa kana irra deebi'ii galchi.",
+    "classHasStudents": "Kutaan barattoota qabu dhokfamuu hin danda'u.",
+    "classSaved": "Kutaan olkaa'ameera.",
+    "classHidden": "Kutaan dhokfameera.",
+    "errorClassFee": "Sadarkaa kanaaf kaffaltiin waan jiruuf maqaan isaa hin jijjiiramu. Dura kaffaltii sana dhaabi, yookaan garee qofa jijjiiri.",
+    "errorClassSubject": "Sadarkaa kanaaf gosti barnootaa waan jiruuf maqaan isaa hin jijjiiramu. Garee jijjiiruu dandeessa.",
+    "errorClassStudents": "Kutaan kun bara kana barattoota qaba. Dura isaan jijjiiri."
   },
   "fees": {
     "title": "Kaffaltii",
