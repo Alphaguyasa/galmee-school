@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { currentSchoolYear } from "@/lib/school-year";
 import {
   assignTeacherSubject,
-  createSubject,
+  createSubject, deleteSubject, updateSubject,
   getSubject,
   listStaff,
   queueReportCardNotices,
@@ -18,7 +18,7 @@ import {
   marksFormSchema,
   removeTeacherSubjectSchema,
   reportCardNoticeSchema,
-  subjectSchema,
+  subjectEditSchema, subjectSchema,
   teacherSubjectSchema,
 } from "@/server/validation";
 import type { FormState } from "./auth";
@@ -36,6 +36,30 @@ export async function addSubjectAction(_prev: FormState, formData: FormData): Pr
   if (!ok) return { error: "errorSave" };
   revalidatePath("/marks", "layout");
   return { info: "subjectAdded" };
+}
+
+/** Owner or manager: rename a subject or change what it is out of. */
+export async function editSubjectAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const parsed = subjectEditSchema.safeParse(formToObject(formData, ["id", "name", "maxMark"]));
+  if (!parsed.success) return { error: "errorSubject" };
+  const result = await updateSubject(parsed.data.id, parsed.data);
+  if (result !== "ok") return { error: result === "has_marks" ? "subjectHasMarks" : "errorSave" };
+  revalidatePath("/marks", "layout");
+  return { info: "subjectSaved" };
+}
+
+/** Owner or manager: remove a subject added by mistake. */
+export async function removeSubjectAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const id = subjectEditSchema.shape.id.safeParse(formData.get("id"));
+  if (!id.success) return { error: "errorSave" };
+  const result = await deleteSubject(id.data);
+  if (result !== "ok") return { error: result === "has_marks" ? "subjectHasMarks" : "errorSave" };
+  revalidatePath("/marks", "layout");
+  return undefined;
 }
 
 export async function saveMarksAction(_prev: FormState, formData: FormData): Promise<FormState> {

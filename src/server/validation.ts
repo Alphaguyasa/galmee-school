@@ -76,6 +76,9 @@ export const feePlanSchema = z.object({
   amount: amountSchema,
 });
 
+/** A fee can change its name and amount; for another grade or period a new fee is added. */
+export const feePlanEditSchema = z.object({ id: z.uuid(), name: feePlanSchema.shape.name, amount: amountSchema });
+
 export const generateSchema = z.object({
   period: z
     .string()
@@ -145,6 +148,8 @@ export const subjectSchema = z.object({
   grade: z.string().trim().max(30),
   maxMark: markSchema.refine((n) => n > 0 && n <= 1000),
 });
+
+export const subjectEditSchema = z.object({ id: z.uuid(), name: subjectSchema.shape.name, maxMark: subjectSchema.shape.maxMark });
 
 export const teacherSubjectSchema = z.object({
   userId: z.uuid(),

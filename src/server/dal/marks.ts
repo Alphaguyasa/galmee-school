@@ -22,6 +22,34 @@ export async function createSubject(input: { name: string; grade: string | null;
   return { ok: !error };
 }
 
+/** Subjects that already have marks: they keep their maximum and cannot be removed. */
+export async function subjectsWithMarks(ids: string[]): Promise<Set<string>> {
+  const supabase = await createClient();
+  const found = await Promise.all(ids.map((id) => supabase.from("sc_grades").select("id", { count: "exact", head: true }).eq("subject_id", id)));
+  if (found.some((f) => f.error)) throw new Error("Could not check the marks");
+  return new Set(ids.filter((_, i) => (found[i].count ?? 0) > 0));
+}
+
+export type SubjectChange = "ok" | "has_marks" | "failed";
+
+/** Renames a subject; a new maximum only while it has no marks (85 out of 100 must not become 85 out of 50). */
+export async function updateSubject(id: string, input: { name: string; maxMark: number }): Promise<SubjectChange> {
+  const before = await getSubject(id);
+  if (!before) return "failed";
+  if (before.maxMark !== input.maxMark && (await subjectsWithMarks([id])).has(id)) return "has_marks";
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_subjects").update({ name: input.name, max_mark: input.maxMark }).eq("id", id).select("id").maybeSingle();
+  return error || !data ? "failed" : "ok";
+}
+
+/** Removes a subject nobody has marks in. */
+export async function deleteSubject(id: string): Promise<SubjectChange> {
+  if ((await subjectsWithMarks([id])).has(id)) return "has_marks";
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_subjects").delete().eq("id", id).select("id").maybeSingle();
+  return error || !data ? "failed" : "ok";
+}
+
 export async function getSubject(id: string): Promise<SubjectDTO | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("sc_subjects").select("id, name, grade, max_mark").eq("id", id).maybeSingle();

@@ -6,7 +6,7 @@ import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
-export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number };
+export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number; active: boolean };
 export type ClassUnpaidDTO = {
   classId: string;
   classLabel: string;
@@ -44,11 +44,20 @@ export async function listFeePlans(): Promise<FeePlanDTO[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("sc_fee_plans")
-    .select("id, name, grade, period, amount")
-    .eq("active", true)
+    .select("id, name, grade, period, amount, active")
+    // The hidden fee that carries balances from before is not one the school bills.
+    .eq("is_opening", false)
+    .order("active", { ascending: false })
     .order("name");
   if (error) throw new Error("Could not load fee plans");
-  return data;
+  return data.map((p) => ({ ...p, amount: Number(p.amount) }));
+}
+
+/** Changes a fee for the bills to come; bills already made keep their own amount and name. */
+export async function updateFeePlan(id: string, change: { name: string; amount: number } | { active: boolean }): Promise<boolean> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_fee_plans").update(change).eq("id", id).eq("is_opening", false).select("id").maybeSingle();
+  return !error && Boolean(data);
 }
 
 export async function createFeePlan(input: {

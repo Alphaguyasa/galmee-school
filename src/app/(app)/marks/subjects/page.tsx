@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { AssignTeacherForm, RemoveTeacherButton, SubjectForm } from "@/components/marks-forms";
+import { SubjectEditor } from "@/components/subject-editor";
 import { teachersBySubject } from "@/lib/teacher-subjects";
-import { listStaff, listSubjects, listTeacherSubjects } from "@/server/dal/marks";
+import { listStaff, listSubjects, listTeacherSubjects, subjectsWithMarks } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
 
@@ -18,6 +19,7 @@ export default async function SubjectsPage() {
     listTeacherSubjects(),
     getTranslations("marks"),
   ]);
+  const withMarks = await subjectsWithMarks(subjects.map((s) => s.id));
   const grades = [...new Set(classes.map((c) => c.grade))];
   const teachers = staff.filter((p) => p.role === "staff");
   const bySubject = teachersBySubject(assignments, new Map(teachers.map((p) => [p.userId, p.fullName])));
@@ -52,6 +54,7 @@ export default async function SubjectsPage() {
                     ))}
                   </ul>
                 ) : null}
+                <SubjectEditor id={s.id} name={s.name} maxMark={s.maxMark} hasMarks={withMarks.has(s.id)} />
               </li>
             );
           })}
@@ -59,6 +62,7 @@ export default async function SubjectsPage() {
       ) : (
         <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("noSubjects")}</p>
       )}
+      <h2 className="text-lg font-semibold">{t("addSubject")}</h2>
       <SubjectForm grades={grades} />
 
       {subjects.length > 0 ? (

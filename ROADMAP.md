@@ -83,7 +83,7 @@
 - [x] A student who left the school: off the register, attendance and new bills, with old bills, receipts and marks kept; one tap brings them back
 - [x] A refused save keeps what was typed (adding and editing a student)
 - [x] Long lists are read completely: attendance follow-up and class attendance, collections, parent contacts, marks of big classes and the fee reports now read past the first 1000 rows (two weeks of a school of 120 is already more)
-- [ ] Edit and switch off fee plans and subjects
+- [x] Change a fee's name or amount for the bills to come, stop billing it or start again; rename a subject, and change its maximum or remove it while it has no marks
 
 ## M3: Notifications
 

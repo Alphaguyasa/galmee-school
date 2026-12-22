@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { addOpeningBalance, createFeePlan, generateInvoices, queueFeeReminders } from "@/server/dal/fees";
+import { addOpeningBalance, createFeePlan, generateInvoices, queueFeeReminders, updateFeePlan } from "@/server/dal/fees";
 import type { BillingPreview } from "@/lib/billing-preview";
 import { getBillingPreview } from "@/server/dal/billing-preview";
 import { getSession } from "@/server/dal/session";
-import { feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
+import { feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
 
 export async function addFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -20,6 +20,28 @@ export async function addFeePlanAction(_prev: FormState, formData: FormData): Pr
   if (!ok) return { error: "errorSave" };
   revalidatePath("/fees", "layout");
   return { info: "planAdded" };
+}
+
+/** Owner or manager: a new name or amount for the bills to come. */
+export async function editFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const parsed = feePlanEditSchema.safeParse(formToObject(formData, ["id", "name", "amount"]));
+  if (!parsed.success) return { error: "errorPlan" };
+  const { id, name, amount } = parsed.data;
+  if (!(await updateFeePlan(id, { name, amount }))) return { error: "errorSave" };
+  revalidatePath("/fees", "layout");
+  return { info: "planSaved" };
+}
+
+/** Owner or manager: stop billing a fee, or start again. */
+export async function toggleFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const id = feePlanEditSchema.shape.id.safeParse(formData.get("id"));
+  if (!id.success || !(await updateFeePlan(id.data, { active: formData.get("active") === "1" }))) return { error: "errorSave" };
+  revalidatePath("/fees", "layout");
+  return undefined;
 }
 
 export async function generateInvoicesAction(_prev: FormState, formData: FormData): Promise<FormState> {

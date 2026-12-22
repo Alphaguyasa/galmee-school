@@ -243,7 +243,15 @@
     "previewNothing": "Yeroo kanaaf kan uumamu hin jiru.",
     "previewAlready": "{count, plural, one {Barataan # yeroo kanaaf guutummaatti gaafatameera.} other {Barattoonni # yeroo kanaaf guutummaatti gaafatamaniiru.}}",
     "previewNoFee": "{count, plural, one {Barataan # kutaa isaatiif kaffaltii akkasii hin qabu. Karoora kaffaltii mirkaneessi.} other {Barattoonni # kutaa isaaniitiif kaffaltii akkasii hin qaban. Karoora kaffaltii mirkaneessi.}}",
-    "errorPreview": "Shallaguun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali."
+    "errorPreview": "Shallaguun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali.",
+    "planEdit": "Jijjiiri",
+    "planSave": "Olkaa'i",
+    "planCancel": "Dhiisi",
+    "planSaved": "Olkaa'ameera. Gaaffiiwwan kaffaltii haaraan itti fayyadamu.",
+    "planEditHint": "Gaaffiiwwan kaffaltii ammaa booda uumaman qofaaf. Kan jiran hanga isaanii qabatanii turu.",
+    "planStop": "Gaafachuu dhaabi",
+    "planStart": "Irra deebi'ii gaafadhu",
+    "planOff": "amma hin gaafatamu"
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -331,7 +339,13 @@
     "changeNew": "{mark} (galmee jalqabaa)",
     "changeFromTo": "{from} → {to}",
     "changeBy": "{name} · {date} {time}",
-    "changeByUnknown": "Hojjetaa duraanii"
+    "changeByUnknown": "Hojjetaa duraanii",
+    "subjectEdit": "Jijjiiri",
+    "subjectSave": "Olkaa'i",
+    "subjectCancel": "Dhiisi",
+    "subjectSaved": "Gosti barnootaa olkaa'ameera.",
+    "subjectRemove": "Gosa barnootaa kana haqi",
+    "subjectHasMarks": "Gosti barnootaa kun qabxii waan qabuuf qabxiin olaanaan hin jijjiiramu, haqamuus hin danda'u."
   },
   "classResults": {
     "back": "Gara qabxiitti deebi'i",

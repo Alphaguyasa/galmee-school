@@ -243,7 +243,15 @@
     "previewNothing": "ለዚህ ጊዜ የሚፈጠር የለም።",
     "previewAlready": "{count, plural, one {# ተማሪ ለዚህ ጊዜ ሙሉ በሙሉ ተጠይቋል።} other {# ተማሪዎች ለዚህ ጊዜ ሙሉ በሙሉ ተጠይቀዋል።}}",
     "previewNoFee": "{count, plural, one {# ተማሪ ለክፍሉ እንዲህ ያለ ክፍያ የለውም። የክፍያ ዕቅዶችን ያረጋግጡ።} other {# ተማሪዎች ለክፍላቸው እንዲህ ያለ ክፍያ የላቸውም። የክፍያ ዕቅዶችን ያረጋግጡ።}}",
-    "errorPreview": "ማስላት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
+    "errorPreview": "ማስላት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+    "planEdit": "ቀይር",
+    "planSave": "አስቀምጥ",
+    "planCancel": "ተው",
+    "planSaved": "ተቀምጧል። አዲስ የክፍያ ጥያቄዎች ይጠቀሙበታል።",
+    "planEditHint": "ከአሁን በኋላ ለሚፈጠሩ የክፍያ ጥያቄዎች ብቻ። ያሉት መጠናቸውን ይይዛሉ።",
+    "planStop": "መጠየቅ አቁም",
+    "planStart": "እንደገና ጠይቅ",
+    "planOff": "አሁን አይጠየቅም"
   },
   "attendance": {
     "title": "የተማሪዎች መገኘት",
@@ -331,7 +339,13 @@
     "changeNew": "{mark} (የመጀመሪያ ግቤት)",
     "changeFromTo": "{from} → {to}",
     "changeBy": "{name} · {date} {time}",
-    "changeByUnknown": "የቀድሞ ሠራተኛ"
+    "changeByUnknown": "የቀድሞ ሠራተኛ",
+    "subjectEdit": "ቀይር",
+    "subjectSave": "አስቀምጥ",
+    "subjectCancel": "ተው",
+    "subjectSaved": "የትምህርት ዓይነቱ ተቀምጧል።",
+    "subjectRemove": "ይህን የትምህርት ዓይነት አስወግድ",
+    "subjectHasMarks": "ይህ የትምህርት ዓይነት ውጤት ስላለው ከፍተኛ ውጤቱ አይቀየርም፣ ሊወገድም አይችልም።"
   },
   "classResults": {
     "back": "ወደ ውጤት ተመለስ",

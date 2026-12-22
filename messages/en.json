@@ -243,7 +243,15 @@
     "previewNothing": "Nothing to create for this period.",
     "previewAlready": "{count, plural, one {# student already has all invoices for this period.} other {# students already have all invoices for this period.}}",
     "previewNoFee": "{count, plural, one {# student has no fee of this kind for their grade. Check the fee plans.} other {# students have no fee of this kind for their grade. Check the fee plans.}}",
-    "errorPreview": "Could not work this out. Check your connection and try again."
+    "errorPreview": "Could not work this out. Check your connection and try again.",
+    "planEdit": "Change",
+    "planSave": "Save",
+    "planCancel": "Cancel",
+    "planSaved": "Saved. New invoices use it.",
+    "planEditHint": "Only for invoices made from now on. Invoices already made keep their amount.",
+    "planStop": "Stop billing",
+    "planStart": "Bill again",
+    "planOff": "not billed now"
   },
   "attendance": {
     "title": "Attendance",
@@ -331,7 +339,13 @@
     "changeNew": "{mark} (first entry)",
     "changeFromTo": "{from} → {to}",
     "changeBy": "{name} · {date} {time}",
-    "changeByUnknown": "Former staff member"
+    "changeByUnknown": "Former staff member",
+    "subjectEdit": "Change",
+    "subjectSave": "Save",
+    "subjectCancel": "Cancel",
+    "subjectSaved": "Subject saved.",
+    "subjectRemove": "Remove this subject",
+    "subjectHasMarks": "This subject has marks, so its maximum stays and it cannot be removed."
   },
   "classResults": {
     "back": "Back to marks",

@@ -1,21 +1,19 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
+import { FeePlanRow } from "@/components/fee-plan-row";
 import { FeePlanForm } from "@/components/fee-forms";
-import type { Locale } from "@/i18n/config";
-import { formatBirr } from "@/lib/money";
 import { listFeePlans } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
 
 export default async function FeePlansPage() {
-  const [{ profile }, plans, classes, t, locale] = await Promise.all([
+  const [{ profile }, plans, classes, t] = await Promise.all([
     getSession(),
     listFeePlans(),
     listClasses(),
     getTranslations("fees"),
-    getLocale() as Promise<Locale>,
   ]);
   if (profile.role === "staff") redirect("/fees");
   const grades = [...new Set(classes.map((c) => c.grade))];
@@ -31,20 +29,13 @@ export default async function FeePlansPage() {
       {plans.length > 0 ? (
         <ul className="border-t">
           {plans.map((p) => (
-            <li key={p.id} className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-2 border-b py-2">
-              <span className="grid min-w-0">
-                <span className="truncate font-semibold">{p.name}</span>
-                <span className="truncate text-sm text-muted-foreground">
-                  {p.grade ?? t("allGrades")} · {periodWord[p.period] ?? p.period}
-                </span>
-              </span>
-              <span className="num font-semibold">{formatBirr(p.amount, locale)}</span>
-            </li>
+            <FeePlanRow key={p.id} id={p.id} name={p.name} amount={p.amount} active={p.active} about={`${p.grade ?? t("allGrades")} · ${periodWord[p.period] ?? p.period}`} />
           ))}
         </ul>
       ) : (
         <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("noPlans")}</p>
       )}
+      <h2 className="text-lg font-semibold">{t("addPlan")}</h2>
       <FeePlanForm grades={grades} />
     </div>
   );
