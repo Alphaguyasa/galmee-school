@@ -131,3 +131,10 @@
 - [x] Blank class list to print: names in roll order with empty columns for a teacher's paper register
 - [x] Attendance sheet for a month: one class, every school day of the Ethiopian month, totals per student, printed sideways on A4
 - [x] Fee notes to print and send home with students who owe, for parents without a phone
+
+## M-daily: a school day without trouble
+
+- [x] Attendance without network: the marks wait on the phone, the class shows what still waits, and marks that could not replace someone else's for an earlier day are shown instead of disappearing
+- [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
+- [x] A record that does not exist shows a clear page inside the app, with the navigation still there
+- [ ] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right

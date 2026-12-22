@@ -46,9 +46,10 @@ export function buildFeePayment(input: {
 }
 
 /** Message key (namespace `fees`) for a payment the server refused while the user waited. */
-export function paymentErrorKey(message: string): "errorOverpayment" | "errorAmount" | "errorPayment" {
+export function paymentErrorKey(message: string): "errorOverpayment" | "errorAmount" | "errorLocked" | "errorPayment" {
   if (message.includes("overpayment")) return "errorOverpayment";
   if (message.includes("invalid_amount")) return "errorAmount";
+  if (/^(locked|paused)$/.test(message.trim())) return "errorLocked";
   return "errorPayment";
 }
 

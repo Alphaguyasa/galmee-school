@@ -15,6 +15,8 @@ import type { Locale } from "@/i18n/config";
 import type { BillingPreview } from "@/lib/billing-preview";
 import { buildFeePayment, paymentErrorKey, receiptIdOf } from "@/lib/fee-payment";
 import { formatBirr } from "@/lib/money";
+import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useBilling } from "@/lib/galmee/use-billing";
 import { getOffline } from "@/lib/offline";
 
 export function GenerateInvoicesForm({
@@ -172,6 +174,7 @@ export function PaymentForm({
   const t = useTranslations("fees");
   const locale = useLocale() as Locale;
   const router = useRouter();
+  const { locked } = useBilling();
   // One id per form: retries of the same submit cannot record the payment twice.
   const [clientRef] = useState(() => crypto.randomUUID());
   const [pending, setPending] = useState(false);
@@ -207,8 +210,8 @@ export function PaymentForm({
       } else {
         setError(paymentErrorKey(result.error.message));
       }
-    } catch {
-      setError("errorPayment");
+    } catch (e) {
+      setError(e instanceof QueueClosedError ? "errorLocked" : "errorPayment");
     }
     setPending(false);
   }
@@ -255,12 +258,12 @@ export function PaymentForm({
         <Label htmlFor="reference">{t("reference")}</Label>
         <Input id="reference" name="reference" autoComplete="off" maxLength={60} />
       </div>
-      {error ? (
+      {error || locked ? (
         <p role="alert" className="text-sm text-destructive">
-          {t(error)}
+          {t(locked ? "errorLocked" : error!)}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
+      <Button type="submit" size="lg" disabled={pending || locked} aria-busy={pending}>
         {t("recordPayment")}
       </Button>
     </form>

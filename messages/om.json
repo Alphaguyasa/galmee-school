@@ -262,7 +262,8 @@
     "planEditHint": "Gaaffiiwwan kaffaltii ammaa booda uumaman qofaaf. Kan jiran hanga isaanii qabatanii turu.",
     "planStop": "Gaafachuu dhaabi",
     "planStart": "Irra deebi'ii gaafadhu",
-    "planOff": "amma hin gaafatamu"
+    "planOff": "amma hin gaafatamu",
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -282,7 +283,10 @@
     "errorRole": "Kana kan raawwachuu danda'an abbaa qabeenyaa ykn hoogganaa qofa.",
     "errorDay": "Har'a ykn guyyaa darbe filadhaa.",
     "errorSave": "Olkaa'uun hin danda'amne. Quunnamtii keessan mirkaneeffadhaa irra deebi'aa yaalaa.",
-    "savedSms": "Argamuun olkaa'ameera. {count, plural, one {Maatiin barataa hafe # SMS ni argata.} other {Maatiin barattoota hafan # SMS ni argatu.}}"
+    "savedSms": "Argamuun olkaa'ameera. {count, plural, one {Maatiin barataa hafe # SMS ni argata.} other {Maatiin barattoota hafan # SMS ni argatu.}}",
+    "savedOnPhone": "Neetworkiin hin jiru: argamuun bilbila kana irratti olkaa'ameera; interneetiin yommuu deebi'u ni ergama.",
+    "waitingHere": "Argamuun kun ammallee bilbila kana irratti eegaa jira.",
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "marks": {
     "title": "Qabxii",
@@ -377,7 +381,9 @@
     "error_invoice_not_found": "Gaaffiin kaffaltii kun mana barumsaa keessa hin jiru.",
     "error_invalid_amount": "Hanga kun hin fudhatamne.",
     "error_forbidden": "Gaheen kee kaffaltii kana galmeessuu hin danda'u.",
-    "error_other": "Sarvarri hin fudhanne. Mirkaneessiitii irra deebi'ii galchi."
+    "error_other": "Sarvarri hin fudhanne. Mirkaneessiitii irra deebi'ii galchi.",
+    "queuedAttendance": "Argamuu · {day} · {count, plural, one {Barataa #} other {Barattoota #}}",
+    "error_attendance_locked": "Barattoota kana keessaa muraasni guyyaa sanaaf duraan kan biraa qabu. Kan jijjiiruu danda'an abbaa qabeenyaa ykn hoogganaa qofa; kan hafe olkaa'ameera."
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",

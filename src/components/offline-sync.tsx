@@ -8,10 +8,11 @@ import { SyncChip } from "@/components/galmee/sync-chip";
 import type { Locale } from "@/i18n/config";
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
 import { useQueueEntries, useSyncState, useSyncTriggers } from "@/lib/galmee/use-sync-state";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
-import { getOffline, PAYMENT_ERROR_CODES } from "@/lib/offline";
+import { getOffline, REFUSAL_CODES } from "@/lib/offline";
 
-/** Header chip for fee payments waiting on this phone; tap opens the list. Replays on reconnect and refreshes the screen. */
+/** Header chip for fee payments and attendance waiting on this phone; tap opens the list. Replays on reconnect and refreshes the screen. */
 export function OfflineSync({ role }: { role: string }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("offlineQueue");
@@ -38,9 +39,12 @@ export function OfflineSync({ role }: { role: string }) {
     };
   }, []);
 
-  const summarize = (e: QueueEntry) => t("queuedPayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) });
+  const summarize = (e: QueueEntry) =>
+    e.rpc === "sc_save_attendance"
+      ? t("queuedAttendance", { day: formatEthiopianDate(String(e.args.p_day), locale), count: Array.isArray(e.args.p_marks) ? e.args.p_marks.length : 0 })
+      : t("queuedPayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) });
   const describeError = (message: string) => {
-    const code = PAYMENT_ERROR_CODES.find((c) => message.includes(c));
+    const code = REFUSAL_CODES.find((c) => message.includes(c));
     return t(code ? `error_${code}` : "error_other");
   };
 

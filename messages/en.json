@@ -262,7 +262,8 @@
     "planEditHint": "Only for invoices made from now on. Invoices already made keep their amount.",
     "planStop": "Stop billing",
     "planStart": "Bill again",
-    "planOff": "not billed now"
+    "planOff": "not billed now",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "attendance": {
     "title": "Attendance",
@@ -282,7 +283,10 @@
     "errorRole": "Only the owner or a manager can do this.",
     "errorDay": "Choose today or a past day.",
     "errorSave": "Could not save. Check your connection and try again.",
-    "savedSms": "Attendance saved. {count, plural, one {The parent of # absent student gets an SMS.} other {Parents of # absent students get an SMS.}}"
+    "savedSms": "Attendance saved. {count, plural, one {The parent of # absent student gets an SMS.} other {Parents of # absent students get an SMS.}}",
+    "savedOnPhone": "No network: the attendance is saved on this phone and will be sent when the internet is back.",
+    "waitingHere": "These marks are still waiting on this phone.",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "marks": {
     "title": "Marks",
@@ -377,7 +381,9 @@
     "error_invoice_not_found": "This invoice is no longer in the school.",
     "error_invalid_amount": "The amount was not accepted.",
     "error_forbidden": "Your role may not record this payment.",
-    "error_other": "The server refused this. Check it and enter it again."
+    "error_other": "The server refused this. Check it and enter it again.",
+    "queuedAttendance": "Attendance · {day} · {count, plural, one {# student} other {# students}}",
+    "error_attendance_locked": "Some of these students already had other marks for that day. Only the owner or a manager can change them; the rest was saved."
   },
   "export": {
     "title": "Keep a copy of everything",
