@@ -221,3 +221,14 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* A class list with a month of columns is printed sideways. */
+@page classlist {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  .class-list-wide {
+    page: classlist;
+  }
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { CalendarPlus, Contact, FileUp, IdCard, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
+import { CalendarPlus, Contact, FileUp, IdCard, ListOrdered, Phone, School, Search, Settings2, UserPlus, Users } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -18,11 +18,12 @@ export default async function StudentsPage({
 }) {
   const query = registerQuerySchema.parse(await searchParams);
   const year = currentSchoolYear();
-  const [{ profile }, classes, t, ti] = await Promise.all([
+  const [{ profile }, classes, t, ti, tList] = await Promise.all([
     getSession(),
     listClasses(),
     getTranslations("students"),
     getTranslations("studentImport"),
+    getTranslations("classList"),
   ]);
   const canManage = profile.role !== "staff";
   const q = query.q || undefined;
@@ -48,6 +49,12 @@ export default async function StudentsPage({
             <Link href={`/students/id-cards?class=${selected.id}`} className={buttonVariants({ variant: "outline" })}>
               <IdCard aria-hidden />
               {t("idCards")}
+            </Link>
+          ) : null}
+          {selected ? (
+            <Link href={`/students/list?class=${selected.id}`} className={buttonVariants({ variant: "outline" })}>
+              <ListOrdered aria-hidden />
+              {tList("link")}
             </Link>
           ) : null}
           <Link href="/students/parents" className={buttonVariants({ variant: "outline" })}>

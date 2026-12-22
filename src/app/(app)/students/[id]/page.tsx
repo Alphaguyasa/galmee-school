@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, BadgePercent, CircleCheck, CircleDashed, CircleAlert, Pencil, Phone, ReceiptText } from "lucide-react";
+import { ArrowLeft, BadgePercent, CircleCheck, CircleDashed, CircleAlert, FileText, Pencil, Phone, ReceiptText } from "lucide-react";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,7 +11,6 @@ import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { addisToday, shiftDay } from "@/lib/school-year";
 import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
-import { cn } from "@/lib/utils";
 import { listClassTermRanks } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listStudentDiscounts } from "@/server/dal/student-edit";
@@ -23,9 +22,10 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   if (!uuidParam.safeParse(id).success) notFound();
   const today = addisToday();
   const since = shiftDay(today, -30);
-  const [s, t, tf, tfam, tm, locale, session] = await Promise.all([
+  const [s, t, tl, tf, tfam, tm, locale, session] = await Promise.all([
     getStudentProfile(id, since),
     getTranslations("student"),
+    getTranslations("letter"),
     getTranslations("fees"),
     getTranslations("family"),
     getTranslations("marks"),
@@ -77,10 +77,16 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             </ul>
           ) : null}
           {office ? (
-            <Link href={`/students/${s.studentId}/edit`} className={cn(buttonVariants({ variant: "outline" }), "mt-1 w-fit")}>
-              <Pencil className="size-4" aria-hidden />
-              {t("edit")}
-            </Link>
+            <div className="mt-1 flex flex-wrap gap-2">
+              <Link href={`/students/${s.studentId}/edit`} className={buttonVariants({ variant: "outline" })}>
+                <Pencil className="size-4" aria-hidden />
+                {t("edit")}
+              </Link>
+              <Link href={`/students/${s.studentId}/letter`} prefetch={false} className={buttonVariants({ variant: "outline" })}>
+                <FileText className="size-4" aria-hidden />
+                {tl("link")}
+              </Link>
+            </div>
           ) : null}
         </div>
       </div>

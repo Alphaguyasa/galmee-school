@@ -127,5 +127,5 @@
 
 - [x] Subscription page for owner and manager: plan, state, price and the payments sent, and a note under the header when a payment is due. Payment steps show once `GALMEE_PAY_TO` is set
 - [x] Classes: change a grade or section name, hide a class without students, bring it back by adding it again. Every list shows KG first and Grade 2 before Grade 10
-- [ ] Leaving letter: a printable letter for a student who moves to another school, with class, attendance, average, and whether the fees are paid
-- [ ] Blank class list to print: names in roll order with empty columns for a teacher's paper register
+- [x] Leaving letter: a printable letter for a student who moves to another school, with class, attendance, average, and whether the fees are paid
+- [x] Blank class list to print: names in roll order with empty columns for a teacher's paper register
