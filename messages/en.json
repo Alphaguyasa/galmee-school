@@ -12,6 +12,9 @@
     "marks": "Marks"
   },
   "common": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page does not exist or is not part of your school.",
+    "notFoundHome": "Go to home",
     "language": "Language",
     "offline": "You are offline",
     "offlineBody": "Galmee will reconnect automatically. Fee payments you record offline will sync when the internet is back.",

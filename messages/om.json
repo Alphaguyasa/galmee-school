@@ -12,6 +12,9 @@
     "marks": "Qabxii"
   },
   "common": {
+    "notFoundTitle": "Fuulli hin argamne",
+    "notFoundBody": "Fuulli kun hin jiru ykn kan mana barumsaa keetii miti.",
+    "notFoundHome": "Gara fuula duraatti deemi",
     "language": "Afaan",
     "offline": "Interneetii hin qabdu",
     "offlineBody": "Galmeen ofumaan deebi'ee ni walqunnama. Kaffaltiin interneetii malee galmeessite yeroo interneetiin deebi'u ni ergama.",
