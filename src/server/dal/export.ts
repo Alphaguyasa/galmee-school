@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { listCancellations } from "./cancellations";
 import { getSession } from "./session";
 
 /** Rows read per request (the API returns at most 1000) and the most read from one table. */
@@ -87,6 +88,11 @@ export async function exportSchoolData(): Promise<ExportResult> {
         readAll("sc_attendance", "id, enrollment_id, day, status, created_at", "day"),
         readAll("profiles", "user_id, full_name, role", "user_id"),
       ]);
+    const cancelled = new Map((await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString(), EXPORT_ROW_CAP)).map((c) => [c.receiptId, c]));
+    for (const r of receipts.rows) {
+      const c = cancelled.get(String(r.id));
+      if (c) Object.assign(r, { cancelled_at: c.at, cancel_reason: c.reason });
+    }
     return {
       ok: true,
       data: { tenantName: session.tenant.name, classes, guardians, students, enrollments, feePlans, invoices, receipts, subjects, marks, attendance, staff },

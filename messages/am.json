@@ -263,7 +263,23 @@
     "planStop": "መጠየቅ አቁም",
     "planStart": "እንደገና ጠይቅ",
     "planOff": "አሁን አይጠየቅም",
-    "errorLocked": "ለማየት ብቻ፦ የደንበኝነት ክፍያ ስላልተከፈለ አዲስ ነገር መመዝገብ አይቻልም። ባለቤቱ ወይም ሥራ አስኪያጁ በደንበኝነት ገጹ ላይ መክፈል ይችላሉ።"
+    "errorLocked": "ለማየት ብቻ፦ የደንበኝነት ክፍያ ስላልተከፈለ አዲስ ነገር መመዝገብ አይቻልም። ባለቤቱ ወይም ሥራ አስኪያጁ በደንበኝነት ገጹ ላይ መክፈል ይችላሉ።",
+    "cancelled": "ተሰርዟል",
+    "cancelOpen": "በስህተት ተመዝግቧል?",
+    "cancelTitle": "ደረሰኝ ቁ. {no}ን ሰርዝ",
+    "cancelExplain": "ደረሰኙ «ተሰርዟል» ተብሎ ይቆያል። ክፍያው በ{amount} እንደገና ይከፈታል፣ የዛሬው ገንዘብ በዚያው ይቀንሳል፣ ለወላጅም በSMS ይነገራል። ይህ አይመለስም፤ ከዚያ በኋላ ትክክለኛውን ክፍያ ይመዝግቡ።",
+    "cancelWhy": "ለምን?",
+    "cancelReasons": {
+      "wrongStudent": "የተሳሳተ ተማሪ",
+      "wrongAmount": "የተሳሳተ መጠን",
+      "twice": "ሁለት ጊዜ ተመዝግቧል",
+      "other": "ሌላ ምክንያት"
+    },
+    "cancelOther": "ምክንያቱን ይጻፉ",
+    "cancelYes": "ይህን ደረሰኝ ሰርዝ",
+    "cancelNo": "ይቆይ",
+    "cancelErrorRole": "ደረሰኝ መሰረዝ የሚችሉት ባለቤቱ ወይም ሥራ አስኪያጁ ብቻ ናቸው።",
+    "cancelErrorReason": "ምክንያት ይምረጡ ወይም ይጻፉ።"
   },
   "attendance": {
     "title": "የተማሪዎች መገኘት",
@@ -450,7 +466,9 @@
       "mark": "ውጤት",
       "updated": "የተሻሻለበት",
       "day": "ቀን",
-      "role": "ሚና"
+      "role": "ሚና",
+      "cancelledAt": "የተሰረዘበት ቀን",
+      "cancelReason": "የተሰረዘበት ምክንያት"
     },
     "value": {
       "gender": {
@@ -746,7 +764,8 @@
     "reportCard": "የውጤት ካርድ",
     "edit": "አስተካክል",
     "discountAuto": "በራሱ የተገኘ",
-    "discountGiven": "በቢሮው የተሰጠ"
+    "discountGiven": "በቢሮው የተሰጠ",
+    "receiptCancelled": "ተሰርዟል"
   },
   "followUp": {
     "back": "መገኘት",

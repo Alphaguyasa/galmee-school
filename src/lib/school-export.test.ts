@@ -31,6 +31,7 @@ const data: SchoolExportInput = {
   ]),
   receipts: table([
     { id: "r1", invoice_id: "i1", payment_id: "pay1", receipt_no: "SC-000001", amount: 300.5, method: "telebirr", client_ref: "ref-1", received_by: "u1", created_at: "2026-11-12T08:00:00Z" },
+    { id: "r2", invoice_id: "i1", payment_id: "pay2", receipt_no: "SC-000002", amount: 10, method: "cash", client_ref: null, received_by: null, created_at: "2026-11-13T08:00:00Z", cancelled_at: "2026-11-14T08:00:00Z", cancel_reason: "Recorded twice" },
   ]),
   subjects: table([{ id: "sub1", name: "Maths", grade: "3", max_mark: 100, sort_order: 1, created_at: "2026-09-10T08:00:00Z" }]),
   marks: table([{ id: "m1", enrollment_id: "e1", subject_id: "sub1", term: 1, mark: 87.5, updated_at: "2026-11-20T08:00:00Z" }]),
@@ -75,7 +76,8 @@ describe("schoolExportSheets", () => {
     const fee = sheet("Fees")[1];
     expect(fee).toEqual(["i1", "Chaltu T.", "3 A", 2019, "2019-03", "Hidar", "Grade 3 monthly", 800, 300.5, 499.5, "2026-11-30", "Partly paid", "2026-11-10T08:00:00Z"]);
     const receipt = sheet("Receipts")[1];
-    expect(receipt).toEqual(["SC-000001", "2026-11-12T08:00:00Z", "Chaltu T.", "3 A", "Hidar", 300.5, "Telebirr", "Hana M.", "i1", "pay1", "ref-1"]);
+    expect(receipt).toEqual(["SC-000001", "2026-11-12T08:00:00Z", "Chaltu T.", "3 A", "Hidar", 300.5, "Telebirr", "Hana M.", "i1", "pay1", "ref-1", null, null]);
+    expect(sheet("Receipts")[2].slice(-2)).toEqual(["2026-11-14T08:00:00Z", "Recorded twice"]);
   });
 
   it("names the student, class and subject on marks and attendance", () => {

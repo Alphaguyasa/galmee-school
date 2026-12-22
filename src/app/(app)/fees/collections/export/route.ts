@@ -32,9 +32,10 @@ export async function GET(request: Request) {
       r.createdAt,
       r.fullName,
       r.classLabel,
-      r.description,
+      r.cancelReason === null ? r.description : `${r.description} (${t("cancelled")}: ${r.cancelReason})`,
       t(payMethodKey(r.method)),
-      r.amount.toFixed(2),
+      // As a number when below zero: text that starts with "-" is made harmless and would no longer add up.
+      r.amount < 0 ? r.amount : r.amount.toFixed(2),
     ]),
   ]);
   const { year, month, day: d } = parseGregorian(from);

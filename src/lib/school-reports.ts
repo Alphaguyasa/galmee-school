@@ -170,6 +170,9 @@ export function receiptRow(
     fee: r.description ?? "",
     method: methodLabel(r.method ?? ""),
     amount: num(r.amount),
+    /** A line that takes a cancelled receipt out again (below zero) is not a receipt given. */
+    given: num(r.amount) < 0 ? 0 : 1,
+    cancelled: Math.max(0, -num(r.amount)),
   };
 }
 
@@ -220,8 +223,8 @@ export const SCHOOL_REPORTS: ReportDef[] = [
     source: { view: SOURCES.collected },
     tiles: [
       { key: "amount", label: L("Collected", "የተሰበሰበ", "Kan walitti qabame"), agg: "sum", col: "amount", money: true },
-      { key: "count", label: L("Receipts", "ደረሰኞች", "Nagahee"), agg: "count" },
-      { key: "avg", label: L("Average", "አማካይ", "Giddugaleessa"), agg: "avg", col: "amount", money: true },
+      { key: "count", label: L("Receipts", "ደረሰኞች", "Nagahee"), agg: "sum", col: "given" },
+      { key: "cancelled", label: L("Cancelled", "የተሰረዘ", "Kan haqame"), agg: "sum", col: "cancelled", money: true },
     ],
     columns: [
       { key: "created_at", label: L("Date", "ቀን", "Guyyaa"), eth_date: true },

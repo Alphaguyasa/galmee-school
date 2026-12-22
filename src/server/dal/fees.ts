@@ -5,7 +5,9 @@ import { sumMoney } from "@/lib/money";
 import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { readPages } from "@/lib/read-pages";
 import type { SlipBill } from "@/lib/fee-slips";
+import { paidUpTo } from "@/lib/receipt-cancel";
 import { createClient } from "@/lib/supabase/server";
+import { listCancellations, listCancelledOfInvoices } from "./cancellations";
 
 export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number; active: boolean };
 export type ClassUnpaidDTO = {
@@ -39,6 +41,8 @@ export type ReceiptDTO = {
   invoiceId: string;
   /** Still owed on the invoice right after this payment. */
   remaining: number;
+  /** When and why it was cancelled, or null. */
+  cancelled: { at: string; reason: string } | null;
 };
 
 export async function listFeePlans(): Promise<FeePlanDTO[]> {
@@ -219,22 +223,26 @@ export async function queueFeeReminders(classId: string, periodKey: string): Pro
   return { ok: true, queued: r.queued, noPhone: r.no_phone, alreadyToday: r.already_today };
 }
 
-export type InvoiceReceiptDTO = { receiptId: string; receiptNo: number; amount: number; createdAt: string };
+export type InvoiceReceiptDTO = { receiptId: string; receiptNo: number; amount: number; createdAt: string; cancelled: boolean };
 
 /** Every receipt issued against one invoice, oldest first (for reprints). */
 export async function listInvoiceReceipts(invoiceId: string): Promise<InvoiceReceiptDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sc_receipt_details")
-    .select("receipt_id, receipt_no, amount, created_at")
-    .eq("invoice_id", invoiceId)
-    .order("receipt_no");
+  const [{ data, error }, cancelled] = await Promise.all([
+    supabase
+      .from("sc_receipt_details")
+      .select("receipt_id, receipt_no, amount, created_at")
+      .eq("invoice_id", invoiceId)
+      .order("receipt_no"),
+    listCancelledOfInvoices([invoiceId]),
+  ]);
   if (error) throw new Error("Could not load the receipts");
   return data.map((r) => ({
     receiptId: r.receipt_id!,
     receiptNo: r.receipt_no!,
     amount: Number(r.amount),
     createdAt: r.created_at!,
+    cancelled: cancelled.has(r.receipt_id!),
   }));
 }
 
@@ -248,8 +256,10 @@ export async function getReceipt(receiptId: string): Promise<ReceiptDTO | null> 
   if (error) throw new Error("Could not load the receipt");
   if (!data) return null;
   // A reprint shows what was still owed right after this payment, not today's balance.
-  const earlier = await listInvoiceReceipts(data.invoice_id!);
-  const paidUpToHere = sumMoney(earlier.filter((r) => r.receiptNo <= data.receipt_no!).map((r) => r.amount));
+  const [earlier, cancelled] = await Promise.all([listInvoiceReceipts(data.invoice_id!), listCancelledOfInvoices([data.invoice_id!])]);
+  const cancelledAt = new Map([...cancelled].map(([id, c]) => [id, c.at]));
+  const paidUpToHere = paidUpTo(earlier, cancelledAt, { receiptNo: data.receipt_no!, createdAt: data.created_at! });
+  const cancellation = cancelled.get(receiptId);
   return {
     receiptNo: data.receipt_no!,
     amount: Number(data.amount),
@@ -261,6 +271,7 @@ export async function getReceipt(receiptId: string): Promise<ReceiptDTO | null> 
     periodKey: data.period_key!,
     invoiceId: data.invoice_id!,
     remaining: Math.max(0, sumMoney([Number(data.invoice_amount), -paidUpToHere])),
+    cancelled: cancellation ? { at: cancellation.at, reason: cancellation.reason } : null,
   };
 }
 
@@ -272,11 +283,14 @@ export type CollectionRowDTO = {
   fullName: string;
   classLabel: string;
   description: string;
+  /** Set on a line that takes a cancelled receipt out again: its amount is negative and this is why. */
+  cancelReason: string | null;
 };
 
-/** Fee receipts issued in [from, to), newest first (at most 5000 rows). */
+/** Fee receipts given and cancelled in [from, to), newest first (at most 5000 of each). The amounts add up to the money kept. */
 export async function listCollections(from: Date, to: Date): Promise<CollectionRowDTO[]> {
   const supabase = await createClient();
+  const cancelled = listCancellations(from.toISOString(), to.toISOString());
   const { rows } = await readPages(
     (a, b) =>
       supabase
@@ -289,7 +303,7 @@ export async function listCollections(from: Date, to: Date): Promise<CollectionR
         .range(a, b),
     5000,
   );
-  return rows.map((r) => ({
+  const given: CollectionRowDTO[] = rows.map((r) => ({
     receiptNo: r.receipt_no,
     amount: Number(r.amount),
     method: r.method,
@@ -297,7 +311,12 @@ export async function listCollections(from: Date, to: Date): Promise<CollectionR
     fullName: r.full_name,
     classLabel: `${r.grade} ${r.section}`,
     description: r.description,
+    cancelReason: null,
   }));
+  const taken: CollectionRowDTO[] = (await cancelled).map((c) => ({
+    receiptNo: c.receiptNo, amount: -c.amount, method: c.method, createdAt: c.at, fullName: c.fullName, classLabel: c.classLabel, description: c.description, cancelReason: c.reason,
+  }));
+  return [...given, ...taken].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 }
 
 /** Balances from before for these enrollments (one class) in the school year (owner/manager; RLS keeps it in the school). */

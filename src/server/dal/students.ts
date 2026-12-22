@@ -2,6 +2,7 @@ import "server-only";
 import { sortClasses } from "@/lib/promotion";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
+import { listCancelledOfInvoices } from "./cancellations";
 import { cleanSearchTerm } from "@/server/validation";
 
 export type ClassDTO = { id: string; grade: string; section: string };
@@ -434,7 +435,7 @@ export type StudentProfileDTO = {
   guardianPhone: string | null;
   siblings: { studentId: string; fullName: string; classLabel: string }[];
   invoices: { invoiceId: string; periodKey: string; description: string; amount: number; paid: number; remaining: number; status: string; dueDate: string | null }[];
-  receipts: { receiptId: string; receiptNo: number; amount: number; createdAt: string; periodKey: string }[];
+  receipts: { receiptId: string; receiptNo: number; amount: number; createdAt: string; periodKey: string; cancelled: boolean }[];
   attendance: { day: string; status: string }[];
   /** Every mark of this enrollment (this school year), for the year line. */
   yearAttendance: { day: string; status: string }[];
@@ -485,6 +486,7 @@ export async function getStudentProfile(studentId: string, since: string): Promi
         .limit(10)
     : { data: [], error: null };
   if (receipts.error) throw new Error("Could not load the student");
+  const cancelled = await listCancelledOfInvoices(ids);
 
   return {
     studentId: r.student_id,
@@ -512,7 +514,7 @@ export async function getStudentProfile(studentId: string, since: string): Promi
       status: i.status,
       dueDate: i.due_date,
     })),
-    receipts: receipts.data.map((x) => ({ receiptId: x.receipt_id, receiptNo: x.receipt_no, amount: Number(x.amount), createdAt: x.created_at, periodKey: x.period_key })),
+    receipts: receipts.data.map((x) => ({ receiptId: x.receipt_id, receiptNo: x.receipt_no, amount: Number(x.amount), createdAt: x.created_at, periodKey: x.period_key, cancelled: cancelled.has(x.receipt_id) })),
     attendance: attendance.data,
     yearAttendance: yearAttendance.data,
   };

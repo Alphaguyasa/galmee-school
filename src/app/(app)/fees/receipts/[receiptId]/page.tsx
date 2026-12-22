@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview } from "@/components/galmee/receipt-preview";
+import { CancelReceipt } from "@/components/cancel-receipt";
 import { PrintButton } from "@/components/print-button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { getInvoiceDiscount, getReceipt } from "@/server/dal/fees";
+import { canCancelReceipts } from "@/server/dal/cancellations";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -29,14 +31,15 @@ export default async function ReceiptPage({
   const { receiptId } = await params;
   const isNew = (await searchParams).new === "1";
   if (!uuidParam.safeParse(receiptId).success) notFound();
-  const [{ tenant }, receipt, t, locale] = await Promise.all([
+  const [{ tenant, profile }, receipt, t, locale] = await Promise.all([
     getSession(),
     getReceipt(receiptId),
     getTranslations("fees"),
     getLocale() as Promise<Locale>,
   ]);
   if (!receipt) notFound();
-  const discount = await getInvoiceDiscount(receipt.invoiceId);
+  const office = profile.role === "owner" || profile.role === "manager";
+  const [discount, mayCancel] = await Promise.all([getInvoiceDiscount(receipt.invoiceId), office && !receipt.cancelled ? canCancelReceipts() : false]);
 
   const method = METHOD_KEYS[receipt.method] ? t(METHOD_KEYS[receipt.method]) : receipt.method;
   const paid = { label: `${t("receiptPaid")} (${method})`, amount: formatBirr(receipt.amount, locale) };
@@ -50,6 +53,15 @@ export default async function ReceiptPage({
       {isNew ? (
         <p role="status" className="rounded-md bg-accent p-3 text-sm print:hidden">
           {t("paymentRecorded")}
+        </p>
+      ) : null}
+      <h1 className="sr-only">{t("receiptNo", { no: receipt.receiptNo })}</h1>
+      {receipt.cancelled ? (
+        <p role="status" className="grid gap-0.5 rounded-md border-2 border-destructive p-3">
+          <span className="font-bold text-destructive uppercase">{t("cancelled")}</span>
+          <span className="text-sm break-words">
+            {formatEthiopianDate(receipt.cancelled.at, locale)} · {receipt.cancelled.reason}
+          </span>
         </p>
       ) : null}
       <ReceiptPreview
@@ -79,6 +91,7 @@ export default async function ReceiptPage({
       >
         {t("backToInvoice")}
       </Link>
+      {mayCancel ? <CancelReceipt receiptId={receiptId} receiptNo={receipt.receiptNo} amount={formatBirr(receipt.amount, locale)} /> : null}
     </div>
   );
 }

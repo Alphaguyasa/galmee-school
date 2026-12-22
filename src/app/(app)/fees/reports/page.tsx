@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { FeeReportsView } from "@/components/fee-reports-view";
 import type { Locale } from "@/i18n/config";
 import { addisToday } from "@/lib/school-year";
+import { canCancelReceipts } from "@/server/dal/cancellations";
 import { getSession } from "@/server/dal/session";
 
 /** Fees collected and fees due by Ethiopian period, term or school year, with CSV. Owner and manager only. */
@@ -19,7 +20,7 @@ export default async function FeeReportsPage() {
         {t("backToFees")}
       </Link>
       <h1 className="text-[1.5625rem] leading-tight font-bold">{t("reportsTitle")}</h1>
-      <FeeReportsView lang={locale} today={addisToday()} />
+      <FeeReportsView lang={locale} today={addisToday()} hasCancellations={await canCancelReceipts()} />
     </div>
   );
 }

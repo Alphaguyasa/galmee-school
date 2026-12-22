@@ -1,6 +1,7 @@
 import "server-only";
 import type { ForecastInvoice, ForecastReceipt } from "@/lib/fee-forecast";
 import { createClient } from "@/lib/supabase/server";
+import { listCancellations } from "./cancellations";
 
 const PAGE = 1000;
 const MAX_ROWS = 30_000;
@@ -48,7 +49,7 @@ export async function getForecastInputs(year: number): Promise<{ invoices: Forec
 
   const ids = new Set(invoices.map((i) => i.id));
   const since = new Date(Date.now() - 2 * 366 * 86_400_000).toISOString();
-  const receipts: ForecastReceipt[] = [];
+  const receipts: (ForecastReceipt & { id: string })[] = [];
   for (let from = 0; from < MAX_ROWS; from += PAGE) {
     const { data, error } = await supabase
       .from("sc_receipt_details")
@@ -58,9 +59,11 @@ export async function getForecastInputs(year: number): Promise<{ invoices: Forec
       .range(from, from + PAGE - 1);
     if (error) throw new Error("Could not load receipts");
     for (const r of data) {
-      if (ids.has(r.invoice_id)) receipts.push({ invoiceId: r.invoice_id, amount: Number(r.amount), day: addisDay(r.created_at) });
+      if (ids.has(r.invoice_id)) receipts.push({ id: r.receipt_id, invoiceId: r.invoice_id, amount: Number(r.amount), day: addisDay(r.created_at) });
     }
     if (data.length < PAGE) break;
   }
-  return { invoices, receipts };
+  // A cancelled receipt was never money: it must not teach the forecast how families pay.
+  const cancelled = new Set((await listCancellations(since, new Date(Date.now() + 86_400_000).toISOString())).map((c) => c.receiptId));
+  return { invoices, receipts: receipts.filter((r) => !cancelled.has(r.id)).map(({ invoiceId, amount, day }) => ({ invoiceId, amount, day })) };
 }

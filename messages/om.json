@@ -263,7 +263,23 @@
     "planStop": "Gaafachuu dhaabi",
     "planStart": "Irra deebi'ii gaafadhu",
     "planOff": "amma hin gaafatamu",
-    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "cancelled": "Haqameera",
+    "cancelOpen": "Dogoggoraan galmaa'ee?",
+    "cancelTitle": "Nagahee lakk. {no} haqi",
+    "cancelExplain": "Nagaheen «haqameera» jedhamee ni hafa. Kaffaltiin {amount}n irra deebi'ee banama, maallaqni har'aa hammuma sanaan hir'ata, maatiin SMSn itti himama. Kun hin deebi'u; sana booda kaffaltii sirrii galmeessi.",
+    "cancelWhy": "Maaliif?",
+    "cancelReasons": {
+      "wrongStudent": "Barataa dogoggoraa",
+      "wrongAmount": "Hanga dogoggoraa",
+      "twice": "Al lama galmaa'e",
+      "other": "Sababa biraa"
+    },
+    "cancelOther": "Sababa barreessi",
+    "cancelYes": "Nagahee kana haqi",
+    "cancelNo": "Haa turu",
+    "cancelErrorRole": "Nagahee haquu kan danda'an abbaa qabeenyaa ykn hoogganaa qofa.",
+    "cancelErrorReason": "Sababa filadhu ykn barreessi."
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -450,7 +466,9 @@
       "mark": "Qabxii",
       "updated": "Kan haaromfame",
       "day": "Guyyaa",
-      "role": "Gahee"
+      "role": "Gahee",
+      "cancelledAt": "Guyyaa haqame",
+      "cancelReason": "Sababa haqame"
     },
     "value": {
       "gender": {
@@ -746,7 +764,8 @@
     "reportCard": "Kaardii qabxii",
     "edit": "Sirreessi",
     "discountAuto": "ofiin argame",
-    "discountGiven": "waajjiraan kenname"
+    "discountGiven": "waajjiraan kenname",
+    "receiptCancelled": "Haqameera"
   },
   "followUp": {
     "back": "Argamuu",

@@ -10,6 +10,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
+import { cn } from "@/lib/utils";
 import { uuidParam } from "@/server/validation";
 
 export default async function PayFeePage({ params }: { params: Promise<{ invoiceId: string }> }) {
@@ -75,10 +76,10 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
                 key={r.receiptId}
                 href={`/fees/receipts/${r.receiptId}`}
                 title={<span className="num">{t("receiptNo", { no: r.receiptNo })}</span>}
-                sub={<span className="num">{formatEthiopianDate(r.createdAt, locale)}</span>}
+                sub={<span className="num">{[r.cancelled ? t("cancelled") : null, formatEthiopianDate(r.createdAt, locale)].filter(Boolean).join(" · ")}</span>}
                 right={
                   <>
-                    <span className="num font-semibold">{formatBirr(r.amount, locale)}</span>
+                    <span className={cn("num font-semibold", r.cancelled && "line-through")}>{formatBirr(r.amount, locale)}</span>
                     <span className="flex items-center gap-1 text-sm text-primary">
                       <Printer className="size-4" aria-hidden />
                       {t("reprint")}

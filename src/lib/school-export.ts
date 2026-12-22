@@ -158,13 +158,13 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
       key: "receipts",
       table: data.receipts,
       rows: [
-        head("receiptNo", "created", "student", "class", "forFee", "amount", "method", "receivedBy", "invoiceId", "paymentId", "clientRef"),
+        head("receiptNo", "created", "student", "class", "forFee", "amount", "method", "receivedBy", "invoiceId", "paymentId", "clientRef", "cancelledAt", "cancelReason"),
         ...data.receipts.rows.map((r) => {
           const inv = r.invoice_id ? invoices.get(String(r.invoice_id)) : undefined;
           const [student, cls] = enrolled(inv?.enrollment_id);
           return [
             text(r.receipt_no), text(r.created_at), student, cls, text(inv?.description), money(r.amount), word("method", r.method),
-            r.received_by ? text(staff.get(String(r.received_by))?.full_name) : null, text(r.invoice_id), text(r.payment_id), text(r.client_ref),
+            r.received_by ? text(staff.get(String(r.received_by))?.full_name) : null, text(r.invoice_id), text(r.payment_id), text(r.client_ref), text(r.cancelled_at), text(r.cancel_reason),
           ];
         }),
       ],

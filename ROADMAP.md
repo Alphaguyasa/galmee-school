@@ -137,4 +137,4 @@
 - [x] Attendance without network: the marks wait on the phone, the class shows what still waits, and marks that could not replace someone else's for an earlier day are shown instead of disappearing
 - [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
-- [ ] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right
+- [ ] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right. The screens, reports and downloads are ready and appear once its table is in the database

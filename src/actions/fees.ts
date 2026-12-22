@@ -6,7 +6,8 @@ import { addOpeningBalance, createFeePlan, generateInvoices, queueFeeReminders, 
 import type { BillingPreview } from "@/lib/billing-preview";
 import { getBillingPreview } from "@/server/dal/billing-preview";
 import { getSession } from "@/server/dal/session";
-import { feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
+import { cancelReceipt } from "@/server/dal/cancellations";
+import { cancelReceiptSchema, feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
 
 export async function addFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -102,4 +103,16 @@ export async function addOpeningBalanceAction(_prev: FormState, formData: FormDa
   if (!result.ok) return { error: result.error };
   revalidatePath("/fees", "layout");
   return { info: "saved" };
+}
+
+/** Owner or manager: takes back a payment recorded by mistake. The database checks the role again. */
+export async function cancelReceiptAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "cancelErrorRole" };
+  const parsed = cancelReceiptSchema.safeParse(formToObject(formData, ["receipt", "reason"]));
+  if (!parsed.success) return { error: "cancelErrorReason" };
+  const result = await cancelReceipt(parsed.data.receipt, parsed.data.reason);
+  if (!result.ok) return { error: result.error };
+  revalidatePath("/", "layout");
+  return undefined;
 }

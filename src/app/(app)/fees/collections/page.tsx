@@ -73,7 +73,7 @@ export default async function CollectionsPage({
         tone="in"
         label={t("collectedLabel")}
         figure={formatBirr(total, locale)}
-        sub={`${windowLabel} · ${t("receiptCount", { count: rows.length })}`}
+        sub={`${windowLabel} · ${t("receiptCount", { count: rows.filter((r) => r.cancelReason === null).length })}`}
       />
 
       {rows.length === 0 ? (
@@ -101,15 +101,16 @@ export default async function CollectionsPage({
           <ListSheet>
             {rows.map((r) => (
               <ListRow
-                key={r.receiptNo}
+                key={`${r.receiptNo}${r.cancelReason === null ? "" : "-x"}`}
                 mark={<span className="num text-xs text-muted-foreground">{TIME.format(new Date(r.createdAt))}</span>}
                 title={r.fullName}
                 sub={
                   <span className="num">
+                    {r.cancelReason === null ? "" : `${t("cancelled")}: ${r.cancelReason} · `}
                     {t("receiptNo", { no: r.receiptNo })} · {r.classLabel} · {t(payMethodKey(r.method))}
                   </span>
                 }
-                right={<span className="num font-semibold">{formatBirr(r.amount, locale)}</span>}
+                right={<span className={cn("num font-semibold", r.amount < 0 && "text-destructive")}>{formatBirr(r.amount, locale)}</span>}
               />
             ))}
           </ListSheet>

@@ -6,7 +6,7 @@ import { ExportCsvButton } from "@/components/galmee/export-csv-button";
 import { ReportScreen } from "@/components/galmee/report-screen";
 import type { Locale } from "@/i18n/config";
 import { periodLabel } from "@/lib/fee-period";
-import { createReportFetcher } from "@/lib/galmee/report";
+import { createReportFetcher, type ReportRow } from "@/lib/galmee/report";
 import { payMethodKey } from "@/lib/pay-method";
 import {
   invoiceRow,
@@ -20,6 +20,7 @@ import {
   type SourceRunner,
 } from "@/lib/school-reports";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { CANCELLATION_COLUMNS, type CancellationRow } from "@/lib/receipt-cancel";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/client";
 
@@ -40,7 +41,7 @@ async function paged<T, R>(page: Parameters<typeof readPages<T>>[0], limit: numb
  * from Supabase with the user's session (RLS keeps them to this school); offline, the last
  * loaded copy shows with a "saved copy" badge.
  */
-export function FeeReportsView({ lang, today }: { lang: Locale; today: string }) {
+export function FeeReportsView({ lang, today, hasCancellations }: { lang: Locale; today: string; /** Whether this database can cancel a receipt. */ hasCancellations: boolean }) {
   const t = useTranslations("fees");
   const fetcher = useMemo(() => {
     const supabase = createClient();
@@ -48,7 +49,7 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
     const runners: Record<string, SourceRunner> = {
       [SOURCES.collected]: async (range, limit) => {
         if (!range) return fail("range_required");
-        return paged(
+        const given = await paged(
           (from, to) =>
             supabase
               .from("sc_receipt_details")
@@ -61,6 +62,25 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
           limit,
           (r) => receiptRow(r, (m) => t(payMethodKey(m))),
         );
+        if (!given.data || !hasCancellations) return given;
+        // A cancelled receipt is taken out again on the day it was cancelled, on a line of its own.
+        const cancelled = await paged<CancellationRow, ReportRow>(
+          async (from, to) => {
+            const { data, error } = await (supabase as unknown as SupabaseClient)
+              .from("sc_cancellation_details")
+              .select(CANCELLATION_COLUMNS)
+              .gte("created_at", range.from)
+              .lt("created_at", range.to)
+              .order("created_at")
+              .order("receipt_id")
+              .range(from, to);
+            return { data: data as unknown as CancellationRow[] | null, error };
+          },
+          limit,
+          (r) => receiptRow({ ...r, receipt_id: `${r.receipt_id}-x`, amount: -Number(r.amount), description: `${t("cancelled")}: ${r.reason}` }, (m) => t(payMethodKey(m))),
+        );
+        if (!cancelled.data) return cancelled;
+        return { data: [...given.data, ...cancelled.data].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))), error: null };
       },
       [SOURCES.billed]: async (range, limit) => {
         if (!range) return fail("range_required");
@@ -100,7 +120,7 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
       },
     };
     return createReportFetcher(runnerClient(runners));
-  }, [t, lang]);
+  }, [t, lang, hasCancellations]);
 
   return (
     <ReportScreen

@@ -193,3 +193,5 @@ export const openingBalanceSchema = z.object({
 });
 
 export const openingQuerySchema = z.object({ class: z.uuid().optional().catch(undefined) });
+
+export const cancelReceiptSchema = z.object({ receipt: z.uuid(), reason: z.string().trim().min(3).max(200) });

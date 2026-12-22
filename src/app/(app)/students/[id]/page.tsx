@@ -11,6 +11,7 @@ import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { addisToday, shiftDay } from "@/lib/school-year";
 import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
+import { cn } from "@/lib/utils";
 import { listClassTermRanks } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listStudentDiscounts } from "@/server/dal/student-edit";
@@ -166,8 +167,8 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                 key={r.receiptId}
                 href={`/fees/receipts/${r.receiptId}`}
                 mark={<ReceiptText className="size-4 text-muted-foreground" aria-hidden />}
-                title={<span className="num">{formatBirr(r.amount, locale)}</span>}
-                sub={`${t("receiptNo", { no: r.receiptNo })} · ${formatEthiopianDate(r.createdAt, locale)} · ${period(r.periodKey)}`}
+                title={<span className={cn("num", r.cancelled && "line-through")}>{formatBirr(r.amount, locale)}</span>}
+                sub={`${r.cancelled ? `${t("receiptCancelled")} · ` : ""}${t("receiptNo", { no: r.receiptNo })} · ${formatEthiopianDate(r.createdAt, locale)} · ${period(r.periodKey)}`}
               />
             ))}
           </ListSheet>
