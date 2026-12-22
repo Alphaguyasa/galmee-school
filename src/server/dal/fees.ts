@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { toInvoiceDiscount } from "@/lib/discounts";
 import { sumMoney } from "@/lib/money";
 import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
 export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number };
@@ -239,15 +240,19 @@ export type CollectionRowDTO = {
 /** Fee receipts issued in [from, to), newest first (at most 5000 rows). */
 export async function listCollections(from: Date, to: Date): Promise<CollectionRowDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sc_receipt_details")
-    .select("receipt_no, amount, method, created_at, full_name, grade, section, description")
-    .gte("created_at", from.toISOString())
-    .lt("created_at", to.toISOString())
-    .order("created_at", { ascending: false })
-    .limit(5000);
-  if (error) throw new Error("Could not load collections");
-  return data.map((r) => ({
+  const { rows } = await readPages(
+    (a, b) =>
+      supabase
+        .from("sc_receipt_details")
+        .select("receipt_no, amount, method, created_at, full_name, grade, section, description")
+        .gte("created_at", from.toISOString())
+        .lt("created_at", to.toISOString())
+        .order("created_at", { ascending: false })
+        .order("receipt_id")
+        .range(a, b),
+    5000,
+  );
+  return rows.map((r) => ({
     receiptNo: r.receipt_no,
     amount: Number(r.amount),
     method: r.method,

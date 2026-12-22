@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
 export type SubjectDTO = { id: string; name: string; grade: string | null; maxMark: number };
@@ -70,14 +71,20 @@ export type TermRankDTO = { total: number; average: number; rank: number; classS
 export async function listClassTermMarks(term: number, enrollmentIds: string[]): Promise<Record<string, Record<string, number>>> {
   if (enrollmentIds.length === 0) return {};
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sc_grades")
-    .select("enrollment_id, subject_id, mark")
-    .eq("term", term)
-    .in("enrollment_id", enrollmentIds);
-  if (error) throw new Error("Could not load marks");
+  // A big class with many subjects passes the 1000 rows one answer holds.
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sc_grades")
+        .select("enrollment_id, subject_id, mark")
+        .eq("term", term)
+        .in("enrollment_id", enrollmentIds)
+        .order("id")
+        .range(from, to),
+    20_000,
+  );
   const out: Record<string, Record<string, number>> = {};
-  for (const r of data) (out[r.enrollment_id] ??= {})[r.subject_id] = Number(r.mark);
+  for (const r of rows) (out[r.enrollment_id] ??= {})[r.subject_id] = Number(r.mark);
   return out;
 }
 

@@ -19,9 +19,19 @@ import {
   SOURCES,
   type SourceRunner,
 } from "@/lib/school-reports";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/client";
 
 const fail = (message: string) => ({ data: null, error: { message } });
+
+/** Reads up to `limit` rows page by page: one answer holds at most 1000, so "too many" would never be noticed. */
+async function paged<T, R>(page: Parameters<typeof readPages<T>>[0], limit: number, row: (r: T) => R) {
+  try {
+    return { data: (await readPages(page, limit)).rows.map(row), error: null };
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : "report_failed");
+  }
+}
 
 /**
  * Fees collected and fees billed against what has been paid, over the Galmee period picker
@@ -37,32 +47,40 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
     const runners: Record<string, SourceRunner> = {
       [SOURCES.collected]: async (range, limit) => {
         if (!range) return fail("range_required");
-        const { data, error } = await supabase
-          .from("sc_receipt_details")
-          .select("receipt_id, receipt_no, created_at, amount, method, full_name, grade, section, description")
-          .gte("created_at", range.from)
-          .lt("created_at", range.to)
-          .order("created_at")
-          .limit(limit);
-        return error ? fail(error.message) : { data: data.map((r) => receiptRow(r, (m) => t(payMethodKey(m)))), error: null };
+        return paged(
+          (from, to) =>
+            supabase
+              .from("sc_receipt_details")
+              .select("receipt_id, receipt_no, created_at, amount, method, full_name, grade, section, description")
+              .gte("created_at", range.from)
+              .lt("created_at", range.to)
+              .order("created_at")
+              .order("receipt_id")
+              .range(from, to),
+          limit,
+          (r) => receiptRow(r, (m) => t(payMethodKey(m))),
+        );
       },
       [SOURCES.billed]: async (range, limit) => {
         if (!range) return fail("range_required");
         const { fromDay, toDay } = rangeDays(range);
         const keys = periodKeysStartingIn(fromDay, toDay);
         if (keys.length === 0) return { data: [], error: null };
-        const { data, error } = await supabase
-          .from("sc_invoice_register")
-          .select("invoice_id, period_key, description, amount, paid, remaining, full_name, grade, section")
-          .in("period_key", keys)
-          .order("period_key")
-          .order("grade")
-          .order("section")
-          .order("roll_no")
-          .limit(limit);
-        return error
-          ? fail(error.message)
-          : { data: data.map((r) => invoiceRow(r, (k) => periodLabel(k, lang, termLabel))), error: null };
+        return paged(
+          (from, to) =>
+            supabase
+              .from("sc_invoice_register")
+              .select("invoice_id, period_key, description, amount, paid, remaining, full_name, grade, section")
+              .in("period_key", keys)
+              .order("period_key")
+              .order("grade")
+              .order("section")
+              .order("roll_no")
+              .order("invoice_id")
+              .range(from, to),
+          limit,
+          (r) => invoiceRow(r, (k) => periodLabel(k, lang, termLabel)),
+        );
       },
     };
     return createReportFetcher(runnerClient(runners));

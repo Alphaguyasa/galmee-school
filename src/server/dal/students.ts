@@ -1,4 +1,5 @@
 import "server-only";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { cleanSearchTerm } from "@/server/validation";
 
@@ -77,15 +78,19 @@ export type ParentContactDTO = { guardianId: string; name: string; phone: string
 /** Every parent with a child enrolled this year, children grouped under the parent. */
 export async function listParentContacts(year: number): Promise<ParentContactDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sc_student_register")
-    .select("guardian_id, guardian_name, guardian_phone, full_name, grade, section")
-    .eq("academic_year", year)
-    .eq("status", "active")
-    .not("guardian_id", "is", null)
-    .order("guardian_name")
-    .limit(2000);
-  if (error) throw new Error("Could not load parent contacts");
+  const { rows: data } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sc_student_register")
+        .select("guardian_id, guardian_name, guardian_phone, full_name, grade, section")
+        .eq("academic_year", year)
+        .eq("status", "active")
+        .not("guardian_id", "is", null)
+        .order("guardian_name")
+        .order("enrollment_id")
+        .range(from, to),
+    20_000,
+  );
 
   const byGuardian = new Map<string, ParentContactDTO>();
   for (const r of data) {
@@ -220,9 +225,11 @@ export async function setStudentPhoto(studentId: string): Promise<boolean> {
 /** Student numbers already used in this school, so an import can flag them before saving. */
 export async function listStudentNumbers(): Promise<string[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("sc_students").select("student_no").not("student_no", "is", null).limit(20000);
-  if (error) throw new Error("Could not load student numbers");
-  return data.flatMap((r) => (r.student_no ? [r.student_no] : []));
+  const { rows } = await readPages(
+    (from, to) => supabase.from("sc_students").select("student_no").not("student_no", "is", null).order("id").range(from, to),
+    50_000,
+  );
+  return rows.flatMap((r) => (r.student_no ? [r.student_no] : []));
 }
 
 const PAGE = 1000;
@@ -443,27 +450,42 @@ export async function attendanceSince(year: number, since: string): Promise<{
   capped: boolean;
 }> {
   const supabase = await createClient();
-  const CAP = 20_000;
+  // Two weeks of a school of 120 is already 1,200 marks, more than one answer holds.
+  const CAP = 60_000;
   const [marks, reg] = await Promise.all([
-    supabase.from("sc_attendance").select("enrollment_id, day, status").gte("day", since).order("day", { ascending: false }).limit(CAP),
-    supabase
-      .from("sc_student_register")
-      .select("enrollment_id, student_id, full_name, grade, section, guardian_name, guardian_phone")
-      .eq("academic_year", year)
-      .eq("status", "active")
-      .limit(5000),
+    readPages(
+      (from, to) =>
+        supabase
+          .from("sc_attendance")
+          .select("enrollment_id, day, status")
+          .gte("day", since)
+          .order("day", { ascending: false })
+          .order("id")
+          .range(from, to),
+      CAP,
+    ),
+    readPages(
+      (from, to) =>
+        supabase
+          .from("sc_student_register")
+          .select("enrollment_id, student_id, full_name, grade, section, guardian_name, guardian_phone")
+          .eq("academic_year", year)
+          .eq("status", "active")
+          .order("enrollment_id")
+          .range(from, to),
+      20_000,
+    ),
   ]);
-  if (marks.error || reg.error) throw new Error("Could not load attendance");
   const students = new Map(
-    reg.data.map((r) => [
+    reg.rows.map((r) => [
       r.enrollment_id,
       { enrollmentId: r.enrollment_id, studentId: r.student_id, fullName: r.full_name, classLabel: `${r.grade} ${r.section}`, guardianName: r.guardian_name, guardianPhone: r.guardian_phone },
     ]),
   );
   return {
-    marks: marks.data.filter((m) => students.has(m.enrollment_id)).map((m) => ({ enrollmentId: m.enrollment_id, day: m.day, status: m.status })),
+    marks: marks.rows.filter((m) => students.has(m.enrollment_id)).map((m) => ({ enrollmentId: m.enrollment_id, day: m.day, status: m.status })),
     students,
-    capped: marks.data.length >= CAP,
+    capped: marks.capped,
   };
 }
 

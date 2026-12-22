@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { discountErrorKey, isDiscountKind, parseSiblingRefresh, type DiscountRule, type RuleInput, type SiblingRefresh } from "@/lib/discounts";
+import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
 // sc_discount_rules / sc_student_discounts are newer than the generated types.
@@ -24,13 +25,11 @@ export async function listDiscountRules(): Promise<DiscountRule[] | null> {
     throw new Error("Could not load discounts");
   }
   const counts = new Map<string, number>();
-  const { data: given, error: givenError } = await supabase
-    .from("sc_student_discounts")
-    .select("rule_id")
-    .eq("active", true)
-    .limit(20_000);
-  if (givenError) throw new Error("Could not load discounts");
-  for (const g of given as { rule_id: string }[]) counts.set(g.rule_id, (counts.get(g.rule_id) ?? 0) + 1);
+  const { rows: given } = await readPages<{ rule_id: string }>(
+    (from, to) => supabase.from("sc_student_discounts").select("rule_id").eq("active", true).order("id").range(from, to),
+    20_000,
+  );
+  for (const g of given) counts.set(g.rule_id, (counts.get(g.rule_id) ?? 0) + 1);
   return (data as { id: string; name: string; kind: string; pct: number | null; amount: number | null; priority: number; active: boolean }[])
     .filter((r) => isDiscountKind(r.kind))
     .map((r) => ({
