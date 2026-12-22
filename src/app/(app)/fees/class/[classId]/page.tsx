@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight, Printer } from "lucide-react";
 import { SendRemindersForm } from "@/components/fee-forms";
 import { FeeStatusMark, feeStatusWord } from "@/components/fee-status";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { currentPeriodKey, periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
+import { cn } from "@/lib/utils";
 import { listClassInvoices } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
@@ -22,11 +24,12 @@ export default async function ClassFeesPage({
   const { classId } = await params;
   if (!uuidParam.safeParse(classId).success) notFound();
   const period = feesQuerySchema.parse(await searchParams).period ?? currentPeriodKey();
-  const [{ profile }, classes, rows, t, locale] = await Promise.all([
+  const [{ profile }, classes, rows, t, ts, locale] = await Promise.all([
     getSession(),
     listClasses(),
     listClassInvoices(classId, period),
     getTranslations("fees"),
+    getTranslations("feeSlips"),
     getLocale() as Promise<Locale>,
   ]);
   const klass = classes.find((c) => c.id === classId);
@@ -48,6 +51,12 @@ export default async function ClassFeesPage({
         <p className="num text-sm text-muted-foreground">{periodLabel(period, locale, (n) => t("term", { n }))}</p>
       </div>
       {canRemind ? <SendRemindersForm classId={classId} period={period} unpaidCount={unpaidCount} /> : null}
+      {unpaidCount > 0 ? (
+        <Link href={`/fees/class/${classId}/slips?period=${period}`} prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 w-fit whitespace-normal")}>
+          <Printer className="size-4 shrink-0" aria-hidden />
+          {ts("link")}
+        </Link>
+      ) : null}
       {sorted.length === 0 ? (
         <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("noClassInvoices")}</p>
       ) : (

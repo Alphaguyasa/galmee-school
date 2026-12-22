@@ -1,0 +1,45 @@
+import { isoToEth, isoToJdn, shiftDay } from "@/lib/galmee/eth-calendar";
+
+export type SheetStatus = "present" | "absent" | "late" | "excused";
+export type SheetStudent = { enrollmentId: string; rollNo: number | null; fullName: string };
+export type SheetMark = { enrollmentId: string; day: string; status: string };
+export type SheetDay = { iso: string; day: number };
+export type SheetRow = SheetStudent & { marks: (SheetStatus | null)[]; present: number; absent: number; late: number; excused: number };
+export type MonthSheet = { days: SheetDay[]; rows: SheetRow[]; /** Marked student-days, and how many of them the student was there. */ marked: number; there: number };
+
+const isStatus = (s: string): s is SheetStatus => s === "present" || s === "absent" || s === "late" || s === "excused";
+
+/** Monday to Friday, and any other day on which attendance was taken (a Saturday class). */
+export function sheetDays(fromDay: string, toDay: string, marked: ReadonlySet<string>): SheetDay[] {
+  const out: SheetDay[] = [];
+  for (let iso = fromDay; iso <= toDay; iso = shiftDay(iso, 1)) {
+    // Julian day 0 was a Monday.
+    if (isoToJdn(iso) % 7 < 5 || marked.has(iso)) out.push({ iso, day: isoToEth(iso).day });
+  }
+  return out;
+}
+
+/** The attendance register of one class for one month: a row per student, a column per school day, and the totals. */
+export function monthSheet(students: readonly SheetStudent[], marks: readonly SheetMark[], fromDay: string, toDay: string): MonthSheet {
+  const by = new Map<string, Map<string, SheetStatus>>();
+  const markedDays = new Set<string>();
+  const known = new Set(students.map((s) => s.enrollmentId));
+  for (const m of marks) {
+    if (!isStatus(m.status) || !known.has(m.enrollmentId) || m.day < fromDay || m.day > toDay) continue;
+    markedDays.add(m.day);
+    if (!by.has(m.enrollmentId)) by.set(m.enrollmentId, new Map());
+    by.get(m.enrollmentId)!.set(m.day, m.status);
+  }
+  const days = sheetDays(fromDay, toDay, markedDays);
+  const rows = students.map((s): SheetRow => {
+    const own = days.map((d) => by.get(s.enrollmentId)?.get(d.iso) ?? null);
+    const count = (k: SheetStatus) => own.filter((x) => x === k).length;
+    return { ...s, marks: own, present: count("present"), absent: count("absent"), late: count("late"), excused: count("excused") };
+  });
+  return {
+    days,
+    rows,
+    marked: rows.reduce((n, r) => n + r.present + r.absent + r.late + r.excused, 0),
+    there: rows.reduce((n, r) => n + r.present + r.late, 0),
+  };
+}

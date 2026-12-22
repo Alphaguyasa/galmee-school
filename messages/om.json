@@ -825,5 +825,36 @@
     "roll": "Lak.",
     "name": "Maqaa",
     "class": "Kutaa"
+  },
+  "monthSheet": {
+    "link": "Galmee ji'aa",
+    "title": "Galmee argamuu ji'aa",
+    "back": "Gara argamuutti deebi'i",
+    "earlier": "Ji'a darbe",
+    "later": "Ji'a itti aanu",
+    "print": "Galmee maxxansi",
+    "empty": "Kutaa kana keessa barataan hin jiru.",
+    "none": "Ji'a kana argamuun hin galmoofne.",
+    "name": "Maqaa",
+    "roll": "Lak.",
+    "legend": "Tuqaa: argame. {absent}: hafe. {late}: ture. {excused}: hayyama. Duwwaa: hin galmoofne.",
+    "aShort": "H",
+    "lShort": "T",
+    "eShort": "Hy",
+    "share": "Guyyoota galmaa'an keessaa {percent}% argaman",
+    "there": "Argame"
+  },
+  "feeSlips": {
+    "link": "Yaadannoo maatiif maxxansi",
+    "title": "Yaadannoo kaffaltii gara manaatti ergamu",
+    "back": "Gara kutaatti deebi'i",
+    "intro": "Barataa kaffaltii hin kaffalamne qabu hundaaf yaadannoo tokko, kan bara barnootaa kanaa hin kaffalamne hunda waliin. Maatii bilbila hin qabneef.",
+    "print": "Yaadannoowwan maxxansi",
+    "none": "Kutaa kana keessaa kaffaltii hin kaffalamne kan qabu hin jiru.",
+    "to": "Maatii {name}tiif",
+    "toNamed": "{guardian}, maatii {name}tiif",
+    "body": "Kaffaltii mana barumsaa ammaaf hin kaffalamne:",
+    "total": "Waliigala",
+    "thanks": "Maaloo waajjira mana barumsaatti kaffalaa. Yoo kaffaltanii jirtan nagahee fidaa. Galatoomaa."
   }
 }

@@ -825,5 +825,36 @@
     "roll": "No.",
     "name": "Name",
     "class": "Class"
+  },
+  "monthSheet": {
+    "link": "Month sheet",
+    "title": "Attendance sheet for a month",
+    "back": "Back to attendance",
+    "earlier": "Month before",
+    "later": "Month after",
+    "print": "Print the sheet",
+    "empty": "No students in this class.",
+    "none": "No attendance was taken in this month.",
+    "name": "Name",
+    "roll": "No.",
+    "legend": "Dot: present. {absent}: absent. {late}: late. {excused}: excused. Empty: not taken.",
+    "aShort": "A",
+    "lShort": "L",
+    "eShort": "E",
+    "share": "{percent}% present on marked days",
+    "there": "Present"
+  },
+  "feeSlips": {
+    "link": "Print notes for parents",
+    "title": "Fee notes to send home",
+    "back": "Back to the class",
+    "intro": "One note for each student who owes, with every unpaid bill of this school year. For parents without a phone.",
+    "print": "Print the notes",
+    "none": "Nobody in this class owes anything.",
+    "to": "To the parent of {name}",
+    "toNamed": "To {guardian}, parent of {name}",
+    "body": "School fees still to be paid:",
+    "total": "Total",
+    "thanks": "Please pay at the school office. If you have already paid, please bring the receipt. Thank you."
   }
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChartColumn, ChevronLeft, ChevronRight, UserSearch } from "lucide-react";
+import { CalendarDays, ChartColumn, ChevronLeft, ChevronRight, UserSearch } from "lucide-react";
 import { AttendanceForm } from "@/components/attendance-form";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -25,6 +25,7 @@ export default async function AttendancePage({
   ]);
   const tf = await getTranslations("followUp");
   const tca = await getTranslations("classAttendance");
+  const tms = await getTranslations("monthSheet");
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const register = selected ? await listRegister({ year: currentSchoolYear(), classId: selected.id }) : [];
   const saved = await listAttendance(day, register.map((r) => r.enrollmentId));
@@ -47,6 +48,12 @@ export default async function AttendancePage({
           <ChartColumn className="size-4" aria-hidden />
           {tca("link")}
         </Link>
+        {selected ? (
+          <Link href={`/attendance/month?class=${selected.id}`} className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
+            <CalendarDays className="size-4" aria-hidden />
+            {tms("link")}
+          </Link>
+        ) : null}
       </div>
 
       {!selected ? (

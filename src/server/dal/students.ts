@@ -1,6 +1,6 @@
 import "server-only";
 import { sortClasses } from "@/lib/promotion";
-import { readPages } from "@/lib/read-pages";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 import { cleanSearchTerm } from "@/server/validation";
 
@@ -130,6 +130,15 @@ export async function listAttendance(day: string, enrollmentIds: string[]): Prom
     .in("enrollment_id", enrollmentIds);
   if (error) throw new Error("Could not load attendance");
   return Object.fromEntries(data.map((r) => [r.enrollment_id, r.status]));
+}
+
+/** Every attendance mark of these students between two days (both included). */
+export async function listAttendanceBetween(enrollmentIds: string[], fromDay: string, toDay: string): Promise<{ enrollmentId: string; day: string; status: string }[]> {
+  const supabase = await createClient();
+  const rows = await readByIds(enrollmentIds, (some, from, to) =>
+    supabase.from("sc_attendance").select("enrollment_id, day, status").in("enrollment_id", some).gte("day", fromDay).lte("day", toDay).order("enrollment_id").order("day").range(from, to),
+  );
+  return rows.map((r) => ({ enrollmentId: r.enrollment_id, day: r.day, status: r.status }));
 }
 
 /**

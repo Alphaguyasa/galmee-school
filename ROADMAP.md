@@ -129,3 +129,5 @@
 - [x] Classes: change a grade or section name, hide a class without students, bring it back by adding it again. Every list shows KG first and Grade 2 before Grade 10
 - [x] Leaving letter: a printable letter for a student who moves to another school, with class, attendance, average, and whether the fees are paid
 - [x] Blank class list to print: names in roll order with empty columns for a teacher's paper register
+- [x] Attendance sheet for a month: one class, every school day of the Ethiopian month, totals per student, printed sideways on A4
+- [x] Fee notes to print and send home with students who owe, for parents without a phone

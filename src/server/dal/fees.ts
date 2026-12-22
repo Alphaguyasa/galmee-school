@@ -4,6 +4,7 @@ import { toInvoiceDiscount } from "@/lib/discounts";
 import { sumMoney } from "@/lib/money";
 import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { readPages } from "@/lib/read-pages";
+import type { SlipBill } from "@/lib/fee-slips";
 import { createClient } from "@/lib/supabase/server";
 
 export type FeePlanDTO = { id: string; name: string; grade: string | null; period: string; amount: number; active: boolean };
@@ -124,6 +125,33 @@ export async function listClassInvoices(classId: string, periodKey: string): Pro
     amount: Number(r.amount),
     remaining: Number(r.remaining),
     status: r.status,
+  }));
+}
+
+/** Every bill of a class that still has something to pay, in any period of the school year. */
+export async function listClassUnpaid(classId: string, year: number): Promise<SlipBill[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sc_invoice_register")
+        .select("invoice_id, student_id, roll_no, full_name, guardian_name, period_key, description, remaining, due_date")
+        .eq("class_id", classId)
+        .eq("academic_year", year)
+        .gt("remaining", 0)
+        .order("invoice_id")
+        .range(from, to),
+    5000,
+  );
+  return rows.map((r) => ({
+    studentId: r.student_id,
+    rollNo: r.roll_no,
+    fullName: r.full_name,
+    guardianName: r.guardian_name,
+    periodKey: r.period_key,
+    description: r.description,
+    remaining: Number(r.remaining),
+    dueDate: r.due_date,
   }));
 }
 
