@@ -71,7 +71,7 @@ export async function listMarks(subjectId: string, term: number, enrollmentIds: 
   return Object.fromEntries(data.map((r) => [r.enrollment_id, Number(r.mark)]));
 }
 
-export type SaveCounts = { ok: true; locked: number } | { ok: false; reason: "not_your_subject" | "error" };
+export type SaveCounts = { ok: true; locked: number } | { ok: false; reason: "not_your_subject" | "read_only" | "error" };
 
 /**
  * One call for the class. New marks are saved; a saved mark is only changed when the
@@ -89,7 +89,7 @@ export async function saveMarks(
     p_term: term,
     p_marks: marks.map((m) => ({ enrollment_id: m.enrollmentId, mark: m.mark })),
   });
-  if (error) return { ok: false, reason: error.message.includes("not_your_subject") ? "not_your_subject" : "error" };
+  if (error) return { ok: false, reason: error.message.includes("not_your_subject") ? "not_your_subject" : /^(locked|paused)$/.test(error.message.trim()) ? "read_only" : "error" };
   return { ok: true, locked: Number((data as { locked?: number } | null)?.locked ?? 0) };
 }
 

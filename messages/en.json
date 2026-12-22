@@ -376,7 +376,10 @@
     "subjectCancel": "Cancel",
     "subjectSaved": "Subject saved.",
     "subjectRemove": "Remove this subject",
-    "subjectHasMarks": "This subject has marks, so its maximum stays and it cannot be removed."
+    "subjectHasMarks": "This subject has marks, so its maximum stays and it cannot be removed.",
+    "savedOnPhone": "No network: the marks are saved on this phone and will be sent when the internet is back.",
+    "waitingHere": "These marks are still waiting on this phone.",
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
   },
   "classResults": {
     "back": "Back to marks",
@@ -399,7 +402,10 @@
     "error_forbidden": "Your role may not record this payment.",
     "error_other": "The server refused this. Check it and enter it again.",
     "queuedAttendance": "Attendance · {day} · {count, plural, one {# student} other {# students}}",
-    "error_attendance_locked": "Some of these students already had other marks for that day. Only the owner or a manager can change them; the rest was saved."
+    "error_attendance_locked": "Some of these students already had other marks for that day. Only the owner or a manager can change them; the rest was saved.",
+    "queuedMarks": "Marks · {count, plural, one {# student} other {# students}}",
+    "error_marks_locked": "Some of these students already had another mark. Only the owner or a manager can change it; the rest was saved.",
+    "error_not_your_subject": "You can enter marks only for your own subjects. Ask the office if this subject should be yours."
   },
   "export": {
     "title": "Keep a copy of everything",

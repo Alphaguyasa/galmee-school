@@ -75,8 +75,8 @@ const cases: [string, () => ReactElement][] = [
       createElement(AttendanceForm, {
         day: "2026-12-21",
         rows: [
-          { enrollmentId: "e1", rollNo: 1, fullName: "Hana Tesfaye", status: "present" },
-          { enrollmentId: "e2", rollNo: 2, fullName: "Lelise Gemechu", status: "absent" },
+          { enrollmentId: "e1", rollNo: 1, fullName: "Hana Tesfaye", status: "present", saved: true },
+          { enrollmentId: "e2", rollNo: 2, fullName: "Lelise Gemechu", status: "absent", saved: true },
         ],
       }),
   ],

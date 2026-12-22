@@ -376,7 +376,10 @@
     "subjectCancel": "Dhiisi",
     "subjectSaved": "Gosti barnootaa olkaa'ameera.",
     "subjectRemove": "Gosa barnootaa kana haqi",
-    "subjectHasMarks": "Gosti barnootaa kun qabxii waan qabuuf qabxiin olaanaan hin jijjiiramu, haqamuus hin danda'u."
+    "subjectHasMarks": "Gosti barnootaa kun qabxii waan qabuuf qabxiin olaanaan hin jijjiiramu, haqamuus hin danda'u.",
+    "savedOnPhone": "Neetworkiin hin jiru: qabxiiwwan bilbila kana irratti olkaa'amaniiru; interneetiin yommuu deebi'u ni ergamu.",
+    "waitingHere": "Qabxiiwwan kun ammallee bilbila kana irratti eegaa jiru.",
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
   },
   "classResults": {
     "back": "Gara qabxiitti deebi'i",
@@ -399,7 +402,10 @@
     "error_forbidden": "Gaheen kee kaffaltii kana galmeessuu hin danda'u.",
     "error_other": "Sarvarri hin fudhanne. Mirkaneessiitii irra deebi'ii galchi.",
     "queuedAttendance": "Argamuu · {day} · {count, plural, one {Barataa #} other {Barattoota #}}",
-    "error_attendance_locked": "Barattoota kana keessaa muraasni guyyaa sanaaf duraan kan biraa qabu. Kan jijjiiruu danda'an abbaa qabeenyaa ykn hoogganaa qofa; kan hafe olkaa'ameera."
+    "error_attendance_locked": "Barattoota kana keessaa muraasni guyyaa sanaaf duraan kan biraa qabu. Kan jijjiiruu danda'an abbaa qabeenyaa ykn hoogganaa qofa; kan hafe olkaa'ameera.",
+    "queuedMarks": "Qabxii · {count, plural, one {Barataa #} other {Barattoota #}}",
+    "error_marks_locked": "Barattoota kana keessaa muraasni duraan qabxii biraa qabu. Kan jijjiiruu danda'an abbaa qabeenyaa ykn hoogganaa qofa; kan hafe olkaa'ameera.",
+    "error_not_your_subject": "Qabxii galchuu kan dandeessu gosa barnootaa kee qofaaf. Barnoonni kun kan kee ta'uu qabaate waajjira gaafadhu."
   },
   "export": {
     "title": "Waan hundaa garagalcha qabadhaa",

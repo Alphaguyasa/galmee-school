@@ -81,7 +81,7 @@ export async function saveMarksAction(_prev: FormState, formData: FormData): Pro
   if (entries.data.some((e) => e.mark > subject.maxMark)) return { error: "errorMark" };
 
   const result = await saveMarks(subject.id, form.data.term, entries.data);
-  if (!result.ok) return { error: result.reason === "not_your_subject" ? "errorNotYourSubject" : "errorSave" };
+  if (!result.ok) return { error: result.reason === "not_your_subject" ? "errorNotYourSubject" : result.reason === "read_only" ? "errorLocked" : "errorSave" };
   revalidatePath("/marks");
   return { info: result.locked > 0 ? "savedSomeLocked" : "saved" };
 }

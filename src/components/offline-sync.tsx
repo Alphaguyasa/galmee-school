@@ -12,7 +12,7 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { formatBirr } from "@/lib/money";
 import { getOffline, REFUSAL_CODES } from "@/lib/offline";
 
-/** Header chip for fee payments and attendance waiting on this phone; tap opens the list. Replays on reconnect and refreshes the screen. */
+/** Header chip for fee payments, attendance and marks waiting on this phone; tap opens the list. Replays on reconnect and refreshes the screen. */
 export function OfflineSync({ role }: { role: string }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("offlineQueue");
@@ -42,7 +42,9 @@ export function OfflineSync({ role }: { role: string }) {
   const summarize = (e: QueueEntry) =>
     e.rpc === "sc_save_attendance"
       ? t("queuedAttendance", { day: formatEthiopianDate(String(e.args.p_day), locale), count: Array.isArray(e.args.p_marks) ? e.args.p_marks.length : 0 })
-      : t("queuedPayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) });
+      : e.rpc === "sc_save_marks"
+        ? t("queuedMarks", { count: Array.isArray(e.args.p_marks) ? e.args.p_marks.length : 0 })
+        : t("queuedPayment", { amount: formatBirr(Number(e.args.p_amount ?? 0), locale) });
   const describeError = (message: string) => {
     const code = REFUSAL_CODES.find((c) => message.includes(c));
     return t(code ? `error_${code}` : "error_other");

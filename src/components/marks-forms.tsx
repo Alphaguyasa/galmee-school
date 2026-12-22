@@ -10,11 +10,14 @@ import {
   removeTeacherAction,
   saveMarksAction,
 } from "@/actions/marks";
+import { useClassEntries } from "@/components/use-class-entries";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { marksArgs, readMarks, waitingMarks } from "@/lib/class-offline";
+import { useBilling } from "@/lib/galmee/use-billing";
 
 export function SubjectForm({ grades }: { grades: string[] }) {
   const t = useTranslations("marks");
@@ -114,6 +117,7 @@ export function RemoveTeacherButton({ id, label }: { id: string; label: string }
 
 export type MarkRow = { enrollmentId: string; rollNo: number | null; fullName: string; mark: number | null };
 
+/** The marks of one subject and term; works without network (see useClassEntries). */
 export function MarksForm({
   subjectId,
   term,
@@ -126,11 +130,32 @@ export function MarksForm({
   rows: MarkRow[];
 }) {
   const t = useTranslations("marks");
-  const [state, action, pending] = useActionState(saveMarksAction, undefined);
+  const { locked } = useBilling();
+  const known = Object.fromEntries(rows.flatMap((r) => (r.mark === null ? [] : [[r.enrollmentId, String(r.mark)]])));
+  const { entries, set, state, setState, pending, save } = useClassEntries({
+    start: known,
+    saved: known,
+    waiting: (list) => waitingMarks(list, subjectId, term, rows.map((r) => r.enrollmentId)),
+    rpc: "sc_save_marks",
+    args: (e) => marksArgs(subjectId, term, e),
+    send: (e) => {
+      const form = new FormData();
+      form.set("subjectId", subjectId);
+      form.set("term", String(term));
+      for (const [id, mark] of Object.entries(e)) form.set(`mark_${id}`, mark);
+      return saveMarksAction(undefined, form);
+    },
+  });
   return (
-    <form action={action} className="grid gap-4">
-      <input type="hidden" name="subjectId" value={subjectId} />
-      <input type="hidden" name="term" value={term} />
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const typed = readMarks(entries, maxMark);
+        if (typed) save(typed);
+        else setState({ error: "errorMark" });
+      }}
+      className="grid gap-4"
+    >
       <ul className="border-t">
         {rows.map((r) => (
           <li key={r.enrollmentId} className="grid min-h-14 grid-cols-[2.75rem_1fr_6rem] items-center border-b">
@@ -142,11 +167,11 @@ export function MarksForm({
             </label>
             <Input
               id={`mark_${r.enrollmentId}`}
-              name={`mark_${r.enrollmentId}`}
               inputMode="decimal"
               autoComplete="off"
               pattern="\d{1,4}(\.\d{1,2})?"
-              defaultValue={r.mark ?? ""}
+              value={entries[r.enrollmentId] ?? ""}
+              onChange={(e) => set(r.enrollmentId, e.target.value)}
               aria-describedby="mark-out-of"
               className="num text-right"
             />
@@ -156,9 +181,9 @@ export function MarksForm({
       <p id="mark-out-of" className="num text-sm text-muted-foreground">
         {t("outOf", { max: maxMark })}
       </p>
-      <FormFeedback state={state} t={t} />
+      <FormFeedback state={locked ? { error: "errorLocked" } : state} t={t} />
       <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4">
-        <Button type="submit" size="lg" className="w-full md:w-auto" disabled={pending} aria-busy={pending}>
+        <Button type="submit" size="lg" className="w-full md:w-auto" disabled={pending || locked} aria-busy={pending}>
           {t("save")}
         </Button>
       </div>

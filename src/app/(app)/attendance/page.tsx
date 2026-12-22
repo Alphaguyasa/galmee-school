@@ -105,6 +105,7 @@ export default async function AttendancePage({
                 rollNo: r.rollNo,
                 fullName: r.fullName,
                 status: saved[r.enrollmentId] ?? "present",
+                saved: r.enrollmentId in saved,
               }))}
             />
           )}

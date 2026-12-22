@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { saveAttendanceAction } from "@/actions/attendance";
-import type { FormState } from "@/actions/auth";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
-import { ATTENDANCE_LOCKED, attendanceArgs, waitingMarks, type AttendanceMarks } from "@/lib/attendance-offline";
-import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { useClassEntries } from "@/components/use-class-entries";
+import { attendanceArgs, waitingAttendance } from "@/lib/class-offline";
 import { useBilling } from "@/lib/galmee/use-billing";
-import { getOffline } from "@/lib/offline";
 
 // Text on a filled tone: white in the light theme, dark ink in the dark one (--destructive-foreground).
 const STATUSES = [
@@ -20,82 +16,35 @@ const STATUSES = [
   { value: "excused", active: "peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground" },
 ] as const;
 
-export type AttendanceRow = { enrollmentId: string; rollNo: number | null; fullName: string; status: string };
+export type AttendanceRow = { enrollmentId: string; rollNo: number | null; fullName: string; status: string; /** Already in the database for this day. */ saved: boolean };
 
-/**
- * One class on one day. Without network the marks wait on this phone and are sent later; coming back to the class
- * shows what waits, not the older marks of the saved page.
- */
+/** One class on one day; works without network (see useClassEntries). */
 export function AttendanceForm({ day, rows }: { day: string; rows: AttendanceRow[] }) {
   const t = useTranslations("attendance");
-  const router = useRouter();
   const { locked } = useBilling();
-  const [marks, setMarks] = useState<AttendanceMarks>(() => Object.fromEntries(rows.map((r) => [r.enrollmentId, r.status])));
-  const [state, setState] = useState<FormState>(undefined);
-  const [pending, startTransition] = useTransition();
-
-  useEffect(() => {
-    let gone = false;
-    const ids = rows.map((r) => r.enrollmentId);
-    getOffline()
-      .queue.list("pending")
-      .then((entries) => {
-        const waiting = waitingMarks(entries, day, ids);
-        if (gone || Object.keys(waiting).length === 0) return;
-        setMarks((m) => ({ ...m, ...waiting }));
-        setState({ info: "waitingHere" });
-      })
-      .catch(() => {}); // no storage on this browser: nothing can be waiting
-    return () => {
-      gone = true;
-    };
-    // Once per class and day (the page gives the form a new key).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /** Keeps the marks on the phone, or sends them when the network is there after all. */
-  async function queueMarks(): Promise<FormState> {
-    try {
-      const r = await getOffline().engine.callOrQueue("sc_save_attendance", attendanceArgs(day, marks));
-      if (r.status === "queued") return { info: "savedOnPhone" };
-      if (r.status === "ok") return { info: "saved" };
-      return r.error.message === ATTENDANCE_LOCKED ? { info: "savedSomeLocked" } : { error: "errorSave" };
-    } catch (e) {
-      return { error: e instanceof QueueClosedError ? "errorLocked" : "errorSave" };
-    }
-  }
-
-  async function save(): Promise<FormState> {
-    const older = await getOffline()
-      .queue.counts()
-      .then((c) => c.pending > 0)
-      .catch(() => false);
-    // Older entries go first, or marks taken earlier would overwrite these.
-    if (!navigator.onLine || older) return queueMarks();
-    const form = new FormData();
-    form.set("day", day);
-    for (const [id, status] of Object.entries(marks)) form.set(`mark_${id}`, status);
-    try {
-      return await saveAttendanceAction(undefined, form);
-    } catch (e) {
-      if (e instanceof TypeError || !navigator.onLine) return queueMarks();
-      throw e;
-    }
-  }
-
-  function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    startTransition(async () => {
-      const result = await save();
-      startTransition(() => {
-        setState(result);
-        if (navigator.onLine) router.refresh();
-      });
-    });
-  }
+  const { entries, set, state, pending, save } = useClassEntries({
+    start: Object.fromEntries(rows.map((r) => [r.enrollmentId, r.status])),
+    // Everyone starts as present on a day not saved yet: those are sent too.
+    saved: Object.fromEntries(rows.filter((r) => r.saved).map((r) => [r.enrollmentId, r.status])),
+    waiting: (list) => waitingAttendance(list, day, rows.map((r) => r.enrollmentId)),
+    rpc: "sc_save_attendance",
+    args: (e) => attendanceArgs(day, e),
+    send: (e) => {
+      const form = new FormData();
+      form.set("day", day);
+      for (const [id, status] of Object.entries(e)) form.set(`mark_${id}`, status);
+      return saveAttendanceAction(undefined, form);
+    },
+  });
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        save();
+      }}
+      className="grid gap-4"
+    >
       <ul className="border-t">
         {rows.map((r) => (
           <li key={r.enrollmentId} className="grid grid-cols-[2.75rem_1fr] border-b">
@@ -111,8 +60,8 @@ export function AttendanceForm({ day, rows }: { day: string; rows: AttendanceRow
                       type="radio"
                       name={`mark_${r.enrollmentId}`}
                       value={s.value}
-                      checked={marks[r.enrollmentId] === s.value}
-                      onChange={() => setMarks((m) => ({ ...m, [r.enrollmentId]: s.value }))}
+                      checked={entries[r.enrollmentId] === s.value}
+                      onChange={() => set(r.enrollmentId, s.value)}
                       className="peer sr-only"
                     />
                     <span
