@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addOpeningBalance, createFeePlan, generateInvoices, queueFeeReminders } from "@/server/dal/fees";
+import type { BillingPreview } from "@/lib/billing-preview";
+import { getBillingPreview } from "@/server/dal/billing-preview";
 import { getSession } from "@/server/dal/session";
 import { feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
@@ -31,6 +33,19 @@ export async function generateInvoicesAction(_prev: FormState, formData: FormDat
   if (!result.ok) return { error: "errorSave" };
   revalidatePath("/fees", "layout");
   redirect(`/fees?period=${parsed.data.period.key}&generated=${result.count}`);
+}
+
+/** Owner or manager: what creating the bills would do. Writes nothing. */
+export async function previewInvoicesAction(period: unknown): Promise<{ ok: true; preview: BillingPreview } | { ok: false; error: "errorRole" | "errorPreview" }> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { ok: false, error: "errorRole" };
+  const parsed = generateSchema.safeParse({ period });
+  if (!parsed.success) return { ok: false, error: "errorPreview" };
+  try {
+    return { ok: true, preview: await getBillingPreview(parsed.data.period) };
+  } catch {
+    return { ok: false, error: "errorPreview" };
+  }
 }
 
 export type ReminderState =

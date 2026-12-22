@@ -95,10 +95,12 @@ describe("report wiring", () => {
     invoiceRow({ invoice_id: "b", period_key: "2019-03", description: "Tuition", amount: 500, paid: 200, remaining: 300, full_name: "B", grade: "1", section: "A" }),
   ];
 
-  it("totals billed, paid and still owed", () => {
+  it("totals billed, paid, still owed and the discounts taken off", () => {
+    const [first, ...rest] = rows;
+    const withDiscount = [{ ...first, discount: 120 }, ...rest];
     const billed = SCHOOL_REPORTS.find((d) => d.key === "billed")!;
-    const tiles = Object.fromEntries(billed.tiles.map((t) => [t.key, tileValue(t, rows)]));
-    expect(tiles).toEqual({ amount: 1000, paid: 700, remaining: 300, count: 2 });
+    const tiles = Object.fromEntries(billed.tiles.map((t) => [t.key, tileValue(t, withDiscount)]));
+    expect(tiles).toEqual({ amount: 1000, paid: 700, remaining: 300, discount: 120, count: 2 });
   });
 
   it("hands the period to the right runner through the kit's fetcher", async () => {

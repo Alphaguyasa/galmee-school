@@ -26,6 +26,7 @@ vi.mock("@/actions/fees", () => ({
   addFeePlanAction: async () => undefined,
   addOpeningBalanceAction: async () => undefined,
   generateInvoicesAction: async () => undefined,
+  previewInvoicesAction: async () => ({ ok: false, error: "errorPreview" }),
   sendRemindersAction: async () => undefined,
 }));
 vi.mock("@/actions/marks", () => ({

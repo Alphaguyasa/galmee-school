@@ -135,7 +135,19 @@
     "openingHint": "Liqii barataan galmee duraanii keessatti qabu. Yoo hin jirre duwwaa dhiisi.",
     "errorOpeningAmount": "Liqii duraa: hanga 0 ol fi hanga qarshii 1,000,000, ykn duwwaa dhiisi.",
     "openingFailed": "Barataan galmeeffameera, garuu liqiin duraa hin olkaa'amne. Kaffaltii, Liqii duraa jalatti galchi.",
-    "newYearLink": "Bara barnootaa haaraa"
+    "newYearLink": "Bara barnootaa haaraa",
+    "editTitle": "Barataa sirreessi",
+    "saveChanges": "Jijjiirama galmeessi",
+    "classHint": "Kutaa biraa yoo filatte achitti lakkoofsa duwwaa itti aanu argata. Kaffaltiin, qabxii fi argamuun barataa waliin tura.",
+    "parentShared": "{count, plural, one {Maatiin kun asitti ijoollee biraa # qaba: maqaan yookaan bilbilli haaraan isaafis ni jijjiirama.} other {Maatiin kun asitti ijoollee biraa # qaba: maqaan yookaan bilbilli haaraan isaaniifis ni jijjiirama.}}",
+    "parentPhoneHint": "Bilbilli haaraan kan maatii biraa yoo ta'e barataan gara maatii sanaatti darba.",
+    "leftHint": "Barataan gadhiise galmee, argamuu fi kaffaltii haaraa keessaa baha. Kaffaltiin darbe, nagaheen fi qabxiin ni hafu.",
+    "markLeft": "Mana barumsaa gadhiise",
+    "leftConfirm": "{name} mana barumsaa gadhiisee?",
+    "leftYes": "Eeyyee, gadhiise",
+    "leftNo": "Lakki",
+    "backHint": "Barataan kun akka gadhiisetti galmaa'eera.",
+    "markBack": "Mana barumsaatti deebi'e"
   },
   "fees": {
     "title": "Kaffaltii",
@@ -222,7 +234,16 @@
     "forecastLink": "Tilmaama",
     "discountsLink": "Hir'isa",
     "receiptDiscount": "Hir'isa ({name}):",
-    "discountUnnamed": "hir'isa"
+    "discountUnnamed": "hir'isa",
+    "previewCheck": "Dura mirkaneessi",
+    "previewCreate": "{count, plural, one {Gaaffii kaffaltii # uumi} other {Gaaffiiwwan kaffaltii # uumi}}",
+    "previewStudents": "{count, plural, one {Barataa #, kaffaltii guutuu} other {Barattoota #, kaffaltii guutuu}}",
+    "previewDiscount": "{name}: {count}",
+    "previewTotal": "Kan walitti qabamu",
+    "previewNothing": "Yeroo kanaaf kan uumamu hin jiru.",
+    "previewAlready": "{count, plural, one {Barataan # yeroo kanaaf guutummaatti gaafatameera.} other {Barattoonni # yeroo kanaaf guutummaatti gaafatamaniiru.}}",
+    "previewNoFee": "{count, plural, one {Barataan # kutaa isaatiif kaffaltii akkasii hin qabu. Karoora kaffaltii mirkaneessi.} other {Barattoonni # kutaa isaaniitiif kaffaltii akkasii hin qaban. Karoora kaffaltii mirkaneessi.}}",
+    "errorPreview": "Shallaguun hin danda'amne. Quunnamtii kee mirkaneessii irra deebi'ii yaali."
   },
   "attendance": {
     "title": "Argamuu barattootaa",
@@ -620,8 +641,6 @@
     "off": "Cufaa",
     "turnOn": "Bani",
     "turnOff": "Cufi",
-    "turnOnNamed": "{name} bani",
-    "turnOffNamed": "{name} cufi",
     "siblingsTitle": "Obboloota",
     "siblingsWhy": "Ijoollee maatii tokkoo: kan kutaa olaanaa jiru guutuu kaffala, warri kaan hir'isa obbolootaa argatu. Barattoota yoo dabalte ykn daa'imni yoo bahe irra deebi'ii ilaali.",
     "refresh": "Obboloota irra deebi'ii ilaali",
@@ -652,7 +671,6 @@
     "sourceAuto": "ofiin kan argame",
     "sourceManual": "harkaan kan kenname",
     "remove": "Hir'isa fudhu",
-    "removeNamed": "Hir'isa {name} irraa fudhu",
     "giveTitle": "Barataaf hir'isa kenni",
     "student": "Barataa",
     "pickStudent": "Barataa filadhu",
@@ -694,7 +712,10 @@
     "marksHeading": "Qabxii bara kanaa",
     "marksTermLine": "giddugaleessa {average} · kutaa keessatti {size} keessaa {rank}ffaa",
     "noMarks": "Barana qabxiin hin jiru.",
-    "reportCard": "Kaardii qabxii"
+    "reportCard": "Kaardii qabxii",
+    "edit": "Sirreessi",
+    "discountAuto": "ofiin argame",
+    "discountGiven": "waajjiraan kenname"
   },
   "followUp": {
     "back": "Argamuu",

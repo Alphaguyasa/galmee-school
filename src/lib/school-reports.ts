@@ -187,6 +187,8 @@ export function invoiceRow(
     section: unknown;
   },
   periodText: (key: string) => string = (k) => k,
+  /** Taken off when the bill was made (0 for a full bill). */
+  discount = 0,
 ): ReportRow {
   const key = r.period_key ?? "";
   return {
@@ -196,6 +198,7 @@ export function invoiceRow(
     student: r.full_name ?? "",
     class: classText(r.grade, r.section),
     fee: r.description ?? "",
+    discount: num(discount),
     amount: num(r.amount),
     paid: num(r.paid),
     remaining: num(r.remaining),
@@ -238,6 +241,7 @@ export const SCHOOL_REPORTS: ReportDef[] = [
       { key: "amount", label: L("Billed", "የተጠየቀ", "Kan gaafatame"), agg: "sum", col: "amount", money: true },
       { key: "paid", label: L("Paid so far", "እስካሁን የተከፈለ", "Hanga ammaatti kaffalame"), agg: "sum", col: "paid", money: true },
       { key: "remaining", label: L("Still owed", "ያልተከፈለ", "Kan hafe"), agg: "sum", col: "remaining", money: true },
+      { key: "discount", label: L("Discounts given", "የተሰጠ ቅናሽ", "Hir'isa kenname"), agg: "sum", col: "discount", money: true },
       { key: "count", label: L("Fees billed", "የተጠየቁ ክፍያዎች", "Kaffaltii gaafataman"), agg: "count" },
     ],
     columns: [
@@ -245,6 +249,7 @@ export const SCHOOL_REPORTS: ReportDef[] = [
       STUDENT,
       CLASS,
       FEE,
+      { key: "discount", label: L("Discount", "ቅናሽ", "Hir'isa"), money: true },
       { key: "amount", label: L("Billed", "የተጠየቀ", "Kan gaafatame"), money: true },
       { key: "paid", label: L("Paid", "የተከፈለ", "Kaffalame"), money: true },
       { key: "remaining", label: L("Still owed", "ያልተከፈለ", "Kan hafe"), money: true },

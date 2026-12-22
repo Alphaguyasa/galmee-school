@@ -68,13 +68,22 @@
 - [x] Excel import of students (CSV saved from Excel, with a check of every row before saving)
 - [x] Balances from before: when a school moves over mid-year, the owner or a manager enters what each student already owed, class by class or with the new student; it becomes a normal fee with a receipt and shows on the class's unpaid list
 - [x] Fee forecast (owner and managers only): expected vs paid this week, the next four weeks, and the families who may need a reminder, worked out per family from how they paid earlier fee bills; never shown to teachers or parents, never printed or sent
-- [ ] Sibling and scholarship discounts: rules (brothers and sisters, staff child, scholarship, sponsor; a percentage or a fixed amount), brothers and sisters found from the shared parent (the child in the highest class pays in full), scholarships and sponsors given by hand with a note. Rules screen and the discount line on the fee bill and its receipt done; they switch on once the database part is applied (new fee bills then take the discount off). Students with a discount (found or given, with take-away) and "give a student a discount" on the same screen. Next: the billing preview and the report column
+- [x] Sibling and scholarship discounts: rules (brothers and sisters, staff child, scholarship, sponsor; a percentage or a fixed amount), brothers and sisters found from the shared parent (the child in the highest class pays in full), scholarships and sponsors given by hand with a note; taken off new fee bills and shown on the bill, its receipt, the student's page and the fees report
+- [x] Before creating a period's fee bills: how many students, full fees, each discount and what will be collected, who is already billed and who has no fee for their grade; nothing is written until the second tap
 
 ## M-polish: for the director
 
 - [x] Class results for a term (office only): each subject's average out of 100, weakest first, highest and lowest mark, how many students are under half marks, the class average and how many students have every mark; linked from the marks screen; prints on one clean page for staff meetings
 - [x] Student page (office only): this year's marks per term, average and place in class, with a link to that term's report card
 - [x] Family statement can be shared from the phone's share menu (Telegram, WhatsApp, SMS, or copy): what each child still owes and the total
+
+## M-records: keeping the register right
+
+- [x] Edit a student: name, gender, number, class (next free number there; fees, marks and attendance stay) and parent; a new phone reaches brothers and sisters too, a phone another parent has moves the student to that parent, and a Telegram chat on the old number is disconnected
+- [x] A student who left the school: off the register, attendance and new bills, with old bills, receipts and marks kept; one tap brings them back
+- [x] A refused save keeps what was typed (adding and editing a student)
+- [x] Long lists are read completely: attendance follow-up and class attendance, collections, parent contacts, marks of big classes and the fee reports now read past the first 1000 rows (two weeks of a school of 120 is already more)
+- [ ] Edit and switch off fee plans and subjects
 
 ## M3: Notifications
 
@@ -87,7 +96,7 @@
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
 - [ ] 5-minute demo path works on a phone in airplane mode for the main action
   - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
-- [ ] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance). Screen done; it switches on once its database part is applied
+- [x] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance).
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
 
 ## M5: Client ready

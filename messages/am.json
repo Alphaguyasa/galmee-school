@@ -135,7 +135,19 @@
     "openingHint": "ተማሪው በቀድሞው ደብተር ያለበት ዕዳ። ከሌለ ባዶ ይተዉት።",
     "errorOpeningAmount": "ያለፈ ዕዳ፡ ከ0 በላይ እስከ 1,000,000 ብር፣ ወይም ባዶ ይተዉት።",
     "openingFailed": "ተማሪው ተመዝግቧል፣ ግን ያለፈው ዕዳ አልተቀመጠም። በክፍያዎች፣ ያለፈ ቀሪ ዕዳ ስር ያስገቡት።",
-    "newYearLink": "አዲስ የትምህርት ዘመን"
+    "newYearLink": "አዲስ የትምህርት ዘመን",
+    "editTitle": "ተማሪ አስተካክል",
+    "saveChanges": "ለውጡን አስቀምጥ",
+    "classHint": "ሌላ ክፍል ሲመረጥ እዚያ ቀጣዩ ነጻ ተራ ቁጥር ይሰጣል። ክፍያ፣ ውጤትና መገኘት ከተማሪው ጋር ይቆያሉ።",
+    "parentShared": "{count, plural, one {ይህ ወላጅ እዚህ ሌላ # ልጅ አለው፦ አዲስ ስም ወይም ስልክ ለእሱም ይቀየራል።} other {ይህ ወላጅ እዚህ ሌሎች # ልጆች አሉት፦ አዲስ ስም ወይም ስልክ ለእነሱም ይቀየራል።}}",
+    "parentPhoneHint": "አዲሱ ስልክ የሌላ ወላጅ ከሆነ ተማሪው ወደዚያ ወላጅ ይዛወራል።",
+    "leftHint": "የለቀቀ ተማሪ ከመዝገብ፣ ከመገኘት ዝርዝርና ከአዲስ የክፍያ ሂሳብ ይወጣል። ያለፉ ሂሳቦች፣ ደረሰኞችና ውጤቶች ይቆያሉ።",
+    "markLeft": "ትምህርት ቤቱን ለቋል",
+    "leftConfirm": "{name} ትምህርት ቤቱን ለቋል?",
+    "leftYes": "አዎ፣ ለቋል",
+    "leftNo": "አይ",
+    "backHint": "ይህ ተማሪ እንደለቀቀ ተመዝግቧል።",
+    "markBack": "ወደ ትምህርት ቤቱ ተመልሷል"
   },
   "fees": {
     "title": "ክፍያ",
@@ -222,7 +234,16 @@
     "forecastLink": "ትንበያ",
     "discountsLink": "ቅናሾች",
     "receiptDiscount": "ቅናሽ ({name})፦",
-    "discountUnnamed": "ቅናሽ"
+    "discountUnnamed": "ቅናሽ",
+    "previewCheck": "መጀመሪያ አረጋግጥ",
+    "previewCreate": "{count, plural, one {# የክፍያ ጥያቄ ፍጠር} other {# የክፍያ ጥያቄዎች ፍጠር}}",
+    "previewStudents": "{count, plural, one {# ተማሪ፣ ሙሉ ክፍያ} other {# ተማሪዎች፣ ሙሉ ክፍያ}}",
+    "previewDiscount": "{name}፦ {count}",
+    "previewTotal": "የሚሰበሰብ",
+    "previewNothing": "ለዚህ ጊዜ የሚፈጠር የለም።",
+    "previewAlready": "{count, plural, one {# ተማሪ ለዚህ ጊዜ ሙሉ በሙሉ ተጠይቋል።} other {# ተማሪዎች ለዚህ ጊዜ ሙሉ በሙሉ ተጠይቀዋል።}}",
+    "previewNoFee": "{count, plural, one {# ተማሪ ለክፍሉ እንዲህ ያለ ክፍያ የለውም። የክፍያ ዕቅዶችን ያረጋግጡ።} other {# ተማሪዎች ለክፍላቸው እንዲህ ያለ ክፍያ የላቸውም። የክፍያ ዕቅዶችን ያረጋግጡ።}}",
+    "errorPreview": "ማስላት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።"
   },
   "attendance": {
     "title": "የተማሪዎች መገኘት",
@@ -620,8 +641,6 @@
     "off": "ጠፍቷል",
     "turnOn": "አብራ",
     "turnOff": "አጥፋ",
-    "turnOnNamed": "{name} አብራ",
-    "turnOffNamed": "{name} አጥፋ",
     "siblingsTitle": "ወንድም/እህት",
     "siblingsWhy": "አንድ ወላጅ ያላቸው ልጆች፦ ከፍተኛ ክፍል ያለው ሙሉ ይከፍላል፣ ሌሎቹ የወንድም/እህት ቅናሽ ያገኛሉ። ተማሪ ሲጨምሩ ወይም ልጅ ሲለቅ እንደገና ያረጋግጡ።",
     "refresh": "ወንድም/እህትን እንደገና አረጋግጥ",
@@ -652,7 +671,6 @@
     "sourceAuto": "በራሱ የተገኘ",
     "sourceManual": "በእጅ የተሰጠ",
     "remove": "ቅናሹን አንሳ",
-    "removeNamed": "ከ{name} ቅናሹን አንሳ",
     "giveTitle": "ለተማሪ ቅናሽ ይስጡ",
     "student": "ተማሪ",
     "pickStudent": "ተማሪ ይምረጡ",
@@ -694,7 +712,10 @@
     "marksHeading": "የዘንድሮ ውጤት",
     "marksTermLine": "አማካይ {average} · ከ{size} {rank}ኛ",
     "noMarks": "በዚህ ዓመት ገና ውጤት የለም።",
-    "reportCard": "የውጤት ካርድ"
+    "reportCard": "የውጤት ካርድ",
+    "edit": "አስተካክል",
+    "discountAuto": "በራሱ የተገኘ",
+    "discountGiven": "በቢሮው የተሰጠ"
   },
   "followUp": {
     "back": "መገኘት",

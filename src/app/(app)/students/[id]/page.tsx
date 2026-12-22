@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, CircleCheck, CircleDashed, CircleAlert, Phone, ReceiptText } from "lucide-react";
+import { ArrowLeft, BadgePercent, CircleCheck, CircleDashed, CircleAlert, Pencil, Phone, ReceiptText } from "lucide-react";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { addisToday, shiftDay } from "@/lib/school-year";
 import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
+import { cn } from "@/lib/utils";
 import { listClassTermRanks } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
+import { listStudentDiscounts } from "@/server/dal/student-edit";
 import { getStudentProfile, signedPhotoUrls } from "@/server/dal/students";
 import { uuidParam } from "@/server/validation";
 
@@ -35,6 +38,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const terms = office
     ? termLines(await Promise.all([1, 2, 3, 4].map((n) => listClassTermRanks(s.classId, s.academicYear, n))), s.enrollmentId)
     : [];
+  const discounts = await listStudentDiscounts(id);
   const photo = s.photoPath ? (await signedPhotoUrls([s.photoPath]))[s.photoPath] : undefined;
   const fees = feeSummary(s.invoices, today);
   const att = attendanceSummary(s.attendance, since, today);
@@ -61,6 +65,23 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             {s.studentNo ? ` · ${t("number", { no: s.studentNo })}` : ""}
             {s.status === "left" || s.status === "graduated" ? ` · ${t(`status.${s.status}`)}` : ""}
           </p>
+          {discounts.length > 0 ? (
+            <ul className="flex flex-wrap gap-1.5">
+              {discounts.map((d) => (
+                <li key={d.id}>
+                  <StatusBadge tone="ok" icon={BadgePercent} className="whitespace-normal">
+                    {d.ruleName} · {t(d.auto ? "discountAuto" : "discountGiven")}
+                  </StatusBadge>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {office ? (
+            <Link href={`/students/${s.studentId}/edit`} className={cn(buttonVariants({ variant: "outline" }), "mt-1 w-fit")}>
+              <Pencil className="size-4" aria-hidden />
+              {t("edit")}
+            </Link>
+          ) : null}
         </div>
       </div>
 

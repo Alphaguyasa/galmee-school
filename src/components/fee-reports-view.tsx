@@ -19,6 +19,7 @@ import {
   SOURCES,
   type SourceRunner,
 } from "@/lib/school-reports";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/client";
 
@@ -66,6 +67,21 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
         const { fromDay, toDay } = rangeDays(range);
         const keys = periodKeysStartingIn(fromDay, toDay);
         if (keys.length === 0) return { data: [], error: null };
+        // Discounts are kept on the bill itself, not in the register; only discounted bills are read.
+        const off = await paged<{ id: string; discount_amount: number | string }, [string, number]>(
+          (from, to) =>
+            (supabase as unknown as SupabaseClient)
+              .from("sc_fee_invoices")
+              .select("id, discount_amount")
+              .in("period_key", keys)
+              .gt("discount_amount", 0)
+              .order("id")
+              .range(from, to),
+          limit,
+          (d) => [d.id, Number(d.discount_amount)],
+        );
+        if (!off.data) return off;
+        const discountOf = new Map(off.data);
         return paged(
           (from, to) =>
             supabase
@@ -79,7 +95,7 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
               .order("invoice_id")
               .range(from, to),
           limit,
-          (r) => invoiceRow(r, (k) => periodLabel(k, lang, termLabel)),
+          (r) => invoiceRow(r, (k) => periodLabel(k, lang, termLabel), discountOf.get(r.invoice_id)),
         );
       },
     };

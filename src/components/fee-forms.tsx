@@ -1,17 +1,18 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { Fragment, useActionState, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { CloudOff, MessageSquareText } from "lucide-react";
-import { addFeePlanAction, generateInvoicesAction, sendRemindersAction } from "@/actions/fees";
+import { addFeePlanAction, generateInvoicesAction, previewInvoicesAction, sendRemindersAction } from "@/actions/fees";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import type { Locale } from "@/i18n/config";
+import type { BillingPreview } from "@/lib/billing-preview";
 import { buildFeePayment, paymentErrorKey, receiptIdOf } from "@/lib/fee-payment";
 import { formatBirr } from "@/lib/money";
 import { getOffline } from "@/lib/offline";
@@ -24,24 +25,89 @@ export function GenerateInvoicesForm({
   defaultValue: string;
 }) {
   const t = useTranslations("fees");
+  const locale = useLocale() as Locale;
   const [state, action, pending] = useActionState(generateInvoicesAction, undefined);
+  const [period, setPeriod] = useState(defaultValue);
+  const [preview, setPreview] = useState<BillingPreview | null>(null);
+  const [error, setError] = useState<"errorRole" | "errorPreview" | null>(null);
+  const [checking, startChecking] = useTransition();
+
+  function check() {
+    setError(null);
+    startChecking(async () => {
+      const r = await previewInvoicesAction(period).catch(() => ({ ok: false, error: "errorPreview" }) as const);
+      if (r.ok) setPreview(r.preview);
+      else setError(r.error);
+    });
+  }
+
   return (
-    <form action={action} className="grid gap-2">
-      <Label htmlFor="period">{t("generateFor")}</Label>
-      <div className="flex gap-2">
-        <Select id="period" name="period" defaultValue={defaultValue}>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </Select>
-        <Button type="submit" disabled={pending} aria-busy={pending}>
-          {t("generate")}
-        </Button>
+    <form action={action} className="grid gap-3">
+      <div className="grid gap-2">
+        <Label htmlFor="period">{t("generateFor")}</Label>
+        <div className="flex gap-2">
+          <Select
+            id="period"
+            name="period"
+            value={period}
+            onChange={(e) => {
+              setPeriod(e.target.value);
+              setPreview(null);
+              setError(null);
+            }}
+          >
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </Select>
+          {preview ? null : (
+            <Button type="button" onClick={check} disabled={checking} aria-busy={checking}>
+              {t("previewCheck")}
+            </Button>
+          )}
+        </div>
       </div>
+      <div aria-live="polite" className="grid gap-3">
+        {error ? <p className="text-sm text-destructive">{t(error)}</p> : null}
+        {preview ? <PreviewCard preview={preview} locale={locale} /> : null}
+      </div>
+      {preview && preview.bills > 0 ? (
+        <Button type="submit" size="lg" className="h-auto min-h-12 whitespace-normal" disabled={pending} aria-busy={pending}>
+          {t("previewCreate", { count: preview.bills })}
+        </Button>
+      ) : null}
       <FormFeedback state={state} t={t} />
     </form>
+  );
+}
+
+/** The bills about to be made, in figures the director can check against the register before saying yes. */
+function PreviewCard({ preview: p, locale }: { preview: BillingPreview; locale: Locale }) {
+  const t = useTranslations("fees");
+  const line = (label: string, value: string, strong = false) => (
+    <div className="flex items-baseline justify-between gap-3">
+      <dt className="min-w-0 break-words">{label}</dt>
+      <dd className={strong ? "num shrink-0 text-lg font-bold" : "num shrink-0 font-semibold"}>{value}</dd>
+    </div>
+  );
+  return (
+    <div className="grid gap-2 rounded-md border bg-card p-3 text-sm">
+      {p.bills === 0 ? (
+        <p className="font-semibold">{t("previewNothing")}</p>
+      ) : (
+        <dl className="grid gap-1.5">
+          {line(t("previewStudents", { count: p.students }), formatBirr(p.full, locale))}
+          {p.discounts.map((d) => (
+            <Fragment key={d.ruleName}>{line(t("previewDiscount", { name: d.ruleName, count: d.bills }), `−${formatBirr(d.off, locale)}`)}</Fragment>
+          ))}
+          {line(t("previewTotal"), formatBirr(p.total, locale), true)}
+        </dl>
+      )}
+      {p.already > 0 ? <p className="text-muted-foreground">{t("previewAlready", { count: p.already })}</p> : null}
+      {p.noFee > 0 ? <p className="font-semibold text-warn">{t("previewNoFee", { count: p.noFee })}</p> : null}
+    </div>
   );
 }
 

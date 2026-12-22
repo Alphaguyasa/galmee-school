@@ -6,6 +6,7 @@ import { currentSchoolYear } from "@/lib/school-year";
 import { getSession } from "@/server/dal/session";
 import { addOpeningBalance } from "@/server/dal/fees";
 import { addStudent, createClass, enrollmentFor, listClasses, promoteStudents, setStudentPhoto, type PromoteResult } from "@/server/dal/students";
+import { changeStudent, getStudentForEdit, setStudentStatus } from "@/server/dal/student-edit";
 import { promotionPlan } from "@/lib/promotion";
 import { importPayloadSchema, type ImportStudent } from "@/lib/student-import";
 import { z } from "zod";
@@ -53,6 +54,38 @@ export async function addStudentAction(_prev: FormState, formData: FormData): Pr
   redirect(
     `/students/new?class=${parsed.data.classId}&added=${crypto.randomUUID().slice(0, 8)}${openingFailed ? "&opening=failed" : ""}`,
   );
+}
+
+/** Owner or manager: correct a student's name, number, class or parent. */
+export async function editStudentAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const id = z.uuid().safeParse(formData.get("student"));
+  if (!id.success) return { error: "errorSave" };
+  const parsed = studentSchema.safeParse(
+    formToObject(formData, ["fullName", "gender", "studentNo", "classId", "guardianName", "guardianPhone", "relation"]),
+  );
+  if (!parsed.success) {
+    return { error: parsed.error.issues.some((i) => i.path[0] === "guardianPhone") ? "errorPhone" : "errorRequired" };
+  }
+  const before = await getStudentForEdit(id.data);
+  if (!before) return { error: "errorSave" };
+  if (parsed.data.classId !== before.classId && !(await listClasses()).some((c) => c.id === parsed.data.classId)) return { error: "errorRequired" };
+  const result = await changeStudent(before, { ...parsed.data, studentNo: parsed.data.studentNo || null });
+  // Even a half-saved change (the parent, not the number) must show as it now is.
+  revalidatePath("/", "layout");
+  if (result !== "ok") return { error: result === "number_taken" ? "errorStudentNoTaken" : "errorSave" };
+  redirect(`/students/${id.data}`);
+}
+
+/** Owner or manager: the student left the school, or is back. */
+export async function setStudentStatusAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const { profile } = await getSession();
+  if (profile.role === "staff") return { error: "errorRole" };
+  const parsed = z.object({ student: z.uuid(), status: z.enum(["active", "left"]) }).safeParse({ student: formData.get("student"), status: formData.get("status") });
+  if (!parsed.success || !(await setStudentStatus(parsed.data.student, parsed.data.status))) return { error: "errorSave" };
+  revalidatePath("/", "layout");
+  redirect(`/students/${parsed.data.student}`);
 }
 
 /** Called after the browser uploaded the photo to storage; links it to the student. */

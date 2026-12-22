@@ -61,8 +61,10 @@ export default async function DiscountsPage() {
                       <form action={toggleDiscountRuleAction}>
                         <input type="hidden" name="id" value={r.id} />
                         <input type="hidden" name="active" value={r.active ? "0" : "1"} />
-                        <Button type="submit" variant="outline" className="min-h-12" aria-label={r.active ? t("turnOffNamed", { name: r.name }) : t("turnOnNamed", { name: r.name })}>
+                        <Button type="submit" variant="outline" className="min-h-12">
                           {r.active ? t("turnOff") : t("turnOn")}
+                          {/* The visible words stay first in the spoken name. */}
+                          <span className="sr-only">: {r.name}</span>
                         </Button>
                       </form>
                     </span>
@@ -99,8 +101,9 @@ export default async function DiscountsPage() {
                     </span>
                     <form action={removeDiscountAction}>
                       <input type="hidden" name="id" value={h.id} />
-                      <Button type="submit" variant="outline" className="min-h-12" aria-label={t("removeNamed", { name: h.studentName })}>
+                      <Button type="submit" variant="outline" className="min-h-12">
                         {t("remove")}
+                        <span className="sr-only">: {h.studentName}</span>
                       </Button>
                     </form>
                   </li>

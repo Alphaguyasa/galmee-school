@@ -135,7 +135,19 @@
     "openingHint": "What the student already owed in the old notebook. Leave empty if nothing.",
     "errorOpeningAmount": "Owed from before: an amount above 0 and at most 1,000,000 birr, or leave it empty.",
     "openingFailed": "The student was added, but the balance from before was not saved. Enter it under Fees, Balances from before.",
-    "newYearLink": "New school year"
+    "newYearLink": "New school year",
+    "editTitle": "Edit student",
+    "saveChanges": "Save changes",
+    "classHint": "Another class gives the next free number there. Fees, marks and attendance stay with the student.",
+    "parentShared": "{count, plural, one {This parent has # other child here: a new name or phone changes it for that child too.} other {This parent has # other children here: a new name or phone changes it for them too.}}",
+    "parentPhoneHint": "If the new phone already belongs to another parent here, the student moves to that parent.",
+    "leftHint": "A student who left is no longer on the register, in attendance or in new fee bills. Old bills, receipts and marks stay.",
+    "markLeft": "Left the school",
+    "leftConfirm": "{name} left the school?",
+    "leftYes": "Yes, left",
+    "leftNo": "No",
+    "backHint": "This student is marked as left.",
+    "markBack": "Back at the school"
   },
   "fees": {
     "title": "Fees",
@@ -222,7 +234,16 @@
     "forecastLink": "Forecast",
     "discountsLink": "Discounts",
     "receiptDiscount": "Discount ({name}):",
-    "discountUnnamed": "discount"
+    "discountUnnamed": "discount",
+    "previewCheck": "Check first",
+    "previewCreate": "{count, plural, one {Create # invoice} other {Create # invoices}}",
+    "previewStudents": "{count, plural, one {# student, full fees} other {# students, full fees}}",
+    "previewDiscount": "{name}: {count, plural, one {# invoice} other {# invoices}}",
+    "previewTotal": "To collect",
+    "previewNothing": "Nothing to create for this period.",
+    "previewAlready": "{count, plural, one {# student already has all invoices for this period.} other {# students already have all invoices for this period.}}",
+    "previewNoFee": "{count, plural, one {# student has no fee of this kind for their grade. Check the fee plans.} other {# students have no fee of this kind for their grade. Check the fee plans.}}",
+    "errorPreview": "Could not work this out. Check your connection and try again."
   },
   "attendance": {
     "title": "Attendance",
@@ -620,8 +641,6 @@
     "off": "Off",
     "turnOn": "Turn on",
     "turnOff": "Turn off",
-    "turnOnNamed": "Turn on {name}",
-    "turnOffNamed": "Turn off {name}",
     "siblingsTitle": "Brothers and sisters",
     "siblingsWhy": "Children with the same parent: the one in the highest class pays in full, the others get the brothers-and-sisters rule. Check again after adding students or when a child leaves.",
     "refresh": "Check brothers and sisters again",
@@ -652,7 +671,6 @@
     "sourceAuto": "found automatically",
     "sourceManual": "given by hand",
     "remove": "Take away",
-    "removeNamed": "Take the discount away from {name}",
     "giveTitle": "Give a student a discount",
     "student": "Student",
     "pickStudent": "Choose a student",
@@ -694,7 +712,10 @@
     "marksHeading": "Marks this year",
     "marksTermLine": "average {average} · {rank} of {size} in class",
     "noMarks": "No marks yet this year.",
-    "reportCard": "Report card"
+    "reportCard": "Report card",
+    "edit": "Edit",
+    "discountAuto": "found automatically",
+    "discountGiven": "given by the office"
   },
   "followUp": {
     "back": "Attendance",
