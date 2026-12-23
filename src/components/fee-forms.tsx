@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { CloudOff, MessageSquareText } from "lucide-react";
 import { addFeePlanAction, generateInvoicesAction, previewInvoicesAction, sendRemindersAction } from "@/actions/fees";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,7 +46,7 @@ export function GenerateInvoicesForm({
   }
 
   return (
-    <form action={action} className="grid gap-3">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-3">
       <div className="grid gap-2">
         <Label htmlFor="period">{t("generateFor")}</Label>
         <div className="flex gap-2">
@@ -82,7 +83,7 @@ export function GenerateInvoicesForm({
         </Button>
       ) : null}
       <FormFeedback state={state} t={t} />
-    </form>
+    </KeptForm>
   );
 }
 
@@ -118,7 +119,7 @@ export function FeePlanForm({ grades }: { grades: string[] }) {
   const t = useTranslations("fees");
   const [state, action, pending] = useActionState(steady(addFeePlanAction), undefined);
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="name">{t("planName")}</Label>
         <Input id="name" name="name" placeholder={t("planNameExample")} maxLength={80} required />
@@ -152,7 +153,7 @@ export function FeePlanForm({ grades }: { grades: string[] }) {
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("addPlan")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
 
@@ -283,7 +284,7 @@ export function SendRemindersForm({
   const t = useTranslations("fees");
   const [state, action, pending] = useActionState(steady(sendRemindersAction), undefined);
   return (
-    <form action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4">
+    <KeptForm action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4">
       <input type="hidden" name="classId" value={classId} />
       <input type="hidden" name="period" value={period} />
       <h2 className="font-semibold">{t("remindHeading")}</h2>
@@ -304,6 +305,6 @@ export function SendRemindersForm({
           {state.noPhone > 0 ? <p>{t("remindNoPhone", { count: state.noPhone })}</p> : null}
         </div>
       ) : null}
-    </form>
+    </KeptForm>
   );
 }

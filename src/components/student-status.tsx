@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { setStudentStatusAction } from "@/actions/students";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { steady } from "@/lib/galmee/steady";
@@ -14,7 +15,7 @@ export function StudentStatus({ studentId, name, left }: { studentId: string; na
   const [state, action, pending] = useActionState(steady(setStudentStatusAction), undefined);
 
   return (
-    <form action={action} className="grid justify-items-start gap-3 border-t pt-4">
+    <KeptForm action={action} className="grid justify-items-start gap-3 border-t pt-4">
       <input type="hidden" name="student" value={studentId} />
       <input type="hidden" name="status" value={left ? "active" : "left"} />
       <p className="text-sm text-muted-foreground">{t(left ? "backHint" : "leftHint")}</p>
@@ -40,6 +41,6 @@ export function StudentStatus({ studentId, name, left }: { studentId: string; na
         </Button>
       )}
       <FormFeedback state={state} t={t} />
-    </form>
+    </KeptForm>
   );
 }

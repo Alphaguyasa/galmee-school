@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { cancelReceiptAction } from "@/actions/fees";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +28,7 @@ export function CancelReceipt({ receiptId, receiptNo, amount }: { receiptId: str
       </Button>
     );
   return (
-    <form action={action} className="grid gap-4 rounded-lg border bg-card p-4 print:hidden">
+    <KeptForm action={action} className="grid gap-4 rounded-lg border bg-card p-4 print:hidden">
       <input type="hidden" name="receipt" value={receiptId} />
       <input type="hidden" name="reason" value={text} />
       <div className="grid gap-1">
@@ -55,6 +56,6 @@ export function CancelReceipt({ receiptId, receiptNo, amount }: { receiptId: str
           {t("cancelNo")}
         </Button>
       </div>
-    </form>
+    </KeptForm>
   );
 }

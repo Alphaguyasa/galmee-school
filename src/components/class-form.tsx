@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { addClassAction } from "@/actions/students";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,7 @@ export function ClassForm() {
   const t = useTranslations("students");
   const [state, action, pending] = useActionState(steady(addClassAction), undefined);
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid grid-cols-[1fr_6rem] gap-3">
         <div className="grid gap-2">
           <Label htmlFor="grade">{t("grade")}</Label>
@@ -28,6 +29,6 @@ export function ClassForm() {
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("addClass")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }

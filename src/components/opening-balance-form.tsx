@@ -3,6 +3,7 @@
 import { useActionState, useId } from "react";
 import { useTranslations } from "next-intl";
 import { addOpeningBalanceAction } from "@/actions/fees";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { BirrInput } from "@/components/galmee/birr-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +18,7 @@ export function OpeningBalanceForm({ enrollmentId, studentName }: { enrollmentId
   const errId = `${id}-err`;
 
   return (
-    <form action={action} className="grid gap-2" aria-label={studentName}>
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-2" aria-label={studentName}>
       <input type="hidden" name="enrollmentId" value={enrollmentId} />
       <div className="grid grid-cols-[1fr_auto] items-end gap-2">
         <div className="grid gap-1.5">
@@ -46,6 +47,6 @@ export function OpeningBalanceForm({ enrollmentId, studentName }: { enrollmentId
           {t(state.error)}
         </p>
       ) : null}
-    </form>
+    </KeptForm>
   );
 }

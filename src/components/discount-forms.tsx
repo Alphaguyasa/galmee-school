@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import { assignDiscountAction, refreshSiblingsAction, saveDiscountRuleAction } from "@/actions/discounts";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +19,7 @@ export function DiscountRuleForm() {
   const [state, action, pending] = useActionState(steady(saveDiscountRuleAction), undefined);
   const [type, setType] = useState<"pct" | "amount">("pct");
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="rule-name">{t("name")}</Label>
         <Input id="rule-name" name="name" maxLength={60} required placeholder={t("nameExample")} />
@@ -63,7 +64,7 @@ export function DiscountRuleForm() {
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("add")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
 
@@ -72,13 +73,13 @@ export function RefreshSiblings() {
   const t = useTranslations("discounts");
   const [state, action, pending] = useActionState(steady(refreshSiblingsAction), undefined);
   return (
-    <form action={action} className="grid gap-3">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-3">
       <Button type="submit" variant="outline" size="lg" disabled={pending} aria-busy={pending} className="justify-self-start">
         <RefreshCw className="size-4" aria-hidden />
         {t("refresh")}
       </Button>
       <FormFeedback state={state} t={t} />
-    </form>
+    </KeptForm>
   );
 }
 
@@ -96,7 +97,7 @@ export function AssignDiscountForm({
   const noteNeeded = rules.find((r) => r.id === rule)?.needsNote ?? false;
   const classes = [...new Set(students.map((s) => s.classLabel))];
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="give-student">{t("student")}</Label>
         <Select id="give-student" name="student" required defaultValue="">
@@ -134,6 +135,6 @@ export function AssignDiscountForm({
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("give")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }

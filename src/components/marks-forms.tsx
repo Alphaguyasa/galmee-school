@@ -10,6 +10,7 @@ import {
   removeTeacherAction,
   saveMarksAction,
 } from "@/actions/marks";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { useClassEntries } from "@/components/use-class-entries";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ export function SubjectForm({ grades }: { grades: string[] }) {
   const t = useTranslations("marks");
   const [state, action, pending] = useActionState(steady(addSubjectAction), undefined);
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="name">{t("subjectName")}</Label>
         <Input id="name" name="name" placeholder={t("subjectNameExample")} maxLength={80} required />
@@ -50,7 +51,7 @@ export function SubjectForm({ grades }: { grades: string[] }) {
       <Button type="submit" size="lg" disabled={pending} aria-busy={pending}>
         {t("addSubject")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
 
@@ -65,7 +66,7 @@ export function AssignTeacherForm({
   const t = useTranslations("marks");
   const [state, action, pending] = useActionState(steady(assignTeacherAction), undefined);
   return (
-    <form action={action} className="grid gap-4">
+    <KeptForm action={action} emptyWhen={state?.info ? state : null} className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="userId">{t("teacher")}</Label>
         <Select id="userId" name="userId" required defaultValue="">
@@ -96,7 +97,7 @@ export function AssignTeacherForm({
       <Button type="submit" size="lg" variant="outline" disabled={pending} aria-busy={pending}>
         {t("addTeacher")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
 
@@ -197,7 +198,7 @@ export function NotifyReportCardsForm({ classId, term }: { classId: string; term
   const t = useTranslations("marks");
   const [state, action, pending] = useActionState(steady(notifyReportCardsAction), undefined);
   return (
-    <form action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4 print:hidden">
+    <KeptForm action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4 print:hidden">
       <input type="hidden" name="classId" value={classId} />
       <input type="hidden" name="term" value={term} />
       <h2 className="font-semibold">{t("notifyHeading")}</h2>
@@ -219,6 +220,6 @@ export function NotifyReportCardsForm({ classId, term }: { classId: string; term
           {state.noContact > 0 ? <p>{t("notifyNoContact", { count: state.noContact })}</p> : null}
         </div>
       ) : null}
-    </form>
+    </KeptForm>
   );
 }

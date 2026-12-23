@@ -4,6 +4,7 @@ import { typedNumber } from "@/lib/galmee/typed-number";
 import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { changeBillsAction } from "@/actions/bills";
+import { KeptForm } from "@/components/galmee/kept-form";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,7 +49,7 @@ export function BillChangeForm({ mode, bills, plan, period, price, left = false 
     );
 
   return (
-    <form action={action} className="grid gap-5">
+    <KeptForm action={action} className="grid gap-5">
       <input type="hidden" name="change" value={change} />
       <input type="hidden" name="reason" value={text} />
       <input type="hidden" name="plan" value={plan ?? ""} />
@@ -129,6 +130,6 @@ export function BillChangeForm({ mode, bills, plan, period, price, left = false 
       <Button type="submit" size="lg" variant={change === "cancel" ? "destructive" : "default"} disabled={pending || locked || chosen.length === 0 || text.length < 3} aria-busy={pending} className="h-auto min-h-12 whitespace-normal">
         {change === "cancel" ? t("billCancelYes", { count: chosen.length }) : change === "price" ? t("billPriceYes", { count: chosen.length }) : t("billAmountYes")}
       </Button>
-    </form>
+    </KeptForm>
   );
 }
