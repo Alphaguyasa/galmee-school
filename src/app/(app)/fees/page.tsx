@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BadgePercent, Banknote, ChartColumn, History, ListChecks, ReceiptText, TrendingUp } from "lucide-react";
+import { BadgePercent, Banknote, ChartColumn, History, ListChecks, MessageSquareText, ReceiptText, TrendingUp } from "lucide-react";
 import { GenerateInvoicesForm } from "@/components/fee-forms";
 import { FeeStatusMark } from "@/components/fee-status";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -23,10 +23,11 @@ export default async function FeesPage({
 }) {
   const query = feesQuerySchema.parse(await searchParams);
   const year = currentSchoolYear();
-  const [{ profile }, allRows, t, locale] = await Promise.all([
+  const [{ profile }, allRows, t, tpm, locale] = await Promise.all([
     getSession(),
     listUnpaidByClass(year),
     getTranslations("fees"),
+    getTranslations("parentMessages"),
     getLocale() as Promise<Locale>,
   ]);
   const canManage = profile.role !== "staff";
@@ -103,6 +104,12 @@ export default async function FeesPage({
             sub={t("unpaidSummary", { unpaid, students })}
             className="border-l-4 border-margin"
           />
+          {owed > 0 ? (
+            <Link href="/parents/messages?about=fees" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+              <MessageSquareText aria-hidden />
+              {tpm("feesLink")}
+            </Link>
+          ) : null}
           <ListSheet>
             {rows.map((r) => (
               <ListRow

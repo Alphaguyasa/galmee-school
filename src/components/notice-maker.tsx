@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { EthDateFields } from "@/components/galmee/period-picker";
+import { PhoneMessages } from "@/components/galmee/phone-messages";
 import { ShareTextButton } from "@/components/galmee/share-text-button";
 import { PrintButton } from "@/components/print-button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +20,16 @@ const LANG_NAMES = { am: "አማርኛ", om: "Afaan Oromoo", en: "English" } as 
 const chip = (on: boolean) =>
   cn("flex min-h-12 cursor-pointer items-center justify-center rounded-md border px-3 text-center text-sm has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50", on ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card");
 
-export function NoticeMaker({ school, today }: { school: string; today: string }) {
+export type NoticeParent = { key: string; name: string; phone: string; children: string; classIds: string[] };
+
+/** The same words are the same message; a changed note shows as not sent. */
+const fingerprint = (text: string) => {
+  let h = 0;
+  for (const c of text) h = (h * 31 + c.codePointAt(0)!) | 0;
+  return (h >>> 0).toString(36);
+};
+
+export function NoticeMaker({ school, today, classes = [], parents = [], scope = "" }: { school: string; today: string; classes?: { id: string; label: string }[]; parents?: NoticeParent[]; scope?: string }) {
   const t = useTranslations("notices");
   const locale = useLocale() as Locale;
   const [kind, setKind] = useState<NoticeKind>("meeting");
@@ -28,6 +38,7 @@ export function NoticeMaker({ school, today }: { school: string; today: string }
   const [time, setTime] = useState("09:00");
   const [own, setOwn] = useState("");
   const [langs, setLangs] = useState<readonly (typeof NOTICE_LANGS)[number][]>(["am", "om"]);
+  const [classId, setClassId] = useState("");
   const [perPage, setPerPage] = useState<(typeof PER_PAGE)[number]>(4);
 
   const notice = { kind, from, to, time, own };
@@ -35,6 +46,8 @@ export function NoticeMaker({ school, today }: { school: string; today: string }
   const problem = noticeProblem(notice);
   const past = needs.day && from < today;
   const chosen = NOTICE_LANGS.filter((l) => langs.includes(l));
+  const message = problem ? "" : noticeMessage(school, notice, kind === "own" ? [] : chosen);
+  const group = parents.filter((p) => p.classIds.includes(classId));
   // The date fields offer the coming year too.
   const lastDay = shiftDay(today, 366);
 
@@ -135,8 +148,42 @@ export function NoticeMaker({ school, today }: { school: string; today: string }
               {t("preview")}
             </h2>
             <div className="grid gap-2 rounded-lg border bg-card p-4">{card}</div>
-            <ShareTextButton lang={locale} label={t("share")} text={noticeMessage(school, notice, kind === "own" ? [] : chosen)} />
+            <ShareTextButton lang={locale} label={t("share")} text={message} />
           </section>
+          {parents.length > 0 ? (
+            <section aria-labelledby="send" className="grid gap-3 border-t pt-4 print:hidden">
+              <div className="grid gap-1">
+                <h2 id="send" className="font-semibold">
+                  {t("sendTitle")}
+                </h2>
+                <p className="text-sm text-muted-foreground">{t("sendHint")}</p>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="send-class">{t("sendClass")}</Label>
+                <select id="send-class" value={classId} onChange={(e) => setClassId(e.target.value)} className="h-12 rounded-md border border-input bg-card px-3 text-base focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+                  <option value="">{t("sendPick")}</option>
+                  {classes.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {classId ? (
+                <PhoneMessages
+                  groups={[
+                    {
+                      title: t("sendGroup", { class: classes.find((c) => c.id === classId)?.label ?? "", count: group.length }),
+                      rows: group.map((p) => ({ key: `note:${p.key}:${fingerprint(message)}`, name: p.name, detail: p.children, phone: p.phone, text: message })),
+                    },
+                  ]}
+                  scope={scope}
+                  today={today}
+                  lang={locale}
+                />
+              ) : null}
+            </section>
+          ) : null}
           <fieldset className="grid gap-2 print:hidden">
             <legend className="mb-2 font-semibold">{t("perPage")}</legend>
             <div className="grid grid-cols-4 gap-2">

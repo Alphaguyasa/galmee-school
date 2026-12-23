@@ -1003,7 +1003,12 @@
       "time": "Sa'aatii filadhaa.",
       "text": "Jechoota muraasa barreessaa."
     },
-    "share": "Beeksisa qoodi"
+    "share": "Beeksisa qoodi",
+    "sendTitle": "Maatii kutaa tokkootiif ergi",
+    "sendHint": "Maatii tokkoof ergaa tokko, bilbila kana irraa.",
+    "sendClass": "Kutaa",
+    "sendPick": "Kutaa filadhu",
+    "sendGroup": "{class}: {count, plural, other {maatii #}}"
   },
   "timetable": {
     "title": "Sagantaa barnootaa",
@@ -1060,5 +1065,24 @@
       "5": "Sanbata",
       "6": "Dilbata"
     }
+  },
+  "parentMessages": {
+    "title": "Ergaa maatiif",
+    "back": "Jalqaba",
+    "absentLink": "Maatii ijoollee hafanii beeksisi",
+    "feesLink": "Maatii hin kaffalin yaadachiisi",
+    "about": "Waa'ee maalii",
+    "absent": "Har'a kan hin dhufin",
+    "fees": "Kaffaltii hin kaffalamin",
+    "language": "Afaan ergaawwanii",
+    "late": "Guyyaan kaffaltii kan darbe",
+    "open": "Kan kaffalamu hafe",
+    "feeDetail": "{amount} · {who}",
+    "absentIntro": "Maatii tokkoof ergaa tokko, ijoollee isaa har'a hafan hunda qabu. Kan barfate yookaan kan hayyamameef as hin jiru.",
+    "feesIntro": "Maatii tokkoof ergaa tokko, kan bara barnootaa kana hin kaffalamin hunda qabu.",
+    "noAbsent": "Har'a ijoolleen hafe hin jiru.",
+    "notTaken": "Kutaan hundi ammaaf hin waamamne; yeroo waamamu tarreen ni dabala.",
+    "noFees": "Namni kaffaltiin irra jiru hin jiru.",
+    "capped": "Kan dubbifamuu danda'u caalaa jira."
   }
 }

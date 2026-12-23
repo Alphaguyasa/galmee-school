@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { absentMessages, feeMessages, type Child, type OpenBill } from "./parent-messages";
+
+const child = (id: string, guardianPhone: string | null, guardianName: string | null = "Almaz"): Child => ({ studentId: `student-${id}`, fullName: `Child ${id}`, classLabel: "5 A", guardianName, guardianPhone });
+const bill = (id: string, phone: string | null, remaining: number, dueDate: string | null): OpenBill => ({ ...child(id, phone), remaining, dueDate });
+const today = "2026-12-23";
+const detail = (n: number, who: string) => `${n} · ${who}`;
+
+describe("messages to parents", () => {
+  it("one message for a parent with two absent children, however the phone is written", () => {
+    const m = absentMessages("Selam School", "en", today, [child("a", "0911 300 001"), child("b", "+251911300001"), child("c", null, null)]);
+    expect(m).toHaveLength(2);
+    expect(m[0].text).toBe("Selam School: Child a (5 A), Child b (5 A) are not at school today, Tahsas 14, 2019. Please let us know why. Thank you.");
+    expect([m[1].name, m[1].phone]).toEqual(["Child c (5 A)", null]);
+  });
+  it("a child marked absent later is another message; the same list is not", () => {
+    const key = (...ids: string[]) => absentMessages("S", "am", today, ids.map((i) => child(i, "0911300001")))[0].key;
+    expect(key("a", "b")).toBe(key("b", "a"));
+    expect(key("a")).not.toBe(key("a", "b"));
+  });
+  it("adds up a family's bills, says the first day to pay and puts the late ones first", () => {
+    const m = feeMessages("Selam School", "en", today, [bill("a", "0911300001", 1500, "2027-01-05"), bill("b", "0911300002", 700.25, "2026-12-01"), bill("b", "0911300002", 700.25, "2027-01-01"), bill("c", "0911300002", 100, null), bill("d", "0911300004", 0, "2026-01-01")], detail);
+    expect(m.map((x) => [x.late, x.total])).toEqual([[true, 1500.5], [false, 1500]]);
+    expect(m[0].text).toBe("Selam School: school fees still to pay 1,500.50 birr. Child b (5 A) 1,400.50, Child c (5 A) 100.00. They were due on Hidar 22, 2019. If you have paid, sorry; please show us the receipt. Thank you.");
+    expect(m[1].text).toContain("Child a (5 A). Pay by Tahsas 27, 2019.");
+  });
+  it("has its words in every language", () => {
+    for (const lang of ["am", "om", "en"] as const) {
+      expect(absentMessages("Selam", lang, today, [child("a", "0911300001")])[0].text).toContain("Child a (5 A)");
+      expect(feeMessages("Selam", lang, today, [bill("a", "0911300001", 5, today)], detail)[0].text).toContain("5.00");
+    }
+  });
+});

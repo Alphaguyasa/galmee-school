@@ -1003,7 +1003,12 @@
       "time": "Choose the time.",
       "text": "Write a few words."
     },
-    "share": "Share the note"
+    "share": "Share the note",
+    "sendTitle": "Send it to the parents of a class",
+    "sendHint": "One message per parent, from this phone.",
+    "sendClass": "Class",
+    "sendPick": "Choose a class",
+    "sendGroup": "{class}: {count, plural, one {# parent} other {# parents}}"
   },
   "timetable": {
     "title": "Timetable",
@@ -1060,5 +1065,24 @@
       "5": "Saturday",
       "6": "Sunday"
     }
+  },
+  "parentMessages": {
+    "title": "Messages to parents",
+    "back": "Home",
+    "absentLink": "Write to parents of absent children",
+    "feesLink": "Write to parents who owe",
+    "about": "What about",
+    "absent": "Not at school today",
+    "fees": "Fees to pay",
+    "language": "Language of the messages",
+    "late": "Past the day to pay",
+    "open": "Still to pay",
+    "feeDetail": "{amount} · {who}",
+    "absentIntro": "One message per parent with all their children marked absent today. A child marked late or excused is not here.",
+    "feesIntro": "One message per parent with everything still open this school year.",
+    "noAbsent": "No child is marked absent today.",
+    "notTaken": "Attendance is not taken in every class yet; the list grows as it is.",
+    "noFees": "Nobody owes anything.",
+    "capped": "There are more than could be read."
   }
 }

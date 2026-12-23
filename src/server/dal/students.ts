@@ -72,7 +72,7 @@ export async function listRegister(input: {
   }));
 }
 
-export type ParentContactDTO = { guardianId: string; name: string; phone: string; children: string[] };
+export type ParentContactDTO = { guardianId: string; name: string; phone: string; children: string[]; classIds: string[] };
 
 /** Every parent with a child enrolled this year, children grouped under the parent. */
 export async function listParentContacts(year: number): Promise<ParentContactDTO[]> {
@@ -81,7 +81,7 @@ export async function listParentContacts(year: number): Promise<ParentContactDTO
     (from, to) =>
       supabase
         .from("sc_student_register")
-        .select("guardian_id, guardian_name, guardian_phone, full_name, grade, section")
+        .select("guardian_id, guardian_name, guardian_phone, full_name, grade, section, class_id")
         .eq("academic_year", year)
         .eq("status", "active")
         .not("guardian_id", "is", null)
@@ -99,8 +99,10 @@ export async function listParentContacts(year: number): Promise<ParentContactDTO
       name: r.guardian_name,
       phone: r.guardian_phone,
       children: [],
+      classIds: [],
     };
     entry.children.push(`${r.full_name} (${r.grade} ${r.section})`);
+    if (r.class_id && !entry.classIds.includes(r.class_id)) entry.classIds.push(r.class_id);
     byGuardian.set(r.guardian_id, entry);
   }
   return [...byGuardian.values()];

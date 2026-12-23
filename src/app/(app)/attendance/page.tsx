@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { CalendarDays, ChartColumn, UserSearch } from "lucide-react";
+import { CalendarDays, ChartColumn, MessageSquareText, UserSearch } from "lucide-react";
 import { AttendanceDay } from "@/components/attendance-day";
 import { buttonVariants } from "@/components/ui/button";
 import { addisToday, currentSchoolYear } from "@/lib/school-year";
@@ -23,6 +23,7 @@ export default async function AttendancePage({
   const tf = await getTranslations("followUp");
   const tca = await getTranslations("classAttendance");
   const tms = await getTranslations("monthSheet");
+  const tpm = await getTranslations("parentMessages");
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const register = selected ? await listRegister({ year: currentSchoolYear(), classId: selected.id }) : [];
   const saved = await listAttendance(day, register.map((r) => r.enrollmentId));
@@ -37,6 +38,10 @@ export default async function AttendancePage({
         <Link href="/attendance/follow-up" className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
           <UserSearch className="size-4" aria-hidden />
           {tf("link")}
+        </Link>
+        <Link href="/parents/messages?about=absent" prefetch={false} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-11 w-fit whitespace-normal")}>
+          <MessageSquareText className="size-4" aria-hidden />
+          {tpm("absentLink")}
         </Link>
         <Link href="/attendance/classes" className={cn(buttonVariants({ variant: "outline" }), "w-fit")}>
           <ChartColumn className="size-4" aria-hidden />

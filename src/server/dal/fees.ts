@@ -4,6 +4,7 @@ import { toInvoiceDiscount } from "@/lib/discounts";
 import { sumMoney } from "@/lib/money";
 import { openingErrorKey, type OpeningEntry } from "@/lib/opening-balance";
 import { readPages } from "@/lib/read-pages";
+import type { OpenBill } from "@/lib/parent-messages";
 import type { SlipBill } from "@/lib/fee-slips";
 import { paidUpTo } from "@/lib/receipt-cancel";
 import { createClient } from "@/lib/supabase/server";
@@ -157,6 +158,34 @@ export async function listClassUnpaid(classId: string, year: number): Promise<Sl
     remaining: Number(r.remaining),
     dueDate: r.due_date,
   }));
+}
+
+/** Every open bill of the school year with the parent it goes to, for the reminders. */
+export async function listOpenBillsWithParent(year: number): Promise<{ bills: OpenBill[]; capped: boolean }> {
+  const supabase = await createClient();
+  const { rows, capped } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sc_invoice_register")
+        .select("invoice_id, student_id, full_name, grade, section, guardian_name, guardian_phone, remaining, due_date")
+        .eq("academic_year", year)
+        .gt("remaining", 0)
+        .order("invoice_id")
+        .range(from, to),
+    20_000,
+  );
+  return {
+    bills: rows.map((r) => ({
+      studentId: r.student_id,
+      fullName: r.full_name,
+      classLabel: `${r.grade} ${r.section}`,
+      guardianName: r.guardian_name,
+      guardianPhone: r.guardian_phone,
+      remaining: Number(r.remaining),
+      dueDate: r.due_date,
+    })),
+    capped,
+  };
 }
 
 export type InvoiceDiscount = { name: string; amount: number };

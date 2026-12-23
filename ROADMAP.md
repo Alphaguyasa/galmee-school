@@ -157,3 +157,10 @@
 - [x] Attendance opened from the phone's copy is about today: a copy from yesterday used to save yesterday's attendance, now it moves to the real day and says so
 - [x] Every class of the attendance screen opens without a network, not only the first one, and one class is never shown in place of another
 - [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved
+
+## M-reach: parents hear from the school the same day
+
+- [x] A parent whose child is marked absent today gets a message from the school's own phone in one tap, one per parent with all the children in it; the list remembers who was written to
+- [x] The same for fees: everything a parent still has to pay this year in one message, those past the day to pay first
+- [x] The note to parents goes to every parent of a class, one tap each
+- [x] Amounts and marks typed with a comma are read the way they were meant; a refused form keeps what was typed
