@@ -18,11 +18,14 @@ import { ClassForm } from "./class-form";
 import { DiscountRuleForm } from "./discount-forms";
 import { FamilyPaymentForm } from "./family-payment-form";
 import { FeePlanForm, PaymentForm } from "./fee-forms";
+import { LessonHoursForm } from "./lesson-hours-form";
+import { TimetableEditor } from "./timetable-editor";
 import { MarksForm, SubjectForm } from "./marks-forms";
 import { NoticeMaker } from "./notice-maker";
 import { OpeningBalanceForm } from "./opening-balance-form";
 
 // Forms post to server actions and use the app router; the check only renders them.
+vi.mock("@/actions/timetable", () => ({ saveWeekAction: async () => null, saveHoursAction: async () => null }));
 vi.mock("@/actions/students", () => ({ addClassAction: async () => undefined }));
 vi.mock("@/actions/fees", () => ({
   addFeePlanAction: async () => undefined,
@@ -60,6 +63,15 @@ const cases: [string, () => ReactElement][] = [
     () =>
       createElement(FamilyPaymentForm, {
         bills: [{ invoiceId: "inv1", studentId: "s1", fullName: "Hana Tesfaye", classLabel: "5 A", description: "Monthly fee", periodKey: "2019-04", dueDate: null, remaining: 1500, period: "Tahsas 2019" }],
+      }),
+  ],
+  ["LessonHoursForm", () => createElement(LessonHoursForm, { start: [{ period: 1, starts: "08:00", ends: "08:40" }] })],
+  [
+    "TimetableEditor",
+    () =>
+      createElement(TimetableEditor, {
+        classId: "c1", start: [{ classId: "c1", weekday: 0, period: 1, subjectId: "s1", teacherId: null, teacherName: "Tola" }], others: [{ classId: "c2", weekday: 0, period: 1, subjectId: "s1", teacherId: null, teacherName: "Tola" }],
+        subjects: [{ id: "s1", name: "Maths" }], teachers: ["Tola"], subjectTeacher: {}, classNames: { c2: "5 B" }, periods: 2,
       }),
   ],
   ["NoticeMaker", () => createElement(NoticeMaker, { school: "Hope School", today: "2026-12-23" })],

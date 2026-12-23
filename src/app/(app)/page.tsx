@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, CircleAlert, ChevronRight, Download, Users } from "lucide-react";
+import { CalendarClock, CalendarDays, CircleAlert, ChevronRight, Download, Users } from "lucide-react";
 import { DemoReset } from "@/components/demo-reset";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -13,16 +13,19 @@ import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
+import { hasTimetable } from "@/server/dal/timetable";
 import { cn } from "@/lib/utils";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const year = currentSchoolYear();
-  const [{ profile, tenant }, counts, unpaidRows, t, tCommon, tExport, locale] = await Promise.all([
+  const [{ profile, tenant }, counts, unpaidRows, timetable, t, tTime, tCommon, tExport, locale] = await Promise.all([
     getSession(),
     registerCounts(year),
     listUnpaidByClass(year),
+    hasTimetable(),
     getTranslations("home"),
+    getTranslations("timetable"),
     getTranslations("common"),
     getTranslations("export"),
     getLocale() as Promise<Locale>,
@@ -123,6 +126,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </>
           ) : null}
         </section>
+      ) : null}
+      {timetable ? (
+        <Link href="/timetable" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+          <CalendarClock className="size-5 text-muted-foreground" aria-hidden />
+          <span className="flex-1">{tTime("link")}</span>
+          <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+        </Link>
       ) : null}
       {profile.role === "owner" || profile.role === "manager" ? (
         <Link

@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { busyIn, clashes, evenHours, localClock, periodsOf, weekdaysOf, type Slot } from "./timetable";
+
+const slot = (classId: string, weekday: number, period: number, teacherName: string | null, teacherId: string | null = null): Slot => ({ classId, weekday, period, subjectId: "m", teacherId, teacherName });
+
+describe("the timetable of the school", () => {
+  it("finds a teacher in two classes at once, however the name was typed", () => {
+    const all = [slot("5A", 0, 1, "Tola Gemechu", "u1"), slot("5B", 0, 1, " tola  gemechu "), slot("5C", 0, 2, "Tola Gemechu"), slot("5D", 0, 1, "Aster"), slot("5E", 0, 1, null)];
+    expect(clashes(all)).toEqual([{ weekday: 0, period: 1, teacher: "Tola Gemechu", classIds: ["5A", "5B"] }]);
+    expect(busyIn(all, 0, 2, "TOLA GEMECHU")).toEqual(["5C"]);
+    expect(busyIn(all, 0, 1, " ")).toEqual([]);
+  });
+  it("shows the school week, and a Saturday only where it is used", () => {
+    expect(weekdaysOf([])).toEqual([0, 1, 2, 3, 4]);
+    expect(weekdaysOf([{ weekday: 5 }])).toEqual([0, 1, 2, 3, 4, 5]);
+  });
+  it("has as many lessons as are used", () => {
+    expect([periodsOf([], []), periodsOf([{ period: 8 }], []), periodsOf([{ period: 2 }], [{ period: 6, starts: "", ends: "" }])]).toEqual([7, 8, 6]);
+  });
+  it("fills in the hours with one break", () => {
+    expect(evenHours(3, "08:00", 40, 2, 20)).toEqual([
+      { period: 1, starts: "08:00", ends: "08:40" },
+      { period: 2, starts: "08:40", ends: "09:20" },
+      { period: 3, starts: "09:40", ends: "10:20" },
+    ]);
+    expect(evenHours(12, "20:00", 60, 0, 0).at(-1)).toEqual({ period: 3, starts: "22:00", ends: "23:00" });
+  });
+  it("says the hour as people do", () => {
+    expect(["08:00", "12:30", "18:05", "06:00"].map(localClock)).toEqual(["2:00", "6:30", "12:05", "12:00"]);
+  });
+});

@@ -12,7 +12,7 @@ const PRECACHE_PAGES = ["/offline"];
 /** Kept screens whose listed records are kept too: { "/": { under: "/jobs/", limit: 12 } }; `also` adds pages under each. */
 const FOLLOW = { "/attendance": { under: "/attendance?class=", limit: 12 } };
 /** Screens where the ?query picks another record, so a copy without it must not be shown in its place. */
-const EXACT = ["/attendance", "/marks"];
+const EXACT = ["/attendance", "/marks", "/timetable"];
 
 const VERSION = "v2";
 const SHELL_CACHE = `galmee-shell-${VERSION}`;

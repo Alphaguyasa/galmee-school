@@ -8,7 +8,7 @@ import { getSession } from "@/server/dal/session";
 /** Screens needed without a network, kept on the phone even before they are opened. */
 const KEEP = ["/", "/attendance", "/fees"];
 /** Here the ?class= is another class: each is kept on its own. */
-const OWN_ADDRESS = ["/attendance", "/marks"];
+const OWN_ADDRESS = ["/attendance", "/marks", "/timetable"];
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [{ userId, profile, tenant }, tRoles, locale] = await Promise.all([getSession(), getTranslations("roles"), getLocale()]);

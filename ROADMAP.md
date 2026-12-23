@@ -148,6 +148,7 @@
 - [x] The month's attendance as an Excel file: one class, or every class on its own sheet
 - [x] The sections of one grade side by side: each subject's average per section, the widest gap first (owner and managers)
 - [x] A note to all parents (meeting, school closed, exams, fees, shorter day, or own words): ready sentences in Amharic, Afaan Oromo and English with the Ethiopian date and time, printed one to eight on a page or shared from the phone
+- [ ] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page (screens built; switches on by itself with its tables in the database)
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
