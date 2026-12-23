@@ -1119,5 +1119,17 @@
     "repeats": "Repeats the grade",
     "decision": "Decision",
     "missing": "A mark is missing: the year's figures are only of the marks that are in."
+  },
+  "marksProgress": {
+    "title": "Marks still to enter",
+    "link": "Marks still to enter",
+    "intro": "Which classes and subjects are not finished this term. Tap a subject to open it.",
+    "allDone": "Every mark of this term is in.",
+    "summary": "{done} of {total} classes finished",
+    "row": "{done} of {subjects} subjects finished",
+    "finished": "Finished",
+    "left": "{name}: {entered} of {students}",
+    "empty": "Add classes, students and subjects first.",
+    "noSubjects": "Classes without subjects"
   }
 }

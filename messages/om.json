@@ -1119,5 +1119,17 @@
     "repeats": "Kutaa kana irra deebi'a",
     "decision": "Murtii",
     "missing": "Qabxiin hin galle jira: lakkoofsi waggaa qabxii galan qofa irraa ti."
+  },
+  "marksProgress": {
+    "title": "Qabxii hin galle",
+    "link": "Qabxii hin galle",
+    "intro": "Kutaalee fi gosoota barnootaa semisteera kana hin xumuramne. Banuuf maqaa isaa tuqi.",
+    "allDone": "Qabxiin semisteera kanaa hundi galeera.",
+    "summary": "Kutaalee {total} keessaa {done} xumurameera",
+    "row": "Gosoota barnootaa {subjects} keessaa {done} xumurameera",
+    "finished": "Kan xumuraman",
+    "left": "{name}: {students} keessaa {entered}",
+    "empty": "Jalqaba kutaalee, barattootaa fi gosoota barnootaa dabali.",
+    "noSubjects": "Kutaalee gosa barnootaa hin qabne"
   }
 }

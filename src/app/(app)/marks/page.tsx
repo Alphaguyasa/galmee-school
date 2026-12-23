@@ -33,7 +33,7 @@ export default async function MarksPage({
     getTranslations("marks"),
     getLocale() as Promise<Locale>,
   ]);
-  const [tr, tro] = await Promise.all([getTranslations("classResults"), getTranslations("classRoster")]);
+  const [tr, tro, tp] = await Promise.all([getTranslations("classResults"), getTranslations("classRoster"), getTranslations("marksProgress")]);
   const canManage = profile.role !== "staff";
   const selected = classes.find((c) => c.id === query.class) ?? classes[0];
   const term = query.term ?? 1;
@@ -59,9 +59,14 @@ export default async function MarksPage({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         {canManage ? (
-          <Link href="/marks/subjects" className="flex h-12 items-center text-sm text-primary underline-offset-4 hover:underline">
-            {t("subjects")}
-          </Link>
+          <div className="flex flex-wrap gap-x-4">
+            <Link href={`/marks/progress?term=${term}`} className="flex min-h-12 items-center text-sm text-primary underline-offset-4 hover:underline">
+              {tp("link")}
+            </Link>
+            <Link href="/marks/subjects" className="flex h-12 items-center text-sm text-primary underline-offset-4 hover:underline">
+              {t("subjects")}
+            </Link>
+          </div>
         ) : null}
       </div>
 

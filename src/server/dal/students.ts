@@ -144,6 +144,16 @@ export async function listAttendanceBetween(enrollmentIds: string[], fromDay: st
   return rows.map((r) => ({ enrollmentId: r.enrollment_id, day: r.day, status: r.status }));
 }
 
+/** Every active student of a school year with the class. */
+export async function listEnrolled(year: number): Promise<{ enrollmentId: string; classId: string }[]> {
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) => supabase.from("sc_student_register").select("enrollment_id, class_id").eq("academic_year", year).eq("status", "active").order("enrollment_id").range(from, to),
+    20_000,
+  );
+  return rows.map((r) => ({ enrollmentId: r.enrollment_id, classId: r.class_id }));
+}
+
 /** Days absent and late of each enrolment. An enrolment is one school year, so this is the whole year. */
 export async function countAbsences(enrollmentIds: string[]): Promise<Record<string, { absent: number; late: number }>> {
   const supabase = await createClient();

@@ -1,5 +1,5 @@
 import "server-only";
-import { readPages } from "@/lib/read-pages";
+import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
 export type SubjectDTO = { id: string; name: string; grade: string | null; maxMark: number };
@@ -114,6 +114,15 @@ export async function listClassTermMarks(term: number, enrollmentIds: string[]):
   const out: Record<string, Record<string, number>> = {};
   for (const r of rows) (out[r.enrollment_id] ??= {})[r.subject_id] = Number(r.mark);
   return out;
+}
+
+/** Who has a mark in which subject this term, for the whole school. */
+export async function listMarkedCells(term: number, enrollmentIds: string[]): Promise<{ enrollmentId: string; subjectId: string }[]> {
+  const supabase = await createClient();
+  const rows = await readByIds(enrollmentIds, (some, from, to) =>
+    supabase.from("sc_grades").select("enrollment_id, subject_id").eq("term", term).in("enrollment_id", some).order("id").range(from, to),
+  );
+  return rows.map((r) => ({ enrollmentId: r.enrollment_id, subjectId: r.subject_id }));
 }
 
 /** Every mark of a class this school year, all terms. */
