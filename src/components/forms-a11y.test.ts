@@ -19,6 +19,7 @@ import { DiscountRuleForm } from "./discount-forms";
 import { FamilyPaymentForm } from "./family-payment-form";
 import { FeePlanForm, PaymentForm } from "./fee-forms";
 import { MarksForm, SubjectForm } from "./marks-forms";
+import { NoticeMaker } from "./notice-maker";
 import { OpeningBalanceForm } from "./opening-balance-form";
 
 // Forms post to server actions and use the app router; the check only renders them.
@@ -61,6 +62,7 @@ const cases: [string, () => ReactElement][] = [
         bills: [{ invoiceId: "inv1", studentId: "s1", fullName: "Hana Tesfaye", classLabel: "5 A", description: "Monthly fee", periodKey: "2019-04", dueDate: null, remaining: 1500, period: "Tahsas 2019" }],
       }),
   ],
+  ["NoticeMaker", () => createElement(NoticeMaker, { school: "Hope School", today: "2026-12-23" })],
   ["OpeningBalanceForm", () => createElement(OpeningBalanceForm, { enrollmentId: "e1", studentName: "Hana Tesfaye" })],
   ["DiscountRuleForm", () => createElement(DiscountRuleForm)],
   ["SubjectForm", () => createElement(SubjectForm, { grades: GRADES })],

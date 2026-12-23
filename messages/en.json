@@ -969,5 +969,39 @@
     "subject": "Subject",
     "gap": "Gap",
     "all": "All subjects"
+  },
+  "notices": {
+    "title": "Note to all parents",
+    "link": "Note to parents",
+    "back": "Students",
+    "intro": "Choose what it is about. The words are ready in three languages; print it to send home, or share it from this phone. Nothing is sent by itself.",
+    "kind": "What is it about?",
+    "kinds": {
+      "meeting": "Parents' meeting",
+      "closed": "School closed",
+      "exam": "Exams",
+      "fees": "Fees",
+      "early": "Shorter day",
+      "own": "My own words"
+    },
+    "day": "Day",
+    "from": "First day",
+    "to": "Last day",
+    "time": "Time",
+    "timeHint": "As on the phone clock: 09:00 is 3 o'clock in the morning, Ethiopian time. The note says it the Ethiopian way.",
+    "ownLine": "Your own line under it (optional)",
+    "ownText": "Your words",
+    "languages": "Languages on the note",
+    "preview": "This is the note",
+    "perPage": "Notes on one page",
+    "perPageHint": "Cut them apart along the lines. In the print window you choose how many pages.",
+    "print": "Print the notes",
+    "past": "This day is in the past.",
+    "problems": {
+      "day": "Choose the day.",
+      "order": "The last day is before the first one.",
+      "time": "Choose the time.",
+      "text": "Write a few words."
+    }
   }
 }

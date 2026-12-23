@@ -969,5 +969,39 @@
     "subject": "Barnoota",
     "gap": "Garaag.",
     "all": "Barnoota hunda"
+  },
+  "notices": {
+    "title": "Beeksisa maatii hundaaf",
+    "link": "Beeksisa maatiif",
+    "back": "Barattoota",
+    "intro": "Waa'ee maalii akka ta'e filadhaa. Jechoonni afaan sadiin qophaa'aniiru; maxxansaatii manatti ergaa, yookaan bilbila kana irraa qoodaa. Wanti ofiin ergamu hin jiru.",
+    "kind": "Waa'ee maalii ti?",
+    "kinds": {
+      "meeting": "Walgahii maatii",
+      "closed": "Manni barumsaa cufaa",
+      "exam": "Qormaata",
+      "fees": "Kaffaltii",
+      "early": "Dursanii ba'uu",
+      "own": "Jecha kiyya"
+    },
+    "day": "Guyyaa",
+    "from": "Guyyaa jalqabaa",
+    "to": "Guyyaa dhumaa",
+    "time": "Sa'aatii",
+    "timeHint": "Akka sa'aatii bilbilaatti: 09:00 jechuun sa'aatii 3 ganamaa ti. Beeksisni akka sa'aatii Itoophiyaatti barreessa.",
+    "ownLine": "Sarara keessan isa jalatti (yoo barbaaddan)",
+    "ownText": "Jecha keessan",
+    "languages": "Afaanota beeksisa irratti",
+    "preview": "Beeksisni kana",
+    "perPage": "Fuula tokko irratti meeqa",
+    "perPageHint": "Sararoota irra kutaa. Baay'ina fuulaa foddaa maxxansaa keessatti filadhaa.",
+    "print": "Beeksisa maxxansi",
+    "past": "Guyyaan kun darbeera.",
+    "problems": {
+      "day": "Guyyaa filadhaa.",
+      "order": "Guyyaan dhumaa isa jalqabaa dura.",
+      "time": "Sa'aatii filadhaa.",
+      "text": "Jechoota muraasa barreessaa."
+    }
   }
 }
