@@ -1106,5 +1106,18 @@
     "homeroom": "Barsiisaa kutaa",
     "director": "Daarektara",
     "signed": "Maqaa, mallattoo fi guyyaa"
+  },
+  "yearCards": {
+    "title": "Kaardii qabxii waggaa",
+    "intro": "Qabxii semisteera hundaa giddugaleessa fi sadarkaa waggaa waliin, barataa tokkoof fuula tokko.",
+    "link": "Kaardii qabxii waggaa",
+    "termLink": "Kaardii qabxii semisteera tokkoo",
+    "absent": "Guyyoota hafe",
+    "late": "Guyyoota ture",
+    "conduct": "Amala",
+    "promoted": "Gara kutaa ______ darbeera",
+    "repeats": "Kutaa kana irra deebi'a",
+    "decision": "Murtii",
+    "missing": "Qabxiin hin galle jira: lakkoofsi waggaa qabxii galan qofa irraa ti."
   }
 }

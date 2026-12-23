@@ -60,6 +60,34 @@ export function classRoster(students: readonly RosterStudent[], subjects: readon
   };
 }
 
+export type YearCard = RosterStudent & {
+  /** One row per subject: the mark of each term, then the average of the terms the student has. */
+  subjects: { marks: (number | null)[]; average: number | null }[];
+  terms: { total: number | null; average: number | null; rank: number | null }[];
+  year: { total: number | null; average: number | null; rank: number | null };
+  missing: number;
+};
+
+/** The year of every student side by side, term by term: the same figures as the roster and the report card of each term. */
+export function yearCards(students: readonly RosterStudent[], subjects: readonly RosterSubject[], marks: readonly RosterMark[], terms: readonly number[]): { cards: YearCard[]; ranked: number } {
+  const perTerm = terms.map((n) => classRoster(students, subjects, marks, [n]));
+  const whole = classRoster(students, subjects, marks, terms);
+  const sums = ({ total, average, rank }: RosterRow) => ({ total, average, rank });
+  return {
+    ranked: whole.ranked,
+    cards: whole.rows.map((r, i) => ({
+      enrollmentId: r.enrollmentId,
+      rollNo: r.rollNo,
+      fullName: r.fullName,
+      studentNo: r.studentNo,
+      subjects: subjects.map((_, k) => ({ marks: perTerm.map((t) => t.rows[i].marks[k]), average: r.marks[k] })),
+      terms: perTerm.map((t) => sums(t.rows[i])),
+      year: sums(r),
+      missing: r.missing,
+    })),
+  };
+}
+
 export type RosterWords = { roll: string; name: string; studentNo: string; total: string; average: string; rank: string; missing: string; classAverage: string };
 
 /** The same roster as rows for an Excel sheet; an empty cell where there is no mark. */

@@ -169,3 +169,4 @@
 ## M-year: the papers of a school year
 
 - [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)
+- [x] Year report card: every term side by side with the year's average and rank and the days absent and late, one page per student, with room for conduct, the decision and three signatures

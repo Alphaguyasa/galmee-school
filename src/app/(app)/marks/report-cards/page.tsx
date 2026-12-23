@@ -19,11 +19,12 @@ export default async function ReportCardsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = marksQuerySchema.parse(await searchParams);
-  const [{ tenant, profile }, classes, t, tpm] = await Promise.all([
+  const [{ tenant, profile }, classes, t, tpm, ty] = await Promise.all([
     getSession(),
     listClasses(),
     getTranslations("marks"),
     getTranslations("parentMessages"),
+    getTranslations("yearCards"),
   ]);
   const selected = classes.find((c) => c.id === query.class);
   if (!selected) notFound();
@@ -53,6 +54,10 @@ export default async function ReportCardsPage({
         </h1>
         {register.length > 0 && subjects.length > 0 ? <PrintButton label={t("printCards")} /> : null}
       </div>
+
+      <Link href={`/marks/year-cards?class=${selected.id}`} className="flex min-h-12 items-center justify-self-start text-sm text-primary underline-offset-4 hover:underline print:hidden">
+        {ty("link")}
+      </Link>
 
       {register.length > 0 && subjects.length > 0 && (profile.role === "owner" || profile.role === "manager") ? (
         <>

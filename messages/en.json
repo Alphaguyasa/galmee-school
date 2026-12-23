@@ -1106,5 +1106,18 @@
     "homeroom": "Homeroom teacher",
     "director": "Director",
     "signed": "Name, signature and date"
+  },
+  "yearCards": {
+    "title": "Year report cards",
+    "intro": "All terms side by side with the year's average and rank, one card per page.",
+    "link": "Year report cards",
+    "termLink": "Report cards of one term",
+    "absent": "Days absent",
+    "late": "Days late",
+    "conduct": "Conduct",
+    "promoted": "Promoted to grade ______",
+    "repeats": "Repeats the grade",
+    "decision": "Decision",
+    "missing": "A mark is missing: the year's figures are only of the marks that are in."
   }
 }

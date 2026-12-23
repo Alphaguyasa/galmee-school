@@ -144,6 +144,21 @@ export async function listAttendanceBetween(enrollmentIds: string[], fromDay: st
   return rows.map((r) => ({ enrollmentId: r.enrollment_id, day: r.day, status: r.status }));
 }
 
+/** Days absent and late of each enrolment. An enrolment is one school year, so this is the whole year. */
+export async function countAbsences(enrollmentIds: string[]): Promise<Record<string, { absent: number; late: number }>> {
+  const supabase = await createClient();
+  const rows = await readByIds(enrollmentIds, (some, from, to) =>
+    supabase.from("sc_attendance").select("enrollment_id, status").in("enrollment_id", some).in("status", ["absent", "late"]).order("enrollment_id").order("day").range(from, to),
+  );
+  const out: Record<string, { absent: number; late: number }> = {};
+  for (const r of rows) {
+    const own = (out[r.enrollment_id] ??= { absent: 0, late: 0 });
+    if (r.status === "absent") own.absent++;
+    else own.late++;
+  }
+  return out;
+}
+
 /**
  * One call for the class. New entries are saved; a saved entry is changed on the same day
  * by anyone, on a past day only by the owner or a manager (the others come back as `locked`).
