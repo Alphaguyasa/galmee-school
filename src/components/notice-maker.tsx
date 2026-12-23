@@ -135,7 +135,7 @@ export function NoticeMaker({ school, today }: { school: string; today: string }
               {t("preview")}
             </h2>
             <div className="grid gap-2 rounded-lg border bg-card p-4">{card}</div>
-            <ShareTextButton lang={locale} text={noticeMessage(school, notice, kind === "own" ? [] : chosen)} />
+            <ShareTextButton lang={locale} label={t("share")} text={noticeMessage(school, notice, kind === "own" ? [] : chosen)} />
           </section>
           <fieldset className="grid gap-2 print:hidden">
             <legend className="mb-2 font-semibold">{t("perPage")}</legend>

@@ -1002,6 +1002,7 @@
       "order": "The last day is before the first one.",
       "time": "Choose the time.",
       "text": "Write a few words."
-    }
+    },
+    "share": "Share the note"
   }
 }

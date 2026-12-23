@@ -24,7 +24,8 @@ const WEEKDAYS: Record<EthLang, readonly string[]> = {
   en: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
 };
 
-export const noticeDay = (iso: string, lang: EthLang) => `${WEEKDAYS[lang][weekdayIndex(iso)]} ${formatEthDay(iso, lang)}`;
+/** Without the era: parents live in this calendar, and "E.C.." at the end of a sentence reads like a mistake. */
+export const noticeDay = (iso: string, lang: EthLang) => `${WEEKDAYS[lang][weekdayIndex(iso)]}${lang === "am" ? "" : ","} ${formatEthDay(iso, lang, false)}`;
 
 /**
  * The time as parents say it. The Ethiopian day starts at six in the morning: 09:00 is three o'clock in the morning

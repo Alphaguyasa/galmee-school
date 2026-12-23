@@ -6,9 +6,9 @@ const base: Notice = { kind: "meeting", from: "2026-12-23", to: "2026-12-23", ti
 
 describe("a note to all parents", () => {
   it("names the weekday with the Ethiopian date", () => {
-    expect(noticeDay("2026-12-23", "en")).toMatch(/^Wednesday Tahsas 14, 2019/);
+    expect(noticeDay("2026-12-23", "en")).toMatch(/^Wednesday, Tahsas 14, 2019$/);
     expect(noticeDay("2026-12-27", "am")).toMatch(/^እሑድ /);
-    expect(noticeDay("2026-12-28", "om")).toMatch(/^Wiixata /);
+    expect(noticeDay("2026-12-28", "om")).toMatch(/^Wiixata, /);
   });
   it("says the time as parents say it, and both ways in English", () => {
     expect(noticeTime("09:00", "am")).toBe("ከጠዋቱ 3:00 ሰዓት");
@@ -20,7 +20,7 @@ describe("a note to all parents", () => {
   it("tells when lessons go on: never on a weekend", () => {
     expect(nextSchoolDay("2026-12-23")).toBe("2026-12-24");
     expect(nextSchoolDay("2026-12-25")).toBe("2026-12-28");
-    expect(noticeText({ ...base, kind: "closed", from: "2026-12-24", to: "2026-12-25" }, "en")).toContain("Lessons go on again on Monday Tahsas 19");
+    expect(noticeText({ ...base, kind: "closed", from: "2026-12-24", to: "2026-12-25" }, "en")).toContain("Lessons go on again on Monday, Tahsas 19, 2019.");
   });
   it("a day too few or an end before the start is said, not printed", () => {
     expect(noticeProblem(base)).toBeNull();
