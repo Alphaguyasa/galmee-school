@@ -145,6 +145,8 @@
 ## M-family: a parent pays at the desk
 
 - [x] One payment for several bills: all the children of a parent, or several months of one child. The money pays the oldest bills first (any bill can be left out, the last one can be paid in part), every bill keeps its own receipt number, one slip shows them all, the change to give back is worked out, and it also waits on the phone without a network
+- [x] The month's attendance as an Excel file: one class, or every class on its own sheet
+- [x] The sections of one grade side by side: each subject's average per section, the widest gap first (owner and managers)
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 

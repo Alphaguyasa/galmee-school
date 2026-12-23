@@ -19,5 +19,6 @@ export default async function ClassResultsPage({ searchParams }: { searchParams:
   const [subjects, register] = await Promise.all([listSubjects(selected.grade), listRegister({ year: currentSchoolYear(), classId: selected.id })]);
   const ids = register.map((r) => r.enrollmentId);
   const marks = await listClassTermMarks(term, ids);
-  return <ClassResultsView classId={selected.id} classLabel={`${selected.grade} ${selected.section}`} term={term} r={classResults(subjects, marks, ids)} />;
+  const sections = classes.filter((c) => c.grade === selected.grade).length;
+  return <ClassResultsView compare={sections > 1} classId={selected.id} classLabel={`${selected.grade} ${selected.section}`} term={term} r={classResults(subjects, marks, ids)} />;
 }

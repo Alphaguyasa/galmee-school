@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, ClipboardList } from "lucide-react";
+import { ArrowLeft, ClipboardList, Columns3 } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { PrintButton } from "@/components/print-button";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
+import { buttonVariants } from "@/components/ui/button";
 import type { ClassResults } from "@/lib/class-results";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ const WARN_BELOW = 60;
 const URGENT_BELOW = 50;
 
 /** The class results screen body: term chips, class average, one row per subject (weakest first). */
-export async function ClassResultsView({ classId, classLabel, term, r }: { classId: string; classLabel: string; term: number; r: ClassResults }) {
+export async function ClassResultsView({ classId, classLabel, term, r, compare = false }: { /** The grade has other sections to compare with. */ compare?: boolean; classId: string; classLabel: string; term: number; r: ClassResults }) {
   const [t, tm] = await Promise.all([getTranslations("classResults"), getTranslations("marks")]);
   const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const tone = (pct: number | null) =>
@@ -55,7 +56,15 @@ export async function ClassResultsView({ classId, classLabel, term, r }: { class
             </p>
             <p className="text-sm text-muted-foreground">{t("complete", { complete: r.complete, students: r.students })}</p>
           </div>
-          {r.overallPct !== null ? <PrintButton label={t("print")} /> : null}
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <PrintButton label={t("print")} />
+            {compare ? (
+              <Link href={`/marks/compare?class=${classId}&term=${term}`} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+                <Columns3 className="size-5 shrink-0" aria-hidden />
+                {t("compare")}
+              </Link>
+            ) : null}
+          </div>
           <ListSheet>
             {r.subjects.map((s) => (
               <ListRow

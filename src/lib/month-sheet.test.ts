@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthSheet, sheetDays } from "./month-sheet";
+import { monthSheet, monthSheetRows, sheetDays } from "./month-sheet";
 
 const students = [{ enrollmentId: "a", rollNo: 1, fullName: "Abebe" }, { enrollmentId: "b", rollNo: 2, fullName: "Bontu" }];
 
@@ -30,5 +30,22 @@ describe("monthSheet", () => {
   it("counts each student and the class, late as there", () => {
     expect(sheet.rows[0]).toMatchObject({ present: 1, late: 1, absent: 0, excused: 0 });
     expect([sheet.marked, sheet.there]).toEqual([4, 2]);
+  });
+});
+
+describe("the register as an Excel sheet", () => {
+  it("has the days as columns, a letter per mark, and the totals", () => {
+    const sheet = monthSheet(
+      [{ enrollmentId: "a", rollNo: 1, fullName: "Bontu" }, { enrollmentId: "b", rollNo: null, fullName: "Abdi" }],
+      [{ enrollmentId: "a", day: "2026-12-21", status: "present" }, { enrollmentId: "a", day: "2026-12-22", status: "absent" }, { enrollmentId: "a", day: "2026-12-23", status: "late" }],
+      "2026-12-21",
+      "2026-12-23",
+    );
+    const words = { roll: "No", name: "Name", there: "There", share: "%", present: "Present", absent: "Absent", late: "Late", excused: "Excused" };
+    expect(monthSheetRows(sheet, { present: "P", absent: "A", late: "L", excused: "E" }, words)).toEqual([
+      ["No", "Name", 12, 13, 14, "There", "Absent", "Late", "Excused", "%"],
+      [1, "Bontu", "P", "A", "L", 2, 1, 1, 0, 66.7],
+      [null, "Abdi", null, null, null, 0, 0, 0, 0, null],
+    ]);
   });
 });

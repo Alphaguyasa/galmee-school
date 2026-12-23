@@ -438,7 +438,8 @@
     "complete": "{complete} of {students} students have every mark this term",
     "notEntered": "No marks yet",
     "empty": "No marks entered for this term yet.",
-    "print": "Print"
+    "print": "Print",
+    "compare": "Compare the sections"
   },
   "offlineQueue": {
     "queuedPayment": "Fee payment · {amount}",
@@ -919,7 +920,11 @@
     "lShort": "L",
     "eShort": "E",
     "share": "{percent}% present on marked days",
-    "there": "Present"
+    "there": "Present",
+    "file": "Excel file, this class",
+    "fileAll": "Excel file, every class",
+    "pShort": "P",
+    "fileLegend": "{present} present, {absent} absent, {late} late, {excused} excused. Late counts as present."
   },
   "feeSlips": {
     "link": "Print notes for parents",
@@ -953,5 +958,15 @@
     "receiptTitle": "Family fee receipt",
     "receiptNumbers": "Receipt no. {numbers}",
     "each": "Each receipt on its own"
+  },
+  "compare": {
+    "title": "Sections compared",
+    "intro": "The average of each subject, out of 100. A gap of {points} points or more is marked: talk about it with the teachers.",
+    "one": "This grade has only one section.",
+    "empty": "No marks entered for this term yet.",
+    "print": "Print",
+    "subject": "Subject",
+    "gap": "Gap",
+    "all": "All subjects"
   }
 }

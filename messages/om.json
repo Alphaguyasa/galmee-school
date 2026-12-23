@@ -438,7 +438,8 @@
     "complete": "Barattoota {students} keessaa {complete} qabxii hunda qabu",
     "notEntered": "Qabxiin hin jiru",
     "empty": "Yeroo kanaaf qabxiin hin galfamne.",
-    "print": "Maxxansi"
+    "print": "Maxxansi",
+    "compare": "Kutaalee wal bira qabi"
   },
   "offlineQueue": {
     "queuedPayment": "Kaffaltii barnootaa · {amount}",
@@ -919,7 +920,11 @@
     "lShort": "T",
     "eShort": "Hy",
     "share": "Guyyoota galmaa'an keessaa {percent}% argaman",
-    "there": "Argame"
+    "there": "Argame",
+    "file": "Faayila Excel, kutaa kana",
+    "fileAll": "Faayila Excel, kutaalee hunda",
+    "pShort": "A",
+    "fileLegend": "{present} kan argame, {absent} kan hafe, {late} kan ture, {excused} hayyamaan. Kan ture akka argameetti lakkaa'ama."
   },
   "feeSlips": {
     "link": "Yaadannoo maatiif maxxansi",
@@ -953,5 +958,15 @@
     "receiptTitle": "Nagahee kaffaltii maatii",
     "receiptNumbers": "Lakk. nagahee {numbers}",
     "each": "Nagahee tokkoon tokkoon"
+  },
+  "compare": {
+    "title": "Kutaalee wal bira qabuu",
+    "intro": "Giddugaleessa barnoota tokkoon tokkoo, 100 keessaa. Garaagarummaan qabxii {points} fi isaa ol mallattaa'eera; barsiisota waliin irratti mari'adhaa.",
+    "one": "Sadarkaan kun kutaa tokko qofa qaba.",
+    "empty": "Yeroo kanaaf qabxiin hin galfamne.",
+    "print": "Maxxansi",
+    "subject": "Barnoota",
+    "gap": "Garaagarummaa",
+    "all": "Barnoota hunda"
   }
 }

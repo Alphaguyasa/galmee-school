@@ -438,7 +438,8 @@
     "complete": "ከ{students} ተማሪዎች {complete}ቱ የሁሉም ትምህርት ውጤት አላቸው",
     "notEntered": "ገና ውጤት የለም",
     "empty": "ለዚህ ወሰነ ትምህርት ገና ውጤት አልገባም።",
-    "print": "አትም"
+    "print": "አትም",
+    "compare": "ክፍሎቹን አወዳድር"
   },
   "offlineQueue": {
     "queuedPayment": "የክፍያ ገቢ · {amount}",
@@ -919,7 +920,11 @@
     "lShort": "ዘ",
     "eShort": "ፈ",
     "share": "በተመዘገቡት ቀናት {percent}% ተገኝተዋል",
-    "there": "የተገኘ"
+    "there": "የተገኘ",
+    "file": "የExcel ፋይል፣ ይህ ክፍል",
+    "fileAll": "የExcel ፋይል፣ ሁሉም ክፍሎች",
+    "pShort": "ተ",
+    "fileLegend": "{present} የተገኘ፣ {absent} የቀረ፣ {late} የዘገየ፣ {excused} በፈቃድ። የዘገየ እንደተገኘ ይቆጠራል።"
   },
   "feeSlips": {
     "link": "ለወላጆች የሚላክ ማስታወሻ አትም",
@@ -953,5 +958,15 @@
     "receiptTitle": "የቤተሰብ ክፍያ ደረሰኝ",
     "receiptNumbers": "ደረሰኝ ቁ. {numbers}",
     "each": "እያንዳንዱ ደረሰኝ ለብቻው"
+  },
+  "compare": {
+    "title": "የክፍሎች ንጽጽር",
+    "intro": "የእያንዳንዱ ትምህርት አማካይ ከ100። {points} ነጥብና ከዚያ በላይ ልዩነት ምልክት ተደርጎበታል፤ ከመምህራን ጋር ይነጋገሩበት።",
+    "one": "ይህ ክፍል ደረጃ አንድ ምድብ ብቻ አለው።",
+    "empty": "ለዚህ ወሰነ ትምህርት ገና ውጤት አልገባም።",
+    "print": "አትም",
+    "subject": "ትምህርት",
+    "gap": "ልዩነት",
+    "all": "ሁሉም ትምህርቶች"
   }
 }

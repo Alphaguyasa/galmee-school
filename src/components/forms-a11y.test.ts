@@ -16,6 +16,7 @@ import { axeViolations } from "@/lib/galmee/a11y-check";
 import { AttendanceForm } from "./attendance-form";
 import { ClassForm } from "./class-form";
 import { DiscountRuleForm } from "./discount-forms";
+import { FamilyPaymentForm } from "./family-payment-form";
 import { FeePlanForm, PaymentForm } from "./fee-forms";
 import { MarksForm, SubjectForm } from "./marks-forms";
 import { OpeningBalanceForm } from "./opening-balance-form";
@@ -53,6 +54,13 @@ const cases: [string, () => ReactElement][] = [
   ["ClassForm", () => createElement(ClassForm)],
   ["FeePlanForm", () => createElement(FeePlanForm, { grades: GRADES })],
   ["PaymentForm", () => createElement(PaymentForm, { invoiceId: "inv1", remaining: 150000, backHref: "/fees", backLabel: "Back" })],
+  [
+    "FamilyPaymentForm",
+    () =>
+      createElement(FamilyPaymentForm, {
+        bills: [{ invoiceId: "inv1", studentId: "s1", fullName: "Hana Tesfaye", classLabel: "5 A", description: "Monthly fee", periodKey: "2019-04", dueDate: null, remaining: 1500, period: "Tahsas 2019" }],
+      }),
+  ],
   ["OpeningBalanceForm", () => createElement(OpeningBalanceForm, { enrollmentId: "e1", studentName: "Hana Tesfaye" })],
   ["DiscountRuleForm", () => createElement(DiscountRuleForm)],
   ["SubjectForm", () => createElement(SubjectForm, { grades: GRADES })],

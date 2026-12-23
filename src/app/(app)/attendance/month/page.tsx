@@ -1,18 +1,15 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { PrintButton } from "@/components/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { formatEthMonth, monthPeriod, untilToday } from "@/lib/galmee/eth-calendar";
-import { monthSheet, type SheetStatus } from "@/lib/month-sheet";
-import { addisToday } from "@/lib/school-year";
+import { formatEthMonth } from "@/lib/galmee/eth-calendar";
+import type { MonthSheet, SheetStatus } from "@/lib/month-sheet";
 import { cn } from "@/lib/utils";
+import { getMonthSheet, MONTHS_BACK, monthsBack, sheetPeriod } from "@/server/dal/month-sheet";
 import { getSession } from "@/server/dal/session";
-import { listAttendanceBetween, listClasses, listRegister } from "@/server/dal/students";
-
-/** One Ethiopian year of months, Pagume included. */
-const MONTHS_BACK = 13;
+import { listClasses } from "@/server/dal/students";
 
 /** The attendance register of one class for one Ethiopian month, as schools keep it on paper. */
 export default async function MonthSheetPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -24,13 +21,10 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
     getTranslations("attendance"),
     getLocale() as Promise<Locale>,
   ]);
-  const back = typeof sp.back === "string" && /^\d{1,2}$/.test(sp.back) ? Math.min(Number(sp.back), MONTHS_BACK) : 0;
+  const back = monthsBack(sp.back);
   const selected = classes.find((c) => c.id === sp.class) ?? classes[0];
-  const today = addisToday();
-  const period = untilToday(monthPeriod(today, -back), today);
-  const register = selected ? await listRegister({ year: period.ethYear, classId: selected.id }) : [];
-  const marks = await listAttendanceBetween(register.map((r) => r.enrollmentId), period.fromDay, period.toDay);
-  const sheet = monthSheet(register, marks, period.fromDay, period.toDay);
+  const period = sheetPeriod(back);
+  const sheet: MonthSheet = selected ? await getMonthSheet(selected.id, period) : { days: [], rows: [], marked: 0, there: 0 };
   const month = formatEthMonth(period.ethYear, period.ethMonth, locale);
   const short: Record<SheetStatus, string> = { present: "·", absent: t("aShort"), late: t("lShort"), excused: t("eShort") };
   const href = (classId: string, n: number) => `/attendance/month?class=${classId}${n ? `&back=${n}` : ""}`;
@@ -71,13 +65,25 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
               </Link>
             ))}
           </nav>
-          {register.length === 0 ? (
+          {sheet.rows.length === 0 ? (
             <p>{t("empty")}</p>
           ) : sheet.marked === 0 ? (
             <p>{t("none")}</p>
           ) : (
             <>
-              <PrintButton label={t("print")} />
+              <div className="flex flex-wrap gap-2 print:hidden">
+                <PrintButton label={t("print")} />
+                {[
+                  { id: selected.id, label: t("file") },
+                  ...(classes.length > 1 ? [{ id: "all", label: t("fileAll") }] : []),
+                ].map((f) => (
+                  // A plain link: the answer is a file, not a page.
+                  <a key={f.id} href={`/attendance/month/file?class=${f.id}&back=${back}`} download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+                    <Download className="size-5 shrink-0" aria-hidden />
+                    {f.label}
+                  </a>
+                ))}
+              </div>
               <div role="region" aria-label={t("title")} tabIndex={0} className="class-list-wide relative overflow-x-auto rounded-lg border bg-card p-3 print:overflow-visible print:border-0 print:p-0">
                 <p className="flex flex-wrap justify-between gap-x-6">
                   <span className="font-bold">{session.tenant.name}</span>

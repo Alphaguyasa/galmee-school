@@ -43,3 +43,20 @@ export function monthSheet(students: readonly SheetStudent[], marks: readonly Sh
     there: rows.reduce((n, r) => n + r.present + r.late, 0),
   };
 }
+
+/** The words of the Excel sheet, in the reader's language. */
+export type MonthSheetWords = { roll: string; name: string; there: string; share: string } & Record<SheetStatus, string>;
+
+/** The register as the rows of an Excel sheet: the same columns as on paper, the days as numbers, every mark as its letter. */
+export function monthSheetRows(sheet: MonthSheet, short: Record<SheetStatus, string>, words: MonthSheetWords): (string | number | null)[][] {
+  return [
+    [words.roll, words.name, ...sheet.days.map((d) => d.day), words.there, words.absent, words.late, words.excused, words.share],
+    ...sheet.rows.map((r) => {
+      const marked = r.present + r.absent + r.late + r.excused;
+      return [
+        r.rollNo, r.fullName, ...r.marks.map((m) => (m ? short[m] : null)), r.present + r.late, r.absent, r.late, r.excused,
+        marked > 0 ? Math.round(((r.present + r.late) / marked) * 1000) / 10 : null,
+      ];
+    }),
+  ];
+}
