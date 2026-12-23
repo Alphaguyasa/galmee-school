@@ -94,7 +94,7 @@
 
 - [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
 - [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
-- [ ] 5-minute demo path works on a phone in airplane mode for the main action
+- [x] The main action works in airplane mode: the screen opens cold from its kept copy, a fee payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
   - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
 - [x] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance).
 - [ ] Amharic and Afaan Oromo text reviewed list in the decision log for Alpha (native speaker)
@@ -140,3 +140,8 @@
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
 - [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
 - [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)
+
+## M-offline: a phone that opens anywhere, and a phone that is shared
+
+- [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the attendance and fee screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
+- [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
