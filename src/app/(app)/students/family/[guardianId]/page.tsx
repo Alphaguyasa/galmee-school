@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { PrintButton } from "@/components/print-button";
+import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
@@ -17,11 +18,12 @@ import { uuidParam } from "@/server/validation";
 export default async function FamilyStatementPage({ params }: { params: Promise<{ guardianId: string }> }) {
   const { guardianId } = await params;
   if (!uuidParam.safeParse(guardianId).success) notFound();
-  const [family, session, t, tf, locale] = await Promise.all([
+  const [family, session, t, tf, tpay, locale] = await Promise.all([
     getFamilyStatement(guardianId, currentSchoolYear()),
     getSession(),
     getTranslations("family"),
     getTranslations("fees"),
+    getTranslations("familyPay"),
     getLocale() as Promise<Locale>,
   ]);
   if (!family) notFound();
@@ -36,6 +38,11 @@ export default async function FamilyStatementPage({ params }: { params: Promise<
         {family.children[0].fullName}
       </Link>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
+        {total > 0 ? (
+          <Link href={`/fees/family/${guardianId}`} className={buttonVariants({ size: "lg" })}>
+            {tpay("payNow")}
+          </Link>
+        ) : null}
         <PrintButton label={t("print")} />
         <ShareTextButton
           lang={locale}

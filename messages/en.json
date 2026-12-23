@@ -933,5 +933,25 @@
     "body": "School fees still to be paid:",
     "total": "Total",
     "thanks": "Please pay at the school office. If you have already paid, please bring the receipt. Thank you."
+  },
+  "familyPay": {
+    "title": "Pay several bills at once",
+    "link": "Pay several bills of this family at once",
+    "payNow": "Take a payment",
+    "amount": "Money from the parent (birr)",
+    "hint": "It pays the oldest bills first. The last one may be paid in part.",
+    "tooMuch": "{amount} more than these bills. Take only what is owed.",
+    "bills": "Bills",
+    "of": "of {amount}",
+    "record": "{count, plural, one {Record # payment} other {Record # payments}}",
+    "again": "Try the rest again",
+    "done": "Recorded",
+    "waiting": "Waits on this phone",
+    "queued": "No network: {amount} is saved on this phone and will be sent when the internet is back. Each bill gets its own receipt number then.",
+    "partly": "Not every bill could be recorded. The ones marked as recorded are safe; look at the others before you give change.",
+    "receipt": "One receipt for all of it",
+    "receiptTitle": "Family fee receipt",
+    "receiptNumbers": "Receipt no. {numbers}",
+    "each": "Each receipt on its own"
   }
 }

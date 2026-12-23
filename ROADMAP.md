@@ -141,6 +141,11 @@
 - [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
 - [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)
 
+
+## M-family: a parent pays at the desk
+
+- [x] One payment for several bills: all the children of a parent, or several months of one child. The money pays the oldest bills first (any bill can be left out, the last one can be paid in part), every bill keeps its own receipt number, one slip shows them all, the change to give back is worked out, and it also waits on the phone without a network
+
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the attendance and fee screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut

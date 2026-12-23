@@ -933,5 +933,25 @@
     "body": "Kaffaltii mana barumsaa ammaaf hin kaffalamne:",
     "total": "Waliigala",
     "thanks": "Maaloo waajjira mana barumsaatti kaffalaa. Yoo kaffaltanii jirtan nagahee fidaa. Galatoomaa."
+  },
+  "familyPay": {
+    "title": "Kaffaltii hedduu yeroo tokkotti",
+    "link": "Kaffaltii maatii kanaa hedduu yeroo tokkotti fudhadhu",
+    "payNow": "Kaffaltii fudhadhu",
+    "amount": "Maallaqa maatiin kenne (birrii)",
+    "hint": "Dura kan turan kaffala. Kan dhumaa gartokkoon kaffalamuu danda'a.",
+    "tooMuch": "Kaffaltiiwwan kana {amount} caala. Kan irra jiru qofa fudhadhaa.",
+    "bills": "Kaffaltiiwwan",
+    "of": "{amount} keessaa",
+    "record": "Kaffaltii {count} galmeessi",
+    "again": "Kan hafe irra deebi'ii yaali",
+    "done": "Galmaa'eera",
+    "waiting": "Bilbila kana irratti eegaa jira",
+    "queued": "Networkiin hin jiru: {amount} bilbila kana irratti kaa'ameera; yeroo interneetiin deebi'u ergama. Kaffaltiin hundi lakkoofsa nagahee isaa yeroo sana argata.",
+    "partly": "Kaffaltiin hundi hin galmoofne. Kan «Galmaa'eera» jedhan nagaadha; deebii kennuu keessan dura kan biraa ilaalaa.",
+    "receipt": "Hundaaf nagahee tokko",
+    "receiptTitle": "Nagahee kaffaltii maatii",
+    "receiptNumbers": "Lakk. nagahee {numbers}",
+    "each": "Nagahee tokkoon tokkoon"
   }
 }

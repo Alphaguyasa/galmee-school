@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
-import { getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
+import { getBillGuardian, getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
 import { cn } from "@/lib/utils";
 import { canChangeBills, listBillChanges } from "@/server/dal/bill-changes";
 import { getSession } from "@/server/dal/session";
@@ -18,14 +18,16 @@ import { uuidParam } from "@/server/validation";
 export default async function PayFeePage({ params }: { params: Promise<{ invoiceId: string }> }) {
   const { invoiceId } = await params;
   if (!uuidParam.safeParse(invoiceId).success) notFound();
-  const [invoice, receipts, discount, changes, mayChange, { profile }, t, locale] = await Promise.all([
+  const [invoice, receipts, discount, changes, mayChange, guardianId, { profile }, t, tp, locale] = await Promise.all([
     getInvoice(invoiceId),
     listInvoiceReceipts(invoiceId),
     getInvoiceDiscount(invoiceId),
     listBillChanges(invoiceId),
     canChangeBills(),
+    getBillGuardian(invoiceId),
     getSession(),
     getTranslations("fees"),
+    getTranslations("familyPay"),
     getLocale() as Promise<Locale>,
   ]);
   if (!invoice) notFound();
@@ -74,6 +76,11 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
             backHref={`/fees/class/${invoice.classId}?period=${invoice.periodKey}`}
             backLabel={invoice.classLabel}
           />
+          {guardianId ? (
+            <Link href={`/fees/family/${guardianId}`} className="flex min-h-12 items-center justify-self-start text-sm text-primary underline underline-offset-4">
+              {tp("link")}
+            </Link>
+          ) : null}
         </>
       )}
       {receipts.length > 0 ? (
