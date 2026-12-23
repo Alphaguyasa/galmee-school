@@ -182,6 +182,12 @@ export const marksQuerySchema = z.object({
   term: z.coerce.number().int().min(1).max(4).optional().catch(undefined),
 });
 
+/** The roster of a class: one term, or the whole year when no term is given. */
+export const rosterQuerySchema = z.object({
+  class: z.union([z.uuid(), z.literal("all")]).optional().catch(undefined),
+  term: z.coerce.number().int().min(1).max(4).optional().catch(undefined),
+});
+
 export const openingAmountSchema = amountSchema.refine((n) => n <= 1_000_000);
 
 /** One balance from before, as the per-class form sends it. */

@@ -164,3 +164,8 @@
 - [x] The same for fees: everything a parent still has to pay this year in one message, those past the day to pay first
 - [x] The note to parents goes to every parent of a class, one tap each
 - [x] Amounts and marks typed with a comma are read the way they were meant; a refused form keeps what was typed
+- [x] The results of a term to the parents of a class: average and rank of each child, one message per parent, from the report cards
+
+## M-year: the papers of a school year
+
+- [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)

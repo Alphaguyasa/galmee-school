@@ -116,6 +116,17 @@ export async function listClassTermMarks(term: number, enrollmentIds: string[]):
   return out;
 }
 
+/** Every mark of a class this school year, all terms. */
+export async function listClassYearMarks(enrollmentIds: string[]): Promise<{ enrollmentId: string; subjectId: string; term: number; mark: number }[]> {
+  if (enrollmentIds.length === 0) return [];
+  const supabase = await createClient();
+  const { rows } = await readPages(
+    (from, to) => supabase.from("sc_grades").select("enrollment_id, subject_id, term, mark").in("enrollment_id", enrollmentIds).order("id").range(from, to),
+    50_000,
+  );
+  return rows.map((r) => ({ enrollmentId: r.enrollment_id, subjectId: r.subject_id, term: r.term, mark: Number(r.mark) }));
+}
+
 /** Total, average and rank in class for one term (computed by the `sc_class_term_ranks` view). */
 export async function listClassTermRanks(classId: string, year: number, term: number): Promise<Record<string, TermRankDTO>> {
   const supabase = await createClient();

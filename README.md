@@ -15,7 +15,7 @@ Live: https://galmee-school.vercel.app
 | Students | Register by class and section, add a student with a parent, parent contact list, classes, import from a CSV saved from Excel, ID cards with photo and QR (ten to an A4 sheet) |
 | Fees | Fee plans per grade, bill a whole month, term or year in one step, unpaid fees by class, take a payment (also offline) and print the 58 mm thermal receipt, reminders to parents who have not paid, collections today or this month, fee reports by day, week, Ethiopian month, term or school year with CSV |
 | Attendance | Daily sheet per class; parents of absent children get an SMS; the home screen shows which classes have not taken attendance yet |
-| Marks | Marks per subject and term, class rank, printable report cards, "report card ready" message to parents; teachers enter marks only for their own subjects, every change is logged |
+| Marks | Marks per subject and term, class rank, printable report cards, class roster on paper and in Excel, "report card ready" message to parents; teachers enter marks only for their own subjects, every change is logged |
 | Owner | Export everything to one Excel file; three roles (owner, manager, staff) decide who sees money and who can change what |
 
 Money is always shown in birr; every date is stored in the Gregorian calendar and shown in the Ethiopian one.

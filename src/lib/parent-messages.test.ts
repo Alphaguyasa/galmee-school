@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { absentMessages, feeMessages, type Child, type OpenBill } from "./parent-messages";
+import { absentMessages, feeMessages, resultMessages, type Child, type OpenBill } from "./parent-messages";
 
 const child = (id: string, guardianPhone: string | null, guardianName: string | null = "Almaz"): Child => ({ studentId: `student-${id}`, fullName: `Child ${id}`, classLabel: "5 A", guardianName, guardianPhone });
 const bill = (id: string, phone: string | null, remaining: number, dueDate: string | null): OpenBill => ({ ...child(id, phone), remaining, dueDate });
@@ -23,6 +23,14 @@ describe("messages to parents", () => {
     expect(m.map((x) => [x.late, x.total])).toEqual([[true, 1500.5], [false, 1500]]);
     expect(m[0].text).toBe("Selam School: school fees still to pay 1,500.50 birr. Child b (5 A) 1,400.50, Child c (5 A) 100.00. They were due on Hidar 22, 2019. If you have paid, sorry; please show us the receipt. Thank you.");
     expect(m[1].text).toContain("Child a (5 A). Pay by Tahsas 27, 2019.");
+  });
+  it("says average and rank of each child, and a corrected mark is another message", () => {
+    const results = (average: number) => [{ ...child("a", "0911300001"), average, rank: 2, classSize: 41 }, { ...child("b", "0911300001"), average: 60, rank: 30, classSize: 41 }];
+    const [m] = resultMessages("Selam School", "en", 2019, 1, results(78.25));
+    expect(m.text).toBe("Selam School: results of term 1. Child a (5 A): average 78.25, rank 2 of 41. Child b (5 A): average 60, rank 30 of 41. Please collect the report card at the school. Thank you.");
+    expect(resultMessages("S", "am", 2019, 1, results(79))[0].key).not.toBe(m.key);
+    expect(resultMessages("S", "am", 2019, 1, results(78.25))[0].key).toBe(m.key);
+    for (const lang of ["am", "om"] as const) expect(resultMessages("Selam", lang, 2019, 1, results(78.25))[0].text).toContain("78.25");
   });
   it("has its words in every language", () => {
     for (const lang of ["am", "om", "en"] as const) {

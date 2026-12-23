@@ -1,4 +1,4 @@
-/** Messages to parents from the school's own phone: a child who is not at school today, and fees still to pay. One per parent, all children in it. */
+/** Messages to parents from the school's own phone: a child who is not at school today, and fees still to pay, and the results of a term. One per parent, all children in it. */
 import { formatEthDay, type EthLang } from "@/lib/galmee/eth-calendar";
 import { shareAmount } from "@/lib/galmee/balance-share";
 import type { PhoneMessage } from "@/lib/galmee/phone-messages";
@@ -75,4 +75,26 @@ export function feeMessages(school: string, lang: EthLang, today: string, bills:
       };
     })
     .sort((a, b) => Number(b.late) - Number(a.late) || b.total - a.total || a.name.localeCompare(b.name));
+}
+
+export type ChildResult = Child & { average: number; rank: number; classSize: number };
+
+const RESULTS: Record<EthLang, { open: (school: string, term: number) => string; child: (who: string, average: string, rank: number, size: number) => string; close: string }> = {
+  am: { open: (s, n) => `${s}፦ የወሰነ ትምህርት ${n} ውጤት።`, child: (w, a, r, z) => `${w}፦ አማካይ ${a}፣ ደረጃ ከ${z} ${r}ኛ።`, close: "የውጤት ካርዱን ከትምህርት ቤት ይውሰዱ። እናመሰግናለን።" },
+  om: { open: (s, n) => `${s}: qabxii semisteera ${n}.`, child: (w, a, r, z) => `${w}: giddugaleessa ${a}, sadarkaa ${z} keessaa ${r}ffaa.`, close: "Kaardii qabxii mana barumsaa irraa fudhadhaa. Galatoomaa." },
+  en: { open: (s, n) => `${s}: results of term ${n}.`, child: (w, a, r, z) => `${w}: average ${a}, rank ${r} of ${z}.`, close: "Please collect the report card at the school. Thank you." },
+};
+
+/** Average and rank as on the report card. A child without marks is not in the list; the caller leaves it out. */
+export function resultMessages(school: string, lang: EthLang, year: number, term: number, results: readonly ChildResult[]): PhoneMessage[] {
+  const w = RESULTS[lang];
+  const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  return byParent(results).map(({ key, rows }) => ({
+    // A corrected mark is another message.
+    key: `results:${key}:${year}-${term}:${rows.map((r) => `${r.studentId.slice(-6)}${r.average}/${r.rank}`).sort().join("")}`,
+    name: parentOf(rows) ?? names(rows),
+    detail: rows.map((r) => `${clip(r.fullName, 40)}: ${num.format(r.average)}`).join(", "),
+    phone: rows[0].guardianPhone,
+    text: [w.open(clip(school, 60), term), ...rows.map((r) => w.child(`${clip(r.fullName, 40)} (${r.classLabel})`, num.format(r.average), r.rank, r.classSize)), w.close].join(" "),
+  }));
 }

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MessageSquareText } from "lucide-react";
 import { NotifyReportCardsForm } from "@/components/marks-forms";
 import { PrintButton } from "@/components/print-button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { currentSchoolYear } from "@/lib/school-year";
 import { listClassTermMarks, listClassTermRanks, listSubjects } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
@@ -17,10 +19,11 @@ export default async function ReportCardsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = marksQuerySchema.parse(await searchParams);
-  const [{ tenant, profile }, classes, t] = await Promise.all([
+  const [{ tenant, profile }, classes, t, tpm] = await Promise.all([
     getSession(),
     listClasses(),
     getTranslations("marks"),
+    getTranslations("parentMessages"),
   ]);
   const selected = classes.find((c) => c.id === query.class);
   if (!selected) notFound();
@@ -52,7 +55,13 @@ export default async function ReportCardsPage({
       </div>
 
       {register.length > 0 && subjects.length > 0 && (profile.role === "owner" || profile.role === "manager") ? (
-        <NotifyReportCardsForm classId={selected.id} term={term} />
+        <>
+          <NotifyReportCardsForm classId={selected.id} term={term} />
+          <Link href={`/parents/messages?about=results&class=${selected.id}&term=${term}`} className={cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 justify-self-start whitespace-normal print:hidden")}>
+            <MessageSquareText className="size-4 shrink-0" aria-hidden />
+            {tpm("resultsLink")}
+          </Link>
+        </>
       ) : null}
 
       {register.length === 0 || subjects.length === 0 ? (

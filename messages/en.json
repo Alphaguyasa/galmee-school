@@ -1083,6 +1083,28 @@
     "noAbsent": "No child is marked absent today.",
     "notTaken": "Attendance is not taken in every class yet; the list grows as it is.",
     "noFees": "Nobody owes anything.",
-    "capped": "There are more than could be read."
+    "capped": "There are more than could be read.",
+    "results": "Results",
+    "resultsIntro": "Average and rank of the term as on the report card, one message per parent. Send them when every mark of the class is in.",
+    "noResults": "No marks for this class and term yet.",
+    "resultsLink": "Write the results to parents"
+  },
+  "classRoster": {
+    "title": "Class roster",
+    "year": "Whole year",
+    "intro": "Every student with every subject. Over the whole year a subject is the average of its terms.",
+    "print": "Print the roster",
+    "file": "Excel file, this class",
+    "fileAll": "Excel file, every class",
+    "name": "Name",
+    "roll": "No.",
+    "studentNo": "Student ID",
+    "missing": "Missing marks",
+    "missingNote": "* A mark is missing: total, average and rank are only of the marks that are in.",
+    "classAverage": "Class average",
+    "none": "No marks for this class yet.",
+    "homeroom": "Homeroom teacher",
+    "director": "Director",
+    "signed": "Name, signature and date"
   }
 }

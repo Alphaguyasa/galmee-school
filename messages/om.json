@@ -1083,6 +1083,28 @@
     "noAbsent": "Har'a ijoolleen hafe hin jiru.",
     "notTaken": "Kutaan hundi ammaaf hin waamamne; yeroo waamamu tarreen ni dabala.",
     "noFees": "Namni kaffaltiin irra jiru hin jiru.",
-    "capped": "Kan dubbifamuu danda'u caalaa jira."
+    "capped": "Kan dubbifamuu danda'u caalaa jira.",
+    "results": "Qabxii",
+    "resultsIntro": "Giddugaleessa fi sadarkaa semisteeraa akka kaardii qabxii irra jirutti, maatii tokkoof ergaa tokko. Qabxiin kutaa hundi yommuu galu ergaa.",
+    "noResults": "Kutaa fi semisteera kanaaf qabxiin hin galmoofne.",
+    "resultsLink": "Qabxii maatiif barreessi"
+  },
+  "classRoster": {
+    "title": "Roosterii kutaa",
+    "year": "Waggaa guutuu",
+    "intro": "Barataa hunda gosa barnootaa hunda waliin. Waggaa guutuu keessatti qabxiin gosa barnootaa giddugaleessa semisteerotaati.",
+    "print": "Roosterii maxxansi",
+    "file": "Faayilii Excel, kutaa kana",
+    "fileAll": "Faayilii Excel, kutaa hunda",
+    "name": "Maqaa",
+    "roll": "Lak.",
+    "studentNo": "Lakk. barataa",
+    "missing": "Qabxii hin galle",
+    "missingNote": "* Qabxiin hin galle jira: ida'amni, giddugaleessi fi sadarkaan qabxii galan qofa irraa ti.",
+    "classAverage": "Giddugaleessa kutaa",
+    "none": "Kutaa kanaaf qabxiin hin galmoofne.",
+    "homeroom": "Barsiisaa kutaa",
+    "director": "Daarektara",
+    "signed": "Maqaa, mallattoo fi guyyaa"
   }
 }
