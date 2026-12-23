@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { absentMessages, feeMessages, resultMessages, type Child, type OpenBill } from "./parent-messages";
+import { absentMessages, feeMessages, paidText, resultMessages, type Child, type OpenBill } from "./parent-messages";
 
 const child = (id: string, guardianPhone: string | null, guardianName: string | null = "Almaz"): Child => ({ studentId: `student-${id}`, fullName: `Child ${id}`, classLabel: "5 A", guardianName, guardianPhone });
 const bill = (id: string, phone: string | null, remaining: number, dueDate: string | null): OpenBill => ({ ...child(id, phone), remaining, dueDate });
@@ -31,6 +31,12 @@ describe("messages to parents", () => {
     expect(resultMessages("S", "am", 2019, 1, results(79))[0].key).not.toBe(m.key);
     expect(resultMessages("S", "am", 2019, 1, results(78.25))[0].key).toBe(m.key);
     for (const lang of ["am", "om"] as const) expect(resultMessages("Selam", lang, 2019, 1, results(78.25))[0].text).toContain("78.25");
+  });
+  it("writes a receipt as text, for one bill or a whole family", () => {
+    const a = { receiptNo: 1001, fullName: "Child a", classLabel: "5 A", what: "Monthly fee, Tahsas 2019", amount: 500 };
+    expect(paidText("Selam School", "en", today, [a], 1000)).toBe("Selam School: we received 500.00 birr on Tahsas 14, 2019. Child a (5 A): Monthly fee, Tahsas 2019. Receipt No. 1001. Still to pay on this bill: 1,000.00 birr. Thank you.");
+    expect(paidText("Selam School", "en", today, [a, { ...a, receiptNo: 1002, fullName: "Child b", amount: 700.5 }])).toContain("1,200.50 birr on Tahsas 14, 2019. Child a (5 A): Monthly fee, Tahsas 2019 500.00; Child b (5 A): Monthly fee, Tahsas 2019 700.50. Receipt No. 1001, 1002. Thank you.");
+    for (const lang of ["am", "om"] as const) expect(paidText("Selam", lang, today, [a], 5)).toContain("1001");
   });
   it("has its words in every language", () => {
     for (const lang of ["am", "om", "en"] as const) {

@@ -304,7 +304,7 @@ export async function getReceipt(receiptId: string): Promise<ReceiptDTO | null> 
   };
 }
 
-export type FamilyReceiptDTO = { receiptId: string; receiptNo: number; amount: number; method: string; createdAt: string; fullName: string; classLabel: string; description: string; periodKey: string; cancelled: boolean };
+export type FamilyReceiptDTO = { receiptId: string; receiptNo: number; amount: number; method: string; createdAt: string; fullName: string; classLabel: string; description: string; periodKey: string; invoiceId: string; cancelled: boolean };
 
 /** Several receipts by id, by number, for one slip. Ids of another school are simply not found. */
 export async function listReceipts(ids: string[]): Promise<FamilyReceiptDTO[]> {
@@ -319,8 +319,15 @@ export async function listReceipts(ids: string[]): Promise<FamilyReceiptDTO[]> {
   const cancelled = await listCancelledOfInvoices([...new Set(data.map((r) => r.invoice_id!))]);
   return data.map((r) => ({
     receiptId: r.receipt_id!, receiptNo: r.receipt_no!, amount: Number(r.amount), method: r.method!, createdAt: r.created_at!, fullName: r.full_name!,
-    classLabel: `${r.grade} ${r.section}`, description: r.description!, periodKey: r.period_key!, cancelled: cancelled.has(r.receipt_id!),
+    classLabel: `${r.grade} ${r.section}`, description: r.description!, periodKey: r.period_key!, invoiceId: r.invoice_id!, cancelled: cancelled.has(r.receipt_id!),
   }));
+}
+
+/** The parent's phone for a bill, to send the receipt from the school's own phone; null when there is none or it cannot be read now. */
+export async function getBillPhone(invoiceId: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("sc_invoice_register").select("guardian_phone").eq("invoice_id", invoiceId).maybeSingle();
+  return data?.guardian_phone ?? null;
 }
 
 /** The parent of the student on a bill, for paying the whole family at once; null when no parent is recorded. */

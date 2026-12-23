@@ -98,3 +98,19 @@ export function resultMessages(school: string, lang: EthLang, year: number, term
     text: [w.open(clip(school, 60), term), ...rows.map((r) => w.child(`${clip(r.fullName, 40)} (${r.classLabel})`, num.format(r.average), r.rank, r.classSize)), w.close].join(" "),
   }));
 }
+
+export type PaidLine = { receiptNo: number; fullName: string; classLabel: string; what: string; amount: number };
+
+const PAID: Record<EthLang, { got: (school: string, amount: string, day: string) => string; no: (numbers: string) => string; left: (amount: string) => string; close: string }> = {
+  am: { got: (s, a, d) => `${s}፦ ${a} ብር ተቀብለናል፣ ${d}።`, no: (n) => `የደረሰኝ ቁጥር ${n}።`, left: (a) => `ከዚህ ክፍያ የቀረ ${a} ብር።`, close: "እናመሰግናለን።" },
+  om: { got: (s, a, d) => `${s}: birrii ${a} fudhanneerra, ${d}.`, no: (n) => `Lakk. nagahee ${n}.`, left: (a) => `Kaffaltii kana irraa kan hafe birrii ${a}.`, close: "Galatoomaa." },
+  en: { got: (s, a, d) => `${s}: we received ${a} birr on ${d}.`, no: (n) => `Receipt No. ${n}.`, left: (a) => `Still to pay on this bill: ${a} birr.`, close: "Thank you." },
+};
+
+/** A fee receipt as text: the sum, what each part was for and the receipt numbers. `remaining` is what was open on the bill after this payment. */
+export function paidText(school: string, lang: EthLang, day: string, lines: readonly PaidLine[], remaining = 0): string {
+  const w = PAID[lang];
+  const total = lines.reduce((s, l) => s + Math.round(l.amount * 100), 0) / 100;
+  const parts = lines.map((l) => `${clip(l.fullName, 40)} (${l.classLabel}): ${clip(l.what, 60)}${lines.length > 1 ? ` ${shareAmount(l.amount)}` : ""}`);
+  return [w.got(clip(school, 60), shareAmount(total), formatEthDay(day, lang, false)), `${parts.join("; ")}.`, w.no(lines.map((l) => l.receiptNo).join(", ")), remaining > 0 ? w.left(shareAmount(remaining)) : null, w.close].filter(Boolean).join(" ");
+}

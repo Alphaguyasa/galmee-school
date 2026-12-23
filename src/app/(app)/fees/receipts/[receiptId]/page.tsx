@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ReceiptPreview } from "@/components/galmee/receipt-preview";
 import { CancelReceipt } from "@/components/cancel-receipt";
+import { SendText } from "@/components/galmee/send-text";
 import { PrintButton } from "@/components/print-button";
 import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
-import { getInvoiceDiscount, getReceipt } from "@/server/dal/fees";
+import { paidText } from "@/lib/parent-messages";
+import { addisToday } from "@/lib/school-year";
+import { getBillPhone, getInvoiceDiscount, getReceipt } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -38,7 +41,8 @@ export default async function ReceiptPage({
   ]);
   if (!receipt) notFound();
   const office = profile.role === "owner" || profile.role === "manager";
-  const discount = await getInvoiceDiscount(receipt.invoiceId);
+  const [discount, phone] = await Promise.all([getInvoiceDiscount(receipt.invoiceId), getBillPhone(receipt.invoiceId)]);
+  const what = `${receipt.description}, ${periodLabel(receipt.periodKey, locale, (n) => t("term", { n }))}`;
 
   const method = METHOD_KEYS[receipt.method] ? t(METHOD_KEYS[receipt.method]) : receipt.method;
   const paid = { label: `${t("receiptPaid")} (${method})`, amount: formatBirr(receipt.amount, locale) };
@@ -72,7 +76,7 @@ export default async function ReceiptPage({
           { name: `${t("student")}: ${receipt.fullName}`, qty: "", amount: "" },
           { name: `${t("classLabel")}: ${receipt.classLabel}`, qty: "", amount: "" },
           {
-            name: `${receipt.description}, ${periodLabel(receipt.periodKey, locale, (n) => t("term", { n }))}`,
+            name: what,
             qty: "",
             amount: formatBirr(receipt.amount, locale),
           },
@@ -84,6 +88,9 @@ export default async function ReceiptPage({
         footer={t("receiptFooter")}
       />
       <PrintButton label={t("printReceipt")} />
+      {receipt.cancelled ? null : (
+        <SendText phone={phone} lang={locale} text={paidText(tenant.name, locale, addisToday(new Date(receipt.createdAt)), [{ ...receipt, what }], receipt.remaining)} />
+      )}
       <Link
         href={`/fees/pay/${receipt.invoiceId}`}
         className="flex h-12 items-center justify-center text-sm text-primary print:hidden"

@@ -164,6 +164,7 @@
 - [x] The same for fees: everything a parent still has to pay this year in one message, those past the day to pay first
 - [x] The note to parents goes to every parent of a class, one tap each
 - [x] Amounts and marks typed with a comma are read the way they were meant; a refused form keeps what was typed
+- [x] A fee receipt as text to the parent, by SMS or any app that shares text; one text for a family payment
 - [x] The results of a term to the parents of a class: average and rank of each child, one message per parent, from the report cards
 
 ## M-year: the papers of a school year
