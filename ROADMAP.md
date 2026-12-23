@@ -138,4 +138,5 @@
 - [x] Marks without network, the same way; and only what a teacher changed is sent, so an old copy of the page never overwrites newer entries
 - [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
-- [ ] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right. The screens, reports and downloads are ready and appear once its table is in the database
+- [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
+- [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)

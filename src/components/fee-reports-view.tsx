@@ -41,7 +41,7 @@ async function paged<T, R>(page: Parameters<typeof readPages<T>>[0], limit: numb
  * from Supabase with the user's session (RLS keeps them to this school); offline, the last
  * loaded copy shows with a "saved copy" badge.
  */
-export function FeeReportsView({ lang, today, hasCancellations }: { lang: Locale; today: string; /** Whether this database can cancel a receipt. */ hasCancellations: boolean }) {
+export function FeeReportsView({ lang, today }: { lang: Locale; today: string }) {
   const t = useTranslations("fees");
   const fetcher = useMemo(() => {
     const supabase = createClient();
@@ -62,7 +62,7 @@ export function FeeReportsView({ lang, today, hasCancellations }: { lang: Locale
           limit,
           (r) => receiptRow(r, (m) => t(payMethodKey(m))),
         );
-        if (!given.data || !hasCancellations) return given;
+        if (!given.data) return given;
         // A cancelled receipt is taken out again on the day it was cancelled, on a line of its own.
         const cancelled = await paged<CancellationRow, ReportRow>(
           async (from, to) => {
@@ -120,7 +120,7 @@ export function FeeReportsView({ lang, today, hasCancellations }: { lang: Locale
       },
     };
     return createReportFetcher(runnerClient(runners));
-  }, [t, lang, hasCancellations]);
+  }, [t, lang]);
 
   return (
     <ReportScreen

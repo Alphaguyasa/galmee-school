@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, BadgePercent, CircleCheck, CircleDashed, CircleAlert, FileText, Pencil, Phone, ReceiptText } from "lucide-react";
+import { ArrowLeft, BadgePercent, Ban, CircleCheck, CircleDashed, CircleAlert, FileText, Pencil, Phone, ReceiptText } from "lucide-react";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { formatBirr } from "@/lib/money";
 import { addisToday, shiftDay } from "@/lib/school-year";
 import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
 import { cn } from "@/lib/utils";
+import { canChangeBills, listCancelledBills } from "@/server/dal/bill-changes";
 import { listClassTermRanks } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listStudentDiscounts } from "@/server/dal/student-edit";
@@ -39,7 +40,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const terms = office
     ? termLines(await Promise.all([1, 2, 3, 4].map((n) => listClassTermRanks(s.classId, s.academicYear, n))), s.enrollmentId)
     : [];
-  const discounts = await listStudentDiscounts(id);
+  const [discounts, gone, mayChange] = await Promise.all([
+    listStudentDiscounts(id),
+    listCancelledBills(s.invoices.filter((i) => i.status === "paid").map((i) => i.invoiceId)),
+    office ? canChangeBills() : false,
+  ]);
   const photo = s.photoPath ? (await signedPhotoUrls([s.photoPath]))[s.photoPath] : undefined;
   const fees = feeSummary(s.invoices, today);
   const att = attendanceSummary(s.attendance, since, today);
@@ -144,7 +149,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                 title={`${i.description} · ${period(i.periodKey)}`}
                 sub={i.remaining > 0 ? <span className="num">{t("left", { amount: formatBirr(i.remaining, locale), total: formatBirr(i.amount, locale) })}</span> : <span className="num">{formatBirr(i.amount, locale)}</span>}
                 right={
-                  i.status === "paid" ? (
+                  gone.has(i.invoiceId) && i.status === "paid" ? (
+                    <StatusBadge tone="neutral" icon={Ban}>{tf("billCancelled")}</StatusBadge>
+                  ) : i.status === "paid" ? (
                     <StatusBadge tone="ok" icon={CircleCheck}>{tf("statusPaid")}</StatusBadge>
                   ) : i.paid > 0 ? (
                     <StatusBadge tone="warn" icon={CircleDashed}>{tf("statusPartial")}</StatusBadge>
@@ -156,6 +163,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             ))}
           </ListSheet>
         )}
+        {mayChange && fees.owed > 0 ? (
+          <Link href={`/fees/change?student=${s.studentId}`} prefetch={false} className={s.status === "left" ? cn(buttonVariants({ variant: "outline" }), "h-auto min-h-12 justify-self-start whitespace-normal") : "flex min-h-12 items-center justify-self-start text-sm text-primary underline underline-offset-4"}>
+            {tf(s.status === "left" ? "billsLeftLink" : "billsStudentLink")}
+          </Link>
+        ) : null}
       </section>
 
       {s.receipts.length > 0 ? (

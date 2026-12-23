@@ -9,7 +9,6 @@ import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { getInvoiceDiscount, getReceipt } from "@/server/dal/fees";
-import { canCancelReceipts } from "@/server/dal/cancellations";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
@@ -39,7 +38,7 @@ export default async function ReceiptPage({
   ]);
   if (!receipt) notFound();
   const office = profile.role === "owner" || profile.role === "manager";
-  const [discount, mayCancel] = await Promise.all([getInvoiceDiscount(receipt.invoiceId), office && !receipt.cancelled ? canCancelReceipts() : false]);
+  const discount = await getInvoiceDiscount(receipt.invoiceId);
 
   const method = METHOD_KEYS[receipt.method] ? t(METHOD_KEYS[receipt.method]) : receipt.method;
   const paid = { label: `${t("receiptPaid")} (${method})`, amount: formatBirr(receipt.amount, locale) };
@@ -91,7 +90,7 @@ export default async function ReceiptPage({
       >
         {t("backToInvoice")}
       </Link>
-      {mayCancel ? <CancelReceipt receiptId={receiptId} receiptNo={receipt.receiptNo} amount={formatBirr(receipt.amount, locale)} /> : null}
+      {office && !receipt.cancelled ? <CancelReceipt receiptId={receiptId} receiptNo={receipt.receiptNo} amount={formatBirr(receipt.amount, locale)} /> : null}
     </div>
   );
 }

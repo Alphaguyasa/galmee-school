@@ -3,10 +3,6 @@
 /** Ready reasons; "other" is typed. The words are stored as chosen, in the language of the screen. */
 export const CANCEL_REASONS = ["wrongStudent", "wrongAmount", "twice", "other"] as const;
 
-/** The data API's "no such table", "no such function" and "no such column": the database part is not there yet. */
-const MISSING = new Set(["PGRST205", "PGRST202", "PGRST200", "42P01", "42883"]);
-export const isMissing = (error: { code?: string | null } | null | undefined): boolean => MISSING.has(error?.code ?? "");
-
 export const CANCELLATION_COLUMNS = "receipt_id, receipt_no, amount, method, reason, created_at, received_at, invoice_id, full_name, grade, section, description, cancelled_by";
 export type CancellationRow = {
   receipt_id: string; receipt_no: number; amount: number | string; method: string; reason: string; created_at: string; received_at: string;

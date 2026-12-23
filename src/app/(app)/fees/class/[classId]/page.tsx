@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import { currentPeriodKey, periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { listCancelledBills } from "@/server/dal/bill-changes";
 import { listClassInvoices } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
@@ -34,6 +35,7 @@ export default async function ClassFeesPage({
   ]);
   const klass = classes.find((c) => c.id === classId);
   if (!klass) notFound();
+  const gone = await listCancelledBills(rows.filter((r) => r.status === "paid").map((r) => r.invoiceId));
   const sorted = [...rows].sort((a, b) => Number(a.status === "paid") - Number(b.status === "paid"));
   const unpaidCount = rows.filter((r) => r.status !== "paid" && r.remaining > 0).length;
   const canRemind = (profile.role === "owner" || profile.role === "manager") && unpaidCount > 0;
@@ -68,7 +70,7 @@ export default async function ClassFeesPage({
                 <span className="grid min-w-0 content-center py-2 pl-3">
                   <span className="truncate font-semibold">{r.fullName}</span>
                   <span className="truncate text-sm text-muted-foreground">
-                    {r.description} · {t(feeStatusWord(r.status))}
+                    {r.description} · {t(gone.has(r.invoiceId) ? "billCancelled" : feeStatusWord(r.status))}
                   </span>
                 </span>
                 <span className="num flex items-center gap-1 pr-2 text-sm font-semibold">

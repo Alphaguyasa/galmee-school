@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { editFeePlanAction, toggleFeePlanAction } from "@/actions/fees";
@@ -12,7 +13,7 @@ import type { Locale } from "@/i18n/config";
 import { formatBirr } from "@/lib/money";
 
 /** One fee: change its name or amount for the bills to come, or stop billing it. */
-export function FeePlanRow({ id, name, amount, about, active }: { id: string; name: string; amount: number; about: string; active: boolean }) {
+export function FeePlanRow({ id, name, amount, about, active, correct = false }: { id: string; name: string; amount: number; about: string; active: boolean; /** Bills already made can be corrected on this database. */ correct?: boolean }) {
   const t = useTranslations("fees");
   const locale = useLocale() as Locale;
   const [editing, setEditing] = useState(false);
@@ -77,6 +78,12 @@ export function FeePlanRow({ id, name, amount, about, active }: { id: string; na
               <span className="sr-only">: {name}</span>
             </Button>
           </form>
+          {correct ? (
+            <Link href={`/fees/change?plan=${id}`} prefetch={false} className="inline-flex min-h-12 items-center px-1 text-sm text-primary underline underline-offset-4">
+              {t("billsPlanLink")}
+              <span className="sr-only">: {name}</span>
+            </Link>
+          ) : null}
         </div>
       )}
       {!editing && state?.info ? <FormFeedback state={state} t={t} /> : null}

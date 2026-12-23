@@ -195,3 +195,22 @@ export const openingBalanceSchema = z.object({
 export const openingQuerySchema = z.object({ class: z.uuid().optional().catch(undefined) });
 
 export const cancelReceiptSchema = z.object({ receipt: z.uuid(), reason: z.string().trim().min(3).max(200) });
+
+/** A correction of fee bills: the ones ticked, or every bill of one fee for one period. */
+export const billChangeSchema = z
+  .object({
+    change: z.enum(["price", "amount", "cancel"]),
+    amount: z.union([z.literal("").transform(() => null), amountSchema]),
+    reason: z.string().trim().min(3).max(200),
+    bills: z.array(z.uuid()).max(2000),
+    plan: z.union([z.literal("").transform(() => null), z.uuid()]),
+    period: z.union([z.literal("").transform(() => null), periodKey]),
+  })
+  .refine((v) => v.change === "cancel" || v.amount !== null, { path: ["amount"] })
+  .refine((v) => (v.plan !== null && v.period !== null && v.change === "price") || v.bills.length > 0, { path: ["bills"] });
+export const billScopeSchema = z.object({
+  bill: z.uuid().optional().catch(undefined),
+  student: z.uuid().optional().catch(undefined),
+  plan: z.uuid().optional().catch(undefined),
+  period: periodKey.optional().catch(undefined),
+});

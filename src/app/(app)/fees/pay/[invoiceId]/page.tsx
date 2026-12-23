@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowLeft, CircleCheck, Printer } from "lucide-react";
+import { ArrowLeft, Ban, CircleCheck, Printer } from "lucide-react";
 import { PaymentForm } from "@/components/fee-forms";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import { StatusBadge } from "@/components/galmee/status-badge";
@@ -11,20 +11,26 @@ import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
 import { cn } from "@/lib/utils";
+import { canChangeBills, listBillChanges } from "@/server/dal/bill-changes";
+import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 export default async function PayFeePage({ params }: { params: Promise<{ invoiceId: string }> }) {
   const { invoiceId } = await params;
   if (!uuidParam.safeParse(invoiceId).success) notFound();
-  const [invoice, receipts, discount, t, locale] = await Promise.all([
+  const [invoice, receipts, discount, changes, mayChange, { profile }, t, locale] = await Promise.all([
     getInvoice(invoiceId),
     listInvoiceReceipts(invoiceId),
     getInvoiceDiscount(invoiceId),
+    listBillChanges(invoiceId),
+    canChangeBills(),
+    getSession(),
     getTranslations("fees"),
     getLocale() as Promise<Locale>,
   ]);
   if (!invoice) notFound();
   const paid = invoice.status === "paid";
+  const cancelled = paid && changes[0]?.cancelled === true;
 
   return (
     <div className="grid max-w-md gap-4">
@@ -47,7 +53,12 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
           </p>
         ) : null}
       </div>
-      {paid ? (
+      {cancelled ? (
+        <StatusBadge tone="neutral" icon={Ban} className="justify-self-start">
+          {t("billCancelled")}
+          {invoice.amount > 0 ? <span className="num"> · {t("billPaidBefore", { amount: formatBirr(invoice.amount, locale) })}</span> : null}
+        </StatusBadge>
+      ) : paid ? (
         <StatusBadge tone="ok" icon={CircleCheck} className="justify-self-start">
           {t("statusPaid")} · <span className="num">{formatBirr(invoice.amount, locale)}</span>
         </StatusBadge>
@@ -90,6 +101,25 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
             ))}
           </ListSheet>
         </section>
+      ) : null}
+      {changes.length > 0 ? (
+        <section aria-labelledby="changes" className="grid gap-2">
+          <h2 id="changes" className="font-semibold">{t("billChangesHeading")}</h2>
+          <ListSheet>
+            {changes.map((c) => (
+              <ListRow
+                key={c.at}
+                title={c.cancelled ? t("billCancelled") : <span className="num">{t("billFromTo", { from: formatBirr(c.from, locale), to: formatBirr(c.to, locale) })}</span>}
+                sub={<span className="num break-words">{[c.reason, c.by, formatEthiopianDate(c.at, locale)].filter(Boolean).join(" · ")}</span>}
+              />
+            ))}
+          </ListSheet>
+        </section>
+      ) : null}
+      {mayChange && (profile.role === "owner" || profile.role === "manager") ? (
+        <Link href={`/fees/change?bill=${invoice.invoiceId}`} prefetch={false} className="flex min-h-12 items-center justify-self-start text-sm text-primary underline underline-offset-4">
+          {t("billChangeLink")}
+        </Link>
       ) : null}
     </div>
   );

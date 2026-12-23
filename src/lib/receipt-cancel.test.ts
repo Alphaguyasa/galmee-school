@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cancelErrorKey, isMissing, paidUpTo } from "./receipt-cancel";
+import { cancelErrorKey, paidUpTo } from "./receipt-cancel";
 
 describe("paidUpTo", () => {
   const receipts = [
@@ -20,11 +20,5 @@ describe("paidUpTo", () => {
 describe("cancelErrorKey", () => {
   it("knows the database's refusals", () => {
     expect(["forbidden", "reason_required", "locked", "receipt_not_found", undefined].map(cancelErrorKey)).toEqual(["cancelErrorRole", "cancelErrorReason", "errorLocked", "errorSave", "errorSave"]);
-  });
-});
-
-describe("isMissing", () => {
-  it("tells a database without the tables from a real failure", () => {
-    expect([isMissing({ code: "PGRST205" }), isMissing({ code: "57014" }), isMissing(null)]).toEqual([true, false, false]);
   });
 });
