@@ -1,3 +1,5 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
 /** Building a fee payment on the phone, before it goes to `sc_record_fee_payment` (now or from the offline queue). */
 
 export const PAY_METHODS = ["cash", "telebirr", "cbe_birr", "bank", "other"] as const;
@@ -26,10 +28,8 @@ export function buildFeePayment(input: {
   reference: string;
   clientRef: string;
 }): FeePaymentCheck {
-  const text = input.amount.trim().replace(/,/g, "");
-  if (!/^\d{1,10}(\.\d{1,2})?$/.test(text)) return { ok: false, error: "errorAmount" };
-  const amount = Number(text);
-  if (!(amount > 0)) return { ok: false, error: "errorAmount" };
+  const amount = typedNumber(input.amount);
+  if (amount === null || !(amount > 0) || amount >= 1e10) return { ok: false, error: "errorAmount" };
   if (Math.round(amount * 100) > Math.round(input.remaining * 100)) return { ok: false, error: "errorOverpayment" };
   const method = (PAY_METHODS as readonly string[]).includes(input.method) ? (input.method as PayMethod) : "cash";
   const reference = input.reference.trim().slice(0, 60);

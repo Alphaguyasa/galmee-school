@@ -1,5 +1,6 @@
 "use client";
 
+import { typedNumber } from "@/lib/galmee/typed-number";
 import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { changeBillsAction } from "@/actions/bills";
@@ -33,7 +34,7 @@ export function BillChangeForm({ mode, bills, plan, period, price, left = false 
   const [state, action, pending] = useActionState(steady(changeBillsAction), undefined);
 
   const text = reason === "other" ? other.trim() : reason ? t(`billReasons.${reason}`) : "";
-  const typed = Number(amount.replace(/,/g, ""));
+  const typed = typedNumber(amount) ?? Number.NaN;
   const above = change === "cancel" ? 0 : paidAbove(bills, typed);
   const chosen = mode === "student" ? bills.filter((b) => ticked.has(b.id)) : bills;
   const waived = chosen.reduce((s, b) => s + Math.round((b.amount - b.paid) * 100), 0) / 100;

@@ -1,3 +1,5 @@
+import { typedNumber } from "@/lib/galmee/typed-number";
+
 /**
  * One sum from a parent for several fee bills (more than one child, or several months). The money is laid on the bills
  * in order, oldest first, and every bill gets its own payment and receipt number, so the books stay as they are.
@@ -33,10 +35,8 @@ export const owedInAll = (bills: readonly { remaining: number }[]) => bills.redu
 
 /** The typed amount in birr, or null when it is not a sum above zero with at most two decimals. */
 export function readAmount(text: string): number | null {
-  const clean = text.trim().replace(/,/g, "");
-  if (!/^\d{1,10}(\.\d{1,2})?$/.test(clean)) return null;
-  const n = Number(clean);
-  return n > 0 ? n : null;
+  const n = typedNumber(text);
+  return n !== null && n > 0 && n < 1e10 ? n : null;
 }
 
 /** More bills than one family has in a year; the combined receipt reads no more either. */

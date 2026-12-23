@@ -1,3 +1,5 @@
+import { plainNumber } from "@/lib/galmee/typed-number";
+
 /**
  * Sibling and scholarship discounts: rules the school sets once (a percentage or a fixed amount off a fee), given to
  * students by hand, or to brothers and sisters automatically (the child in the highest class pays in full).
@@ -44,7 +46,7 @@ export function parseRuleInput(raw: {
   const name = typeof raw.name === "string" ? raw.name.trim() : "";
   if (name.length < 2 || name.length > 60) return { ok: false, error: "errorName" };
   if (!isDiscountKind(raw.kind)) return { ok: false, error: "errorKind" };
-  const text = typeof raw.value === "string" ? raw.value.replace(/[,\s%]/g, "") : "";
+  const text = typeof raw.value === "string" ? plainNumber(raw.value.replace(/%/g, "")) : "";
   const value = /^\d+(\.\d{1,2})?$/.test(text) ? Number(text) : NaN;
   const type = raw.type === "amount" ? "amount" : raw.type === "pct" ? "pct" : null;
   if (!type || !(value > 0)) return { ok: false, error: "errorValue" };

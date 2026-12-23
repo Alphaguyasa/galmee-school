@@ -42,6 +42,7 @@ describe("readMarks", () => {
     expect(readMarks({ a: " 78.50 ", b: "", c: "0" }, 100)).toEqual({ a: "78.5", c: "0" });
   });
   it("refuses a mark above the maximum or that is no number", () => {
-    expect([readMarks({ a: "101" }, 100), readMarks({ a: "7,5" }, 100), readMarks({ a: "-1" }, 100), readMarks({ a: "1.234" }, 100)]).toEqual([null, null, null, null]);
+    expect([readMarks({ a: "101" }, 100), readMarks({ a: "7,55,1" }, 100), readMarks({ a: "-1" }, 100), readMarks({ a: "1.234" }, 100)]).toEqual([null, null, null, null]);
   });
+  it("reads a comma as the point of a mark", () => expect(readMarks({ a: "7,5" }, 100)).toEqual({ a: "7.5" }));
 });

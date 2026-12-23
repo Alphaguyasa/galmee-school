@@ -1,4 +1,5 @@
 /** What a teacher enters without network (attendance, marks): it waits on the phone like a fee payment and is sent later. */
+import { plainNumber } from "@/lib/galmee/typed-number";
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
 import type { RpcResult } from "@/lib/galmee/offline-sync";
 
@@ -58,7 +59,7 @@ export function changedEntries(now: ClassEntries, known: ClassEntries): ClassEnt
 export function readMarks(typed: ClassEntries, maxMark: number): ClassEntries | null {
   const out: ClassEntries = {};
   for (const [id, raw] of Object.entries(typed)) {
-    const text = raw.trim();
+    const text = plainNumber(raw).trim();
     if (text === "") continue;
     if (!/^\d{1,4}(\.\d{1,2})?$/.test(text) || Number(text) > maxMark) return null;
     out[id] = String(Number(text));

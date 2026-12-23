@@ -1,3 +1,4 @@
+import { plainNumber } from "@/lib/galmee/typed-number";
 import { z } from "zod";
 import { addisToday } from "@/lib/school-year";
 
@@ -62,7 +63,8 @@ export function cleanSearchTerm(q: string): string {
 const amountSchema = z
   .string()
   .trim()
-  .regex(/^\d{1,10}(\.\d{1,2})?$/)
+  .transform(plainNumber)
+  .pipe(z.string().regex(/^\d{1,10}(\.\d{1,2})?$/))
   .transform(Number)
   .refine((n) => n > 0);
 
@@ -140,7 +142,8 @@ export const TERMS = [1, 2, 3, 4] as const;
 const markSchema = z
   .string()
   .trim()
-  .regex(/^\d{1,4}(\.\d{1,2})?$/)
+  .transform(plainNumber)
+  .pipe(z.string().regex(/^\d{1,4}(\.\d{1,2})?$/))
   .transform(Number);
 
 export const subjectSchema = z.object({
