@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useBilling } from "@/lib/galmee/use-billing";
 import { CANCEL_REASONS } from "@/lib/receipt-cancel";
+import { steady } from "@/lib/galmee/steady";
 
 /** Under a receipt, for the owner and managers: take back a payment recorded by mistake, with a reason. */
 export function CancelReceipt({ receiptId, receiptNo, amount }: { receiptId: string; receiptNo: number; amount: string }) {
@@ -16,7 +17,7 @@ export function CancelReceipt({ receiptId, receiptNo, amount }: { receiptId: str
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<(typeof CANCEL_REASONS)[number] | "">("");
   const [other, setOther] = useState("");
-  const [state, action, pending] = useActionState(cancelReceiptAction, undefined);
+  const [state, action, pending] = useActionState(steady(cancelReceiptAction), undefined);
   const text = reason === "other" ? other.trim() : reason ? t(`cancelReasons.${reason}`) : "";
 
   if (!open)

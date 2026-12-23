@@ -156,3 +156,4 @@
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
 - [x] Attendance opened from the phone's copy is about today: a copy from yesterday used to save yesterday's attendance, now it moves to the real day and says so
 - [x] Every class of the attendance screen opens without a network, not only the first one, and one class is never shown in place of another
+- [x] A broken connection never throws away what was typed in a form: the text stays, and the screen says whether it was sent or may already be saved

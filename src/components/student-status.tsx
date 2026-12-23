@@ -5,12 +5,13 @@ import { useTranslations } from "next-intl";
 import { setStudentStatusAction } from "@/actions/students";
 import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
+import { steady } from "@/lib/galmee/steady";
 
 /** "Left the school" with one question first, or back again. */
 export function StudentStatus({ studentId, name, left }: { studentId: string; name: string; left: boolean }) {
   const t = useTranslations("students");
   const [asking, setAsking] = useState(false);
-  const [state, action, pending] = useActionState(setStudentStatusAction, undefined);
+  const [state, action, pending] = useActionState(steady(setStudentStatusAction), undefined);
 
   return (
     <form action={action} className="grid justify-items-start gap-3 border-t pt-4">

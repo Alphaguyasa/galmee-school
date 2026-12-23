@@ -18,6 +18,7 @@ import { formatBirr } from "@/lib/money";
 import { QueueClosedError } from "@/lib/galmee/offline-sync";
 import { useBilling } from "@/lib/galmee/use-billing";
 import { getOffline } from "@/lib/offline";
+import { steady } from "@/lib/galmee/steady";
 
 export function GenerateInvoicesForm({
   options,
@@ -28,7 +29,7 @@ export function GenerateInvoicesForm({
 }) {
   const t = useTranslations("fees");
   const locale = useLocale() as Locale;
-  const [state, action, pending] = useActionState(generateInvoicesAction, undefined);
+  const [state, action, pending] = useActionState(steady(generateInvoicesAction), undefined);
   const [period, setPeriod] = useState(defaultValue);
   const [preview, setPreview] = useState<BillingPreview | null>(null);
   const [error, setError] = useState<"errorRole" | "errorPreview" | null>(null);
@@ -115,7 +116,7 @@ function PreviewCard({ preview: p, locale }: { preview: BillingPreview; locale: 
 
 export function FeePlanForm({ grades }: { grades: string[] }) {
   const t = useTranslations("fees");
-  const [state, action, pending] = useActionState(addFeePlanAction, undefined);
+  const [state, action, pending] = useActionState(steady(addFeePlanAction), undefined);
   return (
     <form action={action} className="grid gap-4">
       <div className="grid gap-2">
@@ -280,7 +281,7 @@ export function SendRemindersForm({
   unpaidCount: number;
 }) {
   const t = useTranslations("fees");
-  const [state, action, pending] = useActionState(sendRemindersAction, undefined);
+  const [state, action, pending] = useActionState(steady(sendRemindersAction), undefined);
   return (
     <form action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4">
       <input type="hidden" name="classId" value={classId} />

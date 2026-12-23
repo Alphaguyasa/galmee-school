@@ -18,10 +18,11 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { marksArgs, readMarks, waitingMarks } from "@/lib/class-offline";
 import { useBilling } from "@/lib/galmee/use-billing";
+import { steady } from "@/lib/galmee/steady";
 
 export function SubjectForm({ grades }: { grades: string[] }) {
   const t = useTranslations("marks");
-  const [state, action, pending] = useActionState(addSubjectAction, undefined);
+  const [state, action, pending] = useActionState(steady(addSubjectAction), undefined);
   return (
     <form action={action} className="grid gap-4">
       <div className="grid gap-2">
@@ -62,7 +63,7 @@ export function AssignTeacherForm({
   subjects: { id: string; name: string; grade: string | null }[];
 }) {
   const t = useTranslations("marks");
-  const [state, action, pending] = useActionState(assignTeacherAction, undefined);
+  const [state, action, pending] = useActionState(steady(assignTeacherAction), undefined);
   return (
     <form action={action} className="grid gap-4">
       <div className="grid gap-2">
@@ -194,7 +195,7 @@ export function MarksForm({
 /** Owner/manager: tell every parent of the class that this term's report card is ready. */
 export function NotifyReportCardsForm({ classId, term }: { classId: string; term: number }) {
   const t = useTranslations("marks");
-  const [state, action, pending] = useActionState(notifyReportCardsAction, undefined);
+  const [state, action, pending] = useActionState(steady(notifyReportCardsAction), undefined);
   return (
     <form action={action} className="grid gap-2 border-l-2 border-margin py-1 pl-4 print:hidden">
       <input type="hidden" name="classId" value={classId} />

@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { paidAbove, reasonsFor, type BillChange, type BillReason } from "@/lib/bill-change";
 import { useBilling } from "@/lib/galmee/use-billing";
 import { formatBirr } from "@/lib/money";
+import { steady } from "@/lib/galmee/steady";
 
 export type BillChoice = { id: string; label: string; period: string; amount: number; paid: number };
 
@@ -29,7 +30,7 @@ export function BillChangeForm({ mode, bills, plan, period, price, left = false 
   const [ticked, setTicked] = useState(() => new Set(left ? bills.map((b) => b.id) : []));
   const [reason, setReason] = useState<BillReason | "">(left ? "left" : "");
   const [other, setOther] = useState("");
-  const [state, action, pending] = useActionState(changeBillsAction, undefined);
+  const [state, action, pending] = useActionState(steady(changeBillsAction), undefined);
 
   const text = reason === "other" ? other.trim() : reason ? t(`billReasons.${reason}`) : "";
   const typed = Number(amount.replace(/,/g, ""));

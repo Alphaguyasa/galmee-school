@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import type { StudentEditDTO } from "@/server/dal/student-edit";
+import { steady } from "@/lib/galmee/steady";
 
 export function StudentForm({
   classes,
@@ -25,7 +26,7 @@ export function StudentForm({
   student?: StudentEditDTO;
 }) {
   const t = useTranslations("students");
-  const [state, action, pending] = useActionState(student ? editStudentAction : addStudentAction, undefined);
+  const [state, action, pending] = useActionState(steady(student ? editStudentAction : addStudentAction), undefined);
   return (
     <form
       className="grid gap-4"

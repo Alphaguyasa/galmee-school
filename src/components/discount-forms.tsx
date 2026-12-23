@@ -10,11 +10,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { DISCOUNT_KINDS } from "@/lib/discounts";
+import { steady } from "@/lib/galmee/steady";
 
 /** Add a rule: name, kind, a percentage or a fixed amount, and its priority when two rules meet. */
 export function DiscountRuleForm() {
   const t = useTranslations("discounts");
-  const [state, action, pending] = useActionState(saveDiscountRuleAction, undefined);
+  const [state, action, pending] = useActionState(steady(saveDiscountRuleAction), undefined);
   const [type, setType] = useState<"pct" | "amount">("pct");
   return (
     <form action={action} className="grid gap-4">
@@ -69,7 +70,7 @@ export function DiscountRuleForm() {
 /** Find brothers and sisters again after new students, a parent change or a child leaving. */
 export function RefreshSiblings() {
   const t = useTranslations("discounts");
-  const [state, action, pending] = useActionState(refreshSiblingsAction, undefined);
+  const [state, action, pending] = useActionState(steady(refreshSiblingsAction), undefined);
   return (
     <form action={action} className="grid gap-3">
       <Button type="submit" variant="outline" size="lg" disabled={pending} aria-busy={pending} className="justify-self-start">
@@ -90,7 +91,7 @@ export function AssignDiscountForm({
   rules: { id: string; name: string; needsNote: boolean }[];
 }) {
   const t = useTranslations("discounts");
-  const [state, action, pending] = useActionState(assignDiscountAction, undefined);
+  const [state, action, pending] = useActionState(steady(assignDiscountAction), undefined);
   const [rule, setRule] = useState(rules[0]?.id ?? "");
   const noteNeeded = rules.find((r) => r.id === rule)?.needsNote ?? false;
   const classes = [...new Set(students.map((s) => s.classLabel))];

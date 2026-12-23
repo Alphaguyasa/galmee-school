@@ -7,10 +7,11 @@ import { FormFeedback } from "@/components/form-feedback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { steady } from "@/lib/galmee/steady";
 
 export function ClassForm() {
   const t = useTranslations("students");
-  const [state, action, pending] = useActionState(addClassAction, undefined);
+  const [state, action, pending] = useActionState(steady(addClassAction), undefined);
   return (
     <form action={action} className="grid gap-4">
       <div className="grid grid-cols-[1fr_6rem] gap-3">

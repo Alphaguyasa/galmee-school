@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import { RotateCcw } from "lucide-react";
 import { resetDemo } from "@/actions/demo";
 import { Button } from "@/components/ui/button";
+import { steady } from "@/lib/galmee/steady";
 
 /** Owner of the demo school: put it back to the sample school before the next visit (two taps). */
 export function DemoReset() {
   const t = useTranslations("demo");
-  const [state, formAction, pending] = useActionState(resetDemo, undefined);
+  const [state, formAction, pending] = useActionState(steady(resetDemo), undefined);
   const [asking, setAsking] = useState(false);
 
   return (

@@ -7,12 +7,13 @@ import { BirrInput } from "@/components/galmee/birr-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { steady } from "@/lib/galmee/steady";
 
 /** One student's balance from before: amount, optional note, save once. */
 export function OpeningBalanceForm({ enrollmentId, studentName }: { enrollmentId: string; studentName: string }) {
   const t = useTranslations("opening");
   const id = useId();
-  const [state, action, pending] = useActionState(addOpeningBalanceAction, undefined);
+  const [state, action, pending] = useActionState(steady(addOpeningBalanceAction), undefined);
   const errId = `${id}-err`;
 
   return (
