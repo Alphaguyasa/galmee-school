@@ -152,3 +152,5 @@
 
 - [x] Every screen a person opened by tapping also opens without a network, with its scripts, and so do the attendance and fee screens, even if nobody opened them; until now only a screen loaded whole was kept, so a tapped one could answer "no internet" during a power cut
 - [x] Log out removes the kept screens from the phone, also those of anyone who was logged in there before, and waits until everything recorded without a network is sent, so it never goes out under the next person's name
+- [x] Attendance opened from the phone's copy is about today: a copy from yesterday used to save yesterday's attendance, now it moves to the real day and says so
+- [x] Every class of the attendance screen opens without a network, not only the first one, and one class is never shown in place of another

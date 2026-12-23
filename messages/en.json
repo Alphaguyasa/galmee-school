@@ -348,7 +348,8 @@
     "savedSms": "Attendance saved. {count, plural, one {The parent of # absent student gets an SMS.} other {Parents of # absent students get an SMS.}}",
     "savedOnPhone": "No network: the attendance is saved on this phone and will be sent when the internet is back.",
     "waitingHere": "These marks are still waiting on this phone.",
-    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page."
+    "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
+    "keptCopy": "This is the copy kept on the phone, from an earlier day. You are marking today: {date}."
   },
   "marks": {
     "title": "Marks",

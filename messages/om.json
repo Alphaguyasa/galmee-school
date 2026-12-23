@@ -348,7 +348,8 @@
     "savedSms": "Argamuun olkaa'ameera. {count, plural, one {Maatiin barataa hafe # SMS ni argata.} other {Maatiin barattoota hafan # SMS ni argatu.}}",
     "savedOnPhone": "Neetworkiin hin jiru: argamuun bilbila kana irratti olkaa'ameera; interneetiin yommuu deebi'u ni ergama.",
     "waitingHere": "Argamuun kun ammallee bilbila kana irratti eegaa jira.",
-    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a."
+    "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
+    "keptCopy": "Kun fuula guyyaa darbe bilbila irratti kuufame. Amma kan galmeessitan kan har'aati: {date}."
   },
   "marks": {
     "title": "Qabxii",

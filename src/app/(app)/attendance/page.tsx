@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarDays, ChartColumn, ChevronLeft, ChevronRight, UserSearch } from "lucide-react";
-import { AttendanceForm } from "@/components/attendance-form";
+import { getTranslations } from "next-intl/server";
+import { CalendarDays, ChartColumn, UserSearch } from "lucide-react";
+import { AttendanceDay } from "@/components/attendance-day";
 import { buttonVariants } from "@/components/ui/button";
-import type { Locale } from "@/i18n/config";
-import { formatEthiopianDate } from "@/lib/ethiopian-date";
-import { addisToday, currentSchoolYear, shiftDay } from "@/lib/school-year";
+import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { cn } from "@/lib/utils";
 import { listAttendance, listClasses, listRegister } from "@/server/dal/students";
 import { attendanceQuerySchema } from "@/server/validation";
@@ -18,10 +16,9 @@ export default async function AttendancePage({
   const query = attendanceQuerySchema.parse(await searchParams);
   const today = addisToday();
   const day = query.day ?? today;
-  const [classes, t, locale] = await Promise.all([
+  const [classes, t] = await Promise.all([
     listClasses(),
     getTranslations("attendance"),
-    getLocale() as Promise<Locale>,
   ]);
   const tf = await getTranslations("followUp");
   const tca = await getTranslations("classAttendance");
@@ -30,11 +27,8 @@ export default async function AttendancePage({
   const register = selected ? await listRegister({ year: currentSchoolYear(), classId: selected.id }) : [];
   const saved = await listAttendance(day, register.map((r) => r.enrollmentId));
 
-  const hasSaved = Object.keys(saved).length > 0;
-  const statuses = Object.values(saved);
-  const absent = statuses.filter((s) => s === "absent").length;
-  const late = statuses.filter((s) => s === "late").length;
-  const dayHref = (d: string) => `/attendance?class=${selected?.id ?? ""}&day=${d}`;
+  // Today's address carries no day, so the copy kept on the phone is found again tomorrow.
+  const classHref = (id: string) => `/attendance?class=${id}${day === today ? "" : `&day=${day}`}`;
 
   return (
     <div className="grid gap-4">
@@ -59,26 +53,24 @@ export default async function AttendancePage({
       {!selected ? (
         <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("noClasses")}</p>
       ) : (
-        <>
-          <div className="flex items-center justify-between gap-2">
-            <Link href={dayHref(shiftDay(day, -1))} aria-label={t("previousDay")} className={buttonVariants({ variant: "outline", size: "icon" })}>
-              <ChevronLeft aria-hidden />
-            </Link>
-            <p className="num text-center font-semibold">{formatEthiopianDate(day, locale)}</p>
-            {day < today ? (
-              <Link href={dayHref(shiftDay(day, 1))} aria-label={t("nextDay")} className={buttonVariants({ variant: "outline", size: "icon" })}>
-                <ChevronRight aria-hidden />
-              </Link>
-            ) : (
-              <span className="size-12" aria-hidden />
-            )}
-          </div>
-
+        <AttendanceDay
+          key={`${selected.id}-${day}-${today}`}
+          classId={selected.id}
+          day={day}
+          today={today}
+          rows={register.map((r) => ({
+            enrollmentId: r.enrollmentId,
+            rollNo: r.rollNo,
+            fullName: r.fullName,
+            status: saved[r.enrollmentId] ?? "present",
+            saved: r.enrollmentId in saved,
+          }))}
+        >
           <nav aria-label={t("title")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
             {classes.map((c) => (
               <Link
                 key={c.id}
-                href={`/attendance?class=${c.id}&day=${day}`}
+                href={classHref(c.id)}
                 aria-current={c.id === selected.id ? "page" : undefined}
                 className={cn(
                   "flex h-12 shrink-0 items-center rounded-md border px-4 text-sm",
@@ -89,27 +81,7 @@ export default async function AttendancePage({
               </Link>
             ))}
           </nav>
-
-          <p aria-live="polite" className="num text-sm font-semibold">
-            {hasSaved ? t("summary", { absent, late, total: register.length }) : t("notSavedYet")}
-          </p>
-
-          {register.length === 0 ? (
-            <p className="border-l-2 border-margin py-3 pl-4 text-muted-foreground">{t("emptyClass")}</p>
-          ) : (
-            <AttendanceForm
-              key={`${selected.id}-${day}`}
-              day={day}
-              rows={register.map((r) => ({
-                enrollmentId: r.enrollmentId,
-                rollNo: r.rollNo,
-                fullName: r.fullName,
-                status: saved[r.enrollmentId] ?? "present",
-                saved: r.enrollmentId in saved,
-              }))}
-            />
-          )}
-        </>
+        </AttendanceDay>
       )}
     </div>
   );
