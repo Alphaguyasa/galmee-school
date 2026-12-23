@@ -148,6 +148,13 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* A grid column never grows wider than its box: a long name wraps or is cut instead of widening the screen. */
+@layer components {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
