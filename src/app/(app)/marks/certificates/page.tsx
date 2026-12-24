@@ -88,9 +88,9 @@ export default async function CertificatesPage({ searchParams }: { searchParams:
                   <h2 className="text-2xl font-bold md:text-4xl print:text-4xl">{c("heading")}</h2>
                 </header>
                 <div className="grid gap-3">
-                  <p>{c("given")}</p>
-                  <p className="text-2xl font-bold break-words md:text-3xl print:text-3xl">{h.fullName}</p>
-                  <p className="num text-balance">{c("body", { rank: h.rank, size: h.classSize, class: classLabel, term, year, average: num.format(h.average) })}</p>
+                  <p className="print:text-lg">{c("given")}</p>
+                  <p className="text-2xl font-bold break-words md:text-3xl print:text-4xl">{h.fullName}</p>
+                  <p className="num text-balance print:text-xl">{c("body", { rank: h.rank, size: h.classSize, class: classLabel, term, year, average: num.format(h.average) })}</p>
                 </div>
                 <footer className="grid grid-cols-2 gap-8 pt-8 text-sm sm:grid-cols-3 print:grid-cols-3">
                   <p className="border-t border-black pt-1">{c("teacher")}</p>

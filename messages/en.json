@@ -1208,7 +1208,7 @@
     "title": "Certificates of honour",
     "back": "Back to marks",
     "howFar": "For",
-    "upTo": "{n, plural, one {1st place} other {1st to #th place}}",
+    "upTo": "{n, plural, one {1st place} other {Places 1 to #}}",
     "language": "Language of the paper",
     "notFinal": "{count, plural, one {# mark is} other {# marks are}} not entered yet, so the places can still change.",
     "none": "No marks for this term yet.",
