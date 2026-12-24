@@ -58,7 +58,8 @@
     "startHint": "በ\"ተማሪዎች\" ስር ክፍሎችዎን በመጨመር ይጀምሩ።",
     "unpaidThisMonth": "ተማሪዎች በዚህ ወር አልከፈሉም ({owed} ይቀራል)",
     "noInvoicesThisMonth": "ለዚህ ወር የክፍያ ደረሰኝ ገና አልተፈጠረም",
-    "staffLink": "ሠራተኞችና ግብዣዎች"
+    "staffLink": "ሠራተኞችና ግብዣዎች",
+    "holiday": "ዛሬ {name} ነው፤ የሕዝብ በዓል።"
   },
   "roles": {
     "owner": "ባለቤት",
@@ -952,7 +953,8 @@
     "file": "የExcel ፋይል፣ ይህ ክፍል",
     "fileAll": "የExcel ፋይል፣ ሁሉም ክፍሎች",
     "pShort": "ተ",
-    "fileLegend": "{present} የተገኘ፣ {absent} የቀረ፣ {late} የዘገየ፣ {excused} በፈቃድ። የዘገየ እንደተገኘ ይቆጠራል።"
+    "fileLegend": "{present} የተገኘ፣ {absent} የቀረ፣ {late} የዘገየ፣ {excused} በፈቃድ። የዘገየ እንደተገኘ ይቆጠራል።",
+    "holidays": "ግራጫ፦ የሕዝብ በዓል ({list})።"
   },
   "feeSlips": {
     "link": "ለወላጆች የሚላክ ማስታወሻ አትም",

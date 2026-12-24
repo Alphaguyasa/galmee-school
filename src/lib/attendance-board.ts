@@ -1,3 +1,5 @@
+import { holidaysBetween, type HolidayCode } from "@/lib/galmee/holidays";
+
 /**
  * Morning attendance check for the director: which classes have not taken attendance today.
  * Absence messages go to parents before 9:30, so a class still open at 10:00 is flagged.
@@ -30,11 +32,16 @@ export function attendanceBoard(
     });
 }
 
-/** Monday to Friday in Addis Ababa (`day` is the school's `YYYY-MM-DD`). */
+/** The public holiday a day is, or null. A Muslim holiday that waits for the moon counts on its expected day. */
+export function holidayOn(day: string): HolidayCode | null {
+  return holidaysBetween(day, day).find((h) => h.publicHoliday)?.code ?? null;
+}
+
+/** Monday to Friday, but not on a public holiday. A school that is open anyway takes attendance as always; nobody is chased for it. */
 export function isSchoolDay(day: string): boolean {
   const [y, m, d] = day.split("-").map(Number);
   const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-  return weekday >= 1 && weekday <= 5;
+  return weekday >= 1 && weekday <= 5 && holidayOn(day) === null;
 }
 
 /** True from 10:00 Addis Ababa time, when unchecked classes are flagged. */

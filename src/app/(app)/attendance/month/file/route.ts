@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { formatEthMonth } from "@/lib/galmee/eth-calendar";
-import { monthSheetRows, type SheetStatus } from "@/lib/month-sheet";
+import { HOLIDAY_NAMES } from "@/lib/galmee/holidays";
+import { monthSheetRows, sheetHolidays, type MonthSheet, type SheetStatus } from "@/lib/month-sheet";
 import { buildXlsx, type XlsxSheet } from "@/lib/xlsx";
 import { getMonthSheet, monthsBack, sheetPeriod } from "@/server/dal/month-sheet";
 import { getSession } from "@/server/dal/session";
@@ -21,11 +22,15 @@ export async function GET(request: Request) {
   const short: Record<SheetStatus, string> = { present: t("pShort"), absent: t("aShort"), late: t("lShort"), excused: t("eShort") };
   const words = { roll: t("roll"), name: t("name"), there: t("there"), share: "%", present: ta("present"), absent: ta("absent"), late: ta("late"), excused: ta("excused") };
 
+  const holidaysOf = (sheet: MonthSheet) => {
+    const list = sheetHolidays(sheet, (code) => HOLIDAY_NAMES[code][locale]);
+    return list ? t("holidays", { list }) : null;
+  };
   const sheets: XlsxSheet[] = [];
   // One class after the other: a school may have thirty, each with a month of marks.
   for (const c of chosen) {
     const sheet = await getMonthSheet(c.id, period);
-    if (sheet.rows.length > 0) sheets.push({ name: `${c.grade} ${c.section}`, rows: monthSheetRows(sheet, short, words) });
+    if (sheet.rows.length > 0) sheets.push({ name: `${c.grade} ${c.section}`, rows: monthSheetRows(sheet, short, words, holidaysOf(sheet)) });
   }
   if (sheets.length === 0) return plain(t("empty"), 404);
   sheets.push({ name: month, rows: [[month], [t("fileLegend", short)]] });

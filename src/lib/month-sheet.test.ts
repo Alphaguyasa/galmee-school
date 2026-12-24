@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthSheet, monthSheetRows, sheetDays } from "./month-sheet";
+import { monthSheet, monthSheetRows, sheetDays, sheetHolidays } from "./month-sheet";
 
 const students = [{ enrollmentId: "a", rollNo: 1, fullName: "Abebe" }, { enrollmentId: "b", rollNo: 2, fullName: "Bontu" }];
 
@@ -10,6 +10,21 @@ describe("sheetDays", () => {
   });
   it("keeps a Saturday on which attendance was taken", () => {
     expect(sheetDays("2026-12-10", "2026-12-15", new Set(["2026-12-12"])).map((d) => d.day)).toEqual([1, 2, 3, 5, 6]);
+  });
+});
+
+describe("holidays on the sheet", () => {
+  // 7 January 2027 is Genna, a Thursday.
+  it("marks a public holiday without attendance, and lists it", () => {
+    const sheet = monthSheet(students, [], "2027-01-06", "2027-01-08");
+    expect(sheet.days.map((d) => d.holiday ?? null)).toEqual([null, "genna", null]);
+    expect(sheetHolidays(sheet, (c) => c.toUpperCase())).toBe("29 GENNA");
+    expect(monthSheetRows(sheet, { present: "P", absent: "A", late: "L", excused: "E" }, { roll: "", name: "", there: "", share: "", present: "", absent: "", late: "", excused: "" }, "Grey: 29 Genna").at(-1)).toEqual([null, "Grey: 29 Genna"]);
+  });
+  it("is a normal day when the school took attendance", () => {
+    const sheet = monthSheet(students, [{ enrollmentId: "a", day: "2027-01-07", status: "present" }], "2027-01-06", "2027-01-08");
+    expect(sheet.days.some((d) => d.holiday)).toBe(false);
+    expect(sheetHolidays(sheet, String)).toBeNull();
   });
 });
 

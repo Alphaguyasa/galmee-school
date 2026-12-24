@@ -152,6 +152,7 @@
 - [x] A teacher's lessons of today on the home screen: what is on now and what comes next by the phone's clock, with the attendance and the marks of that class one tap away, also without a network
 - [x] A teacher is away: the lessons without a teacher that day, a proposal of who takes each (the same subject first, then the fewest lessons, nobody in two classes), to change by hand, send to the teachers or print (owner and managers)
 - [x] The full export also has discounts, corrected and cancelled fees, the timetable and the money out of the drawer
+- [x] Public holidays are known: named on the home screen, no reminder about attendance, grey on the month sheet and listed under it, in the Excel file too
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 

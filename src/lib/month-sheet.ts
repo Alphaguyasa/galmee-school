@@ -1,9 +1,11 @@
+import { holidayOn } from "@/lib/attendance-board";
+import type { HolidayCode } from "@/lib/galmee/holidays";
 import { isoToEth, isoToJdn, shiftDay } from "@/lib/galmee/eth-calendar";
 
 export type SheetStatus = "present" | "absent" | "late" | "excused";
 export type SheetStudent = { enrollmentId: string; rollNo: number | null; fullName: string };
 export type SheetMark = { enrollmentId: string; day: string; status: string };
-export type SheetDay = { iso: string; day: number };
+export type SheetDay = { iso: string; day: number; /** A public holiday on which no attendance was taken. */ holiday?: HolidayCode };
 export type SheetRow = SheetStudent & { marks: (SheetStatus | null)[]; present: number; absent: number; late: number; excused: number };
 export type MonthSheet = { days: SheetDay[]; rows: SheetRow[]; /** Marked student-days, and how many of them the student was there. */ marked: number; there: number };
 
@@ -14,7 +16,10 @@ export function sheetDays(fromDay: string, toDay: string, marked: ReadonlySet<st
   const out: SheetDay[] = [];
   for (let iso = fromDay; iso <= toDay; iso = shiftDay(iso, 1)) {
     // Julian day 0 was a Monday.
-    if (isoToJdn(iso) % 7 < 5 || marked.has(iso)) out.push({ iso, day: isoToEth(iso).day });
+    if (isoToJdn(iso) % 7 < 5 || marked.has(iso)) {
+      const holiday = marked.has(iso) ? null : holidayOn(iso);
+      out.push({ iso, day: isoToEth(iso).day, ...(holiday ? { holiday } : {}) });
+    }
   }
   return out;
 }
@@ -48,7 +53,7 @@ export function monthSheet(students: readonly SheetStudent[], marks: readonly Sh
 export type MonthSheetWords = { roll: string; name: string; there: string; share: string } & Record<SheetStatus, string>;
 
 /** The register as the rows of an Excel sheet: the same columns as on paper, the days as numbers, every mark as its letter. */
-export function monthSheetRows(sheet: MonthSheet, short: Record<SheetStatus, string>, words: MonthSheetWords): (string | number | null)[][] {
+export function monthSheetRows(sheet: MonthSheet, short: Record<SheetStatus, string>, words: MonthSheetWords, holidays: string | null = null): (string | number | null)[][] {
   return [
     [words.roll, words.name, ...sheet.days.map((d) => d.day), words.there, words.absent, words.late, words.excused, words.share],
     ...sheet.rows.map((r) => {
@@ -58,5 +63,11 @@ export function monthSheetRows(sheet: MonthSheet, short: Record<SheetStatus, str
         marked > 0 ? Math.round(((r.present + r.late) / marked) * 1000) / 10 : null,
       ];
     }),
+    ...(holidays ? [[], [null, holidays]] : []),
   ];
+}
+
+/** "28 Genna, 11 Timket": the holidays of the sheet by day, or null when there are none. */
+export function sheetHolidays(sheet: Pick<MonthSheet, "days">, nameOf: (code: HolidayCode) => string): string | null {
+  return sheet.days.flatMap((d) => (d.holiday ? [`${d.day} ${nameOf(d.holiday)}`] : [])).join(", ") || null;
 }

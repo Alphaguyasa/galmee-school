@@ -58,7 +58,8 @@
     "startHint": "\"Barattoota\" jalatti kutaalee keessan dabaluun jalqabaa.",
     "unpaidThisMonth": "barattoonni ji'a kana hin kaffalle ({owed} hafeera)",
     "noInvoicesThisMonth": "Ji'a kanaaf nagaheen kaffaltii hin uumamne",
-    "staffLink": "Hojjettootaa fi affeerraa"
+    "staffLink": "Hojjettootaa fi affeerraa",
+    "holiday": "Har'i {name}, ayyaana ummataa ti."
   },
   "roles": {
     "owner": "Abbaa qabeenyaa",
@@ -952,7 +953,8 @@
     "file": "Faayila Excel, kutaa kana",
     "fileAll": "Faayila Excel, kutaalee hunda",
     "pShort": "A",
-    "fileLegend": "{present} kan argame, {absent} kan hafe, {late} kan ture, {excused} hayyamaan. Kan ture akka argameetti lakkaa'ama."
+    "fileLegend": "{present} kan argame, {absent} kan hafe, {late} kan ture, {excused} hayyamaan. Kan ture akka argameetti lakkaa'ama.",
+    "holidays": "Daalacha: ayyaana ummataa ({list})."
   },
   "feeSlips": {
     "link": "Yaadannoo maatiif maxxansi",

@@ -5,7 +5,8 @@ import { PrintButton } from "@/components/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { formatEthMonth } from "@/lib/galmee/eth-calendar";
-import type { MonthSheet, SheetStatus } from "@/lib/month-sheet";
+import { HOLIDAY_NAMES } from "@/lib/galmee/holidays";
+import { sheetHolidays, type MonthSheet, type SheetStatus } from "@/lib/month-sheet";
 import { cn } from "@/lib/utils";
 import { getMonthSheet, MONTHS_BACK, monthsBack, sheetPeriod } from "@/server/dal/month-sheet";
 import { getSession } from "@/server/dal/session";
@@ -28,6 +29,8 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
   const month = formatEthMonth(period.ethYear, period.ethMonth, locale);
   const short: Record<SheetStatus, string> = { present: "·", absent: t("aShort"), late: t("lShort"), excused: t("eShort") };
   const href = (classId: string, n: number) => `/attendance/month?class=${classId}${n ? `&back=${n}` : ""}`;
+  const holidays = sheetHolidays(sheet, (code) => HOLIDAY_NAMES[code][locale]);
+  const closed = "bg-muted print:bg-neutral-200 print:[print-color-adjust:exact]";
   const cell = "border border-foreground/60 px-1 py-1 text-center";
 
   return (
@@ -98,7 +101,7 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
                       <th scope="col" className={cell}>{t("roll")}</th>
                       <th scope="col" className={cn(cell, "text-left")}>{t("name")}</th>
                       {sheet.days.map((d) => (
-                        <th key={d.iso} scope="col" className={cn(cell, "num min-w-6 font-semibold")}>{d.day}</th>
+                        <th key={d.iso} scope="col" className={cn(cell, "num min-w-6 font-semibold", d.holiday && closed)}>{d.day}</th>
                       ))}
                       <th scope="col" className={cell}>{t("there")}</th>
                       {(["absent", "late", "excused"] as const).map((k) => (
@@ -115,7 +118,7 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
                         <td className={cn(cell, "num")}>{r.rollNo ?? ""}</td>
                         <th scope="row" className={cn(cell, "text-left font-medium whitespace-nowrap")}>{r.fullName}</th>
                         {r.marks.map((m, i) => (
-                          <td key={sheet.days[i].iso} className={cn(cell, m === "absent" && "bg-urgent/10 font-bold text-urgent", (m === "late" || m === "excused") && "font-semibold")}>
+                          <td key={sheet.days[i].iso} className={cn(cell, sheet.days[i].holiday && closed, m === "absent" && "bg-urgent/10 font-bold text-urgent", (m === "late" || m === "excused") && "font-semibold")}>
                             {m ? (
                               <>
                                 <span aria-hidden>{short[m]}</span>
@@ -133,6 +136,7 @@ export default async function MonthSheetPage({ searchParams }: { searchParams: P
                   </tbody>
                 </table>
                 <p className="pt-2 text-sm">{t("legend", { absent: short.absent, late: short.late, excused: short.excused })}</p>
+                {holidays ? <p className="num text-sm">{t("holidays", { list: holidays })}</p> : null}
               </div>
             </>
           )}

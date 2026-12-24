@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CalendarClock } from "lucide-react";
+import { holidayOn } from "@/lib/attendance-board";
+import { addisToday } from "@/lib/school-year";
 import { addisClock, lessonsOfDay, localClock, type LessonTime, type Slot } from "@/lib/timetable";
 import { cn } from "@/lib/utils";
 
@@ -20,9 +22,10 @@ const thisMinute = () => Math.floor(Date.now() / 60_000);
 export function MyLessonsToday({ own, times, classNames, subjectNames, madeAt }: { own: Slot[]; times: LessonTime[]; classNames: Record<string, string>; subjectNames: Record<string, string>; /** Minutes since 1970 when the page was made. */ madeAt: number }) {
   const t = useTranslations("timetable");
   const minute = useSyncExternalStore(everyMinute, thisMinute, () => madeAt);
-  const { weekday, clock } = addisClock(new Date(minute * 60_000));
+  const now = new Date(minute * 60_000);
+  const { weekday, clock } = addisClock(now);
   const lessons = lessonsOfDay(own, times, weekday, clock);
-  if (lessons.length === 0) return null;
+  if (lessons.length === 0 || holidayOn(addisToday(now))) return null;
   return (
     <section aria-labelledby="my-lessons" className="grid gap-2 md:max-w-md">
       <h2 id="my-lessons" className="flex items-center gap-2 text-lg font-bold">

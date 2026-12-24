@@ -4,7 +4,7 @@ import { CalendarClock, CalendarDays, CircleAlert, ChevronRight, Download, Users
 import { DemoReset } from "@/components/demo-reset";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import { attendanceBoard, isSchoolDay, pastCheckTime } from "@/lib/attendance-board";
+import { attendanceBoard, holidayOn, isSchoolDay, pastCheckTime } from "@/lib/attendance-board";
 import { canResetDemo } from "@/lib/demo";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { currentPeriodKey } from "@/lib/fee-period";
@@ -14,6 +14,7 @@ import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
 import { listLessonTimes, listSlots } from "@/server/dal/timetable";
+import { HOLIDAY_NAMES } from "@/lib/galmee/holidays";
 import { listSubjects } from "@/server/dal/marks";
 import { MyLessonsToday } from "@/components/my-lessons-today";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   // Director's morning check: classes that have not taken attendance yet (school days only).
   const today = addisToday();
+  const holiday = holidayOn(today);
   const showBoard = profile.role !== "staff" && isSchoolDay(today) && counts.students > 0;
   const [classes, attendance, tBoard] = showBoard
     ? await Promise.all([listClasses(), attendanceToday(year, today), getTranslations("attendanceBoard")])
@@ -74,6 +76,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             {tCommon("today")}: {formatEthiopianDate(new Date(), locale)}
           </span>
         </p>
+        {holiday ? <p role="note">{t("holiday", { name: HOLIDAY_NAMES[holiday][locale] })}</p> : null}
       </div>
       {own.length > 0 ? (
         <MyLessonsToday

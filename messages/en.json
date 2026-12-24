@@ -58,7 +58,8 @@
     "startHint": "Start by adding your classes under Students.",
     "unpaidThisMonth": "students have not paid this month ({owed} owed)",
     "noInvoicesThisMonth": "No fee invoices for this month yet",
-    "staffLink": "Staff and invites"
+    "staffLink": "Staff and invites",
+    "holiday": "Today is {name}, a public holiday."
   },
   "roles": {
     "owner": "Owner",
@@ -952,7 +953,8 @@
     "file": "Excel file, this class",
     "fileAll": "Excel file, every class",
     "pShort": "P",
-    "fileLegend": "{present} present, {absent} absent, {late} late, {excused} excused. Late counts as present."
+    "fileLegend": "{present} present, {absent} absent, {late} late, {excused} excused. Late counts as present.",
+    "holidays": "Grey: public holiday ({list})."
   },
   "feeSlips": {
     "link": "Print notes for parents",

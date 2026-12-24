@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attendanceBoard, isSchoolDay, pastCheckTime } from "./attendance-board";
+import { attendanceBoard, holidayOn, isSchoolDay, pastCheckTime } from "./attendance-board";
 
 const classes = [
   { id: "a", grade: "Grade 1", section: "A" },
@@ -32,6 +32,13 @@ describe("isSchoolDay", () => {
     expect(isSchoolDay("2026-12-11")).toBe(true); // Friday
     expect(isSchoolDay("2026-12-12")).toBe(false); // Saturday
     expect(isSchoolDay("2026-12-06")).toBe(false); // Sunday
+  });
+  it("is not a public holiday", () => {
+    expect(holidayOn("2027-01-07")).toBe("genna");
+    expect(isSchoolDay("2027-01-07")).toBe(false);
+    expect(isSchoolDay("2027-01-08")).toBe(true);
+    // The start of the long fast is in the calendar, but schools are open.
+    expect(holidayOn("2027-03-08")).toBeNull();
   });
 });
 
