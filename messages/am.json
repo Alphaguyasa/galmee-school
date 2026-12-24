@@ -474,7 +474,9 @@
       "subjects": "ትምህርቶች",
       "marks": "ውጤቶች",
       "attendance": "መገኘት",
-      "staff": "ሠራተኞች"
+      "staff": "ሠራተኞች",
+      "billChanges": "የተስተካከሉ ክፍያዎች",
+      "timetable": "የትምህርት ፕሮግራም"
     },
     "col": {
       "id": "መለያ",
@@ -522,7 +524,17 @@
       "day": "ቀን",
       "role": "ሚና",
       "cancelledAt": "የተሰረዘበት ቀን",
-      "cancelReason": "የተሰረዘበት ምክንያት"
+      "cancelReason": "የተሰረዘበት ምክንያት",
+      "discount": "ቅናሽ (ብር)",
+      "discountName": "የቅናሹ ምክንያት",
+      "change": "የተቀየረው",
+      "oldAmount": "በፊት (ብር)",
+      "newAmount": "በኋላ (ብር)",
+      "reason": "ምክንያት",
+      "by": "ያደረገው",
+      "weekday": "የሳምንቱ ቀን",
+      "lesson": "ክፍለ ጊዜ",
+      "teacher": "መምህር"
     },
     "value": {
       "gender": {
@@ -549,7 +561,8 @@
       "invoiceStatus": {
         "paid": "ተከፍሏል",
         "partial": "በከፊል ከፍሏል",
-        "unpaid": "አልተከፈለም"
+        "unpaid": "አልተከፈለም",
+        "cancelled": "ተሰርዟል"
       },
       "attendance": {
         "present": "ተገኝቷል",
@@ -569,6 +582,20 @@
         "owner": "ባለቤት",
         "manager": "ሥራ አስኪያጅ",
         "staff": "ሠራተኛ"
+      },
+      "billChange": {
+        "price": "ዋጋ",
+        "amount": "መጠን",
+        "cancel": "ተሰርዟል"
+      },
+      "weekday": {
+        "0": "ሰኞ",
+        "1": "ማክሰኞ",
+        "2": "ረቡዕ",
+        "3": "ሐሙስ",
+        "4": "ዓርብ",
+        "5": "ቅዳሜ",
+        "6": "እሑድ"
       }
     },
     "about": {

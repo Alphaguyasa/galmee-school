@@ -18,6 +18,8 @@ type Table =
   | "sc_subjects"
   | "sc_grades"
   | "sc_attendance"
+  | "sc_bill_changes"
+  | "sc_timetable_slots"
   | "profiles";
 
 type Query = {
@@ -39,6 +41,8 @@ export type SchoolExportDTO = {
   subjects: ExportTable;
   marks: ExportTable;
   attendance: ExportTable;
+  billChanges: ExportTable;
+  timetable: ExportTable;
   staff: ExportTable;
 };
 
@@ -74,18 +78,20 @@ export async function exportSchoolData(): Promise<ExportResult> {
   }
 
   try {
-    const [classes, guardians, students, enrollments, feePlans, invoices, receipts, subjects, marks, attendance, staff] =
+    const [classes, guardians, students, enrollments, feePlans, invoices, receipts, subjects, marks, attendance, billChanges, timetable, staff] =
       await Promise.all([
         readAll("sc_classes", "id, grade, section, sort_order, active, created_at", "sort_order"),
         readAll("sc_guardians", "id, full_name, phone, relation, telegram_chat_id, created_at", "created_at"),
         readAll("sc_students", "id, student_no, full_name, gender, date_of_birth, status, guardian_id, created_at", "created_at"),
         readAll("sc_enrollments", "id, student_id, class_id, academic_year, roll_no, created_at", "created_at"),
         readAll("sc_fee_plans", "id, name, grade, period, amount, active, created_at", "created_at"),
-        readAll("sc_fee_invoices", "id, enrollment_id, fee_plan_id, period_key, description, amount, paid, due_date, status, created_at", "created_at"),
+        readAll("sc_fee_invoices", "id, enrollment_id, fee_plan_id, period_key, description, amount, discount_amount, discount_rule_name, paid, due_date, status, created_at", "created_at"),
         readAll("sc_fee_receipts", "id, invoice_id, payment_id, receipt_no, amount, method, client_ref, received_by, created_at", "created_at"),
         readAll("sc_subjects", "id, name, grade, max_mark, sort_order, created_at", "created_at"),
         readAll("sc_grades", "id, enrollment_id, subject_id, term, mark, updated_at", "updated_at"),
         readAll("sc_attendance", "id, enrollment_id, day, status, created_at", "day"),
+        readAll("sc_bill_changes", "id, invoice_id, change, old_amount, new_amount, reason, created_by_name, created_at", "created_at"),
+        readAll("sc_timetable_slots", "id, class_id, weekday, period, subject_id, teacher_name", "weekday"),
         readAll("profiles", "user_id, full_name, role", "user_id"),
       ]);
     const cancelled = new Map((await listCancellations("2000-01-01T00:00:00Z", new Date(Date.now() + 86_400_000).toISOString(), EXPORT_ROW_CAP)).map((c) => [c.receiptId, c]));
@@ -95,7 +101,7 @@ export async function exportSchoolData(): Promise<ExportResult> {
     }
     return {
       ok: true,
-      data: { tenantName: session.tenant.name, classes, guardians, students, enrollments, feePlans, invoices, receipts, subjects, marks, attendance, staff },
+      data: { tenantName: session.tenant.name, classes, guardians, students, enrollments, feePlans, invoices, receipts, subjects, marks, attendance, billChanges, timetable, staff },
     };
   } catch {
     return { ok: false, code: "generic" };

@@ -474,7 +474,9 @@
       "subjects": "Gosa barnootaa",
       "marks": "Qabxii",
       "attendance": "Argama",
-      "staff": "Hojjettoota"
+      "staff": "Hojjettoota",
+      "billChanges": "Kaffaltii sirreeffame",
+      "timetable": "Sagantaa barnootaa"
     },
     "col": {
       "id": "Eenyummeessaa",
@@ -522,7 +524,17 @@
       "day": "Guyyaa",
       "role": "Gahee",
       "cancelledAt": "Guyyaa haqame",
-      "cancelReason": "Sababa haqame"
+      "cancelReason": "Sababa haqame",
+      "discount": "Hir'ina (birrii)",
+      "discountName": "Sababa hir'inaa",
+      "change": "Kan jijjiirame",
+      "oldAmount": "Dura (birrii)",
+      "newAmount": "Booda (birrii)",
+      "reason": "Sababa",
+      "by": "Kan godhe",
+      "weekday": "Guyyaa torbanii",
+      "lesson": "Wayitii",
+      "teacher": "Barsiisaa"
     },
     "value": {
       "gender": {
@@ -549,7 +561,8 @@
       "invoiceStatus": {
         "paid": "Kaffalameera",
         "partial": "Gartokkoo kaffaleera",
-        "unpaid": "Hin kaffalamne"
+        "unpaid": "Hin kaffalamne",
+        "cancelled": "Haqame"
       },
       "attendance": {
         "present": "Argame",
@@ -569,6 +582,20 @@
         "owner": "Abbaa qabeenyaa",
         "manager": "Hoggantaa",
         "staff": "Hojjetaa"
+      },
+      "billChange": {
+        "price": "Gatii",
+        "amount": "Hanga",
+        "cancel": "Haqame"
+      },
+      "weekday": {
+        "0": "Wiixata",
+        "1": "Kibxata",
+        "2": "Roobii",
+        "3": "Kamisa",
+        "4": "Jimaata",
+        "5": "Sanbata",
+        "6": "Dilbata"
       }
     },
     "about": {

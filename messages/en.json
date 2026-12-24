@@ -474,7 +474,9 @@
       "subjects": "Subjects",
       "marks": "Marks",
       "attendance": "Attendance",
-      "staff": "Staff"
+      "staff": "Staff",
+      "billChanges": "Fees corrected",
+      "timetable": "Timetable"
     },
     "col": {
       "id": "ID",
@@ -522,7 +524,17 @@
       "day": "Day",
       "role": "Role",
       "cancelledAt": "Cancelled on",
-      "cancelReason": "Why cancelled"
+      "cancelReason": "Why cancelled",
+      "discount": "Discount (birr)",
+      "discountName": "Discount for",
+      "change": "What changed",
+      "oldAmount": "Before (birr)",
+      "newAmount": "After (birr)",
+      "reason": "Why",
+      "by": "By",
+      "weekday": "Weekday",
+      "lesson": "Lesson",
+      "teacher": "Teacher"
     },
     "value": {
       "gender": {
@@ -549,7 +561,8 @@
       "invoiceStatus": {
         "paid": "Paid",
         "partial": "Partly paid",
-        "unpaid": "Not paid"
+        "unpaid": "Not paid",
+        "cancelled": "Cancelled"
       },
       "attendance": {
         "present": "Present",
@@ -569,6 +582,20 @@
         "owner": "Owner",
         "manager": "Manager",
         "staff": "Staff"
+      },
+      "billChange": {
+        "price": "Price",
+        "amount": "Amount",
+        "cancel": "Cancelled"
+      },
+      "weekday": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
       }
     },
     "about": {

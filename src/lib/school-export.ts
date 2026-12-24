@@ -1,3 +1,4 @@
+import { cancelledBills } from "@/lib/bill-change";
 import type { XlsxCell, XlsxSheet } from "@/lib/xlsx";
 
 type Row = Record<string, unknown>;
@@ -15,6 +16,8 @@ export type SchoolExportInput = {
   subjects: Table;
   marks: Table;
   attendance: Table;
+  billChanges: Table;
+  timetable: Table;
   staff: Table;
 };
 
@@ -42,7 +45,8 @@ const VALUE_KEYS: Record<string, readonly string[]> = {
   studentStatus: ["active", "left", "graduated"],
   relation: ["parent", "mother", "father", "guardian", "other"],
   period: ["monthly", "term", "annual"],
-  invoiceStatus: ["paid", "partial", "unpaid"],
+  invoiceStatus: ["paid", "partial", "unpaid", "cancelled"],
+  billChange: ["price", "amount", "cancel"],
   attendance: ["present", "absent", "late", "excused"],
   method: ["cash", "telebirr", "cbe_birr", "chapa", "bank", "other"],
   role: ["owner", "manager", "staff"],
@@ -68,6 +72,8 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
   const invoices = index(data.invoices.rows, "id");
   const subjects = index(data.subjects.rows, "id");
   const staff = index(data.staff.rows, "user_id");
+  // A cancelled bill has nothing left to pay, but nobody paid it.
+  const gone = cancelledBills(data.billChanges.rows.map((r) => ({ invoice_id: String(r.invoice_id), change: String(r.change), created_at: String(r.created_at) })));
 
   const classLabel = (id: unknown): XlsxCell => {
     const c = id === null || id === undefined ? undefined : classes.get(String(id));
@@ -140,7 +146,7 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
       key: "invoices",
       table: data.invoices,
       rows: [
-        head("id", "student", "class", "year", "periodKey", "description", "feePlan", "amount", "paid", "remaining", "due", "status", "created"),
+        head("id", "student", "class", "year", "periodKey", "description", "feePlan", "amount", "discount", "discountName", "paid", "remaining", "due", "status", "created"),
         ...data.invoices.rows.map((r) => {
           const amount = money(r.amount);
           const paid = money(r.paid);
@@ -149,7 +155,7 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
           return [
             text(r.id), ...enrolled(r.enrollment_id), text(r.period_key), text(r.description),
             r.fee_plan_id ? text(plans.get(String(r.fee_plan_id))?.name) : null,
-            amount, paid, remaining, text(r.due_date), word("invoiceStatus", r.status), text(r.created_at),
+            amount, money(r.discount_amount), text(r.discount_rule_name), paid, remaining, text(r.due_date), word("invoiceStatus", gone.has(String(r.id)) ? "cancelled" : r.status), text(r.created_at),
           ];
         }),
       ],
@@ -165,6 +171,20 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
           return [
             text(r.receipt_no), text(r.created_at), student, cls, text(inv?.description), money(r.amount), word("method", r.method),
             r.received_by ? text(staff.get(String(r.received_by))?.full_name) : null, text(r.invoice_id), text(r.payment_id), text(r.client_ref), text(r.cancelled_at), text(r.cancel_reason),
+          ];
+        }),
+      ],
+    },
+    {
+      key: "billChanges",
+      table: data.billChanges,
+      rows: [
+        head("created", "student", "class", "forFee", "change", "oldAmount", "newAmount", "reason", "by", "invoiceId"),
+        ...data.billChanges.rows.map((r) => {
+          const inv = invoices.get(String(r.invoice_id));
+          const [student, cls] = enrolled(inv?.enrollment_id);
+          return [
+            text(r.created_at), student, cls, text(inv?.description), word("billChange", r.change), money(r.old_amount), money(r.new_amount), text(r.reason), text(r.created_by_name), text(r.invoice_id),
           ];
         }),
       ],
@@ -194,6 +214,17 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
       rows: [
         head("day", "student", "class", "year", "status"),
         ...data.attendance.rows.map((r) => [text(r.day), ...enrolled(r.enrollment_id), word("attendance", r.status)]),
+      ],
+    },
+    {
+      key: "timetable",
+      table: data.timetable,
+      rows: [
+        head("class", "weekday", "lesson", "subject", "teacher"),
+        ...data.timetable.rows
+          .map((r): XlsxCell[] => [classLabel(r.class_id), num(r.weekday), num(r.period), text(subjects.get(String(r.subject_id))?.name), text(r.teacher_name)])
+          .sort((a, b) => String(a[0]).localeCompare(String(b[0]), "en", { numeric: true }) || Number(a[1]) - Number(b[1]) || Number(a[2]) - Number(b[2]))
+          .map(([cls, day, ...rest]): XlsxCell[] => [cls, day === null ? null : t(`value.weekday.${day}`), ...rest]),
       ],
     },
     {

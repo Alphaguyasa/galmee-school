@@ -27,7 +27,8 @@ const data: SchoolExportInput = {
   enrollments: table([{ id: "e1", student_id: "s1", class_id: "c1", academic_year: 2019, roll_no: 7, created_at: "2026-09-10T08:00:00Z" }]),
   feePlans: table([{ id: "p1", name: "Grade 3 monthly", grade: "3", period: "monthly", amount: "800.00", active: true, created_at: "2026-09-10T08:00:00Z" }]),
   invoices: table([
-    { id: "i1", enrollment_id: "e1", fee_plan_id: "p1", period_key: "2019-03", description: "Hidar", amount: 800, paid: "300.5", due_date: "2026-11-30", status: "partial", created_at: "2026-11-10T08:00:00Z" },
+    { id: "i1", enrollment_id: "e1", fee_plan_id: "p1", period_key: "2019-03", description: "Hidar", amount: 800, paid: "300.5", due_date: "2026-11-30", status: "partial", discount_amount: 100, discount_rule_name: "Sibling", created_at: "2026-11-10T08:00:00Z" },
+    { id: "i2", enrollment_id: "e1", fee_plan_id: "p1", period_key: "2019-04", description: "Tahsas", amount: 0, paid: 0, due_date: null, status: "paid", discount_amount: 0, discount_rule_name: null, created_at: "2026-11-10T08:00:00Z" },
   ]),
   receipts: table([
     { id: "r1", invoice_id: "i1", payment_id: "pay1", receipt_no: "SC-000001", amount: 300.5, method: "telebirr", client_ref: "ref-1", received_by: "u1", created_at: "2026-11-12T08:00:00Z" },
@@ -36,6 +37,14 @@ const data: SchoolExportInput = {
   subjects: table([{ id: "sub1", name: "Maths", grade: "3", max_mark: 100, sort_order: 1, created_at: "2026-09-10T08:00:00Z" }]),
   marks: table([{ id: "m1", enrollment_id: "e1", subject_id: "sub1", term: 1, mark: 87.5, updated_at: "2026-11-20T08:00:00Z" }]),
   attendance: table([{ id: "a1", enrollment_id: "e1", day: "2026-11-24", status: "absent", created_at: "2026-11-24T05:00:00Z" }], true),
+  billChanges: table([
+    { invoice_id: "i1", change: "price", old_amount: 900, new_amount: 800, reason: "Wrong price", created_by_name: "Hana M.", created_at: "2026-11-10T09:00:00Z" },
+    { invoice_id: "i2", change: "cancel", old_amount: 800, new_amount: 0, reason: "Left", created_by_name: null, created_at: "2026-11-11T09:00:00Z" },
+  ]),
+  timetable: table([
+    { class_id: "c1", weekday: 1, period: 1, subject_id: "sub1", teacher_name: null },
+    { class_id: "c1", weekday: 0, period: 2, subject_id: "sub1", teacher_name: "Hana M." },
+  ]),
   staff: table([{ user_id: "u1", full_name: "Hana M.", role: "manager" }]),
 };
 
@@ -45,7 +54,7 @@ const sheet = (name: string) => sheets.find((s) => s.name === name)!.rows;
 describe("schoolExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Students", "Parents", "Classes", "Enrollments", "Fee plans", "Fees", "Receipts", "Subjects", "Marks", "Attendance", "Staff",
+      "About", "Students", "Parents", "Classes", "Enrollments", "Fee plans", "Fees", "Receipts", "Fees corrected", "Subjects", "Marks", "Attendance", "Timetable", "Staff",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["School", "Bright Future School"]);
@@ -74,10 +83,19 @@ describe("schoolExportSheets", () => {
 
   it("gives fees as numbers with what is still owed, and names on receipts", () => {
     const fee = sheet("Fees")[1];
-    expect(fee).toEqual(["i1", "Chaltu T.", "3 A", 2019, "2019-03", "Hidar", "Grade 3 monthly", 800, 300.5, 499.5, "2026-11-30", "Partly paid", "2026-11-10T08:00:00Z"]);
+    expect(fee).toEqual(["i1", "Chaltu T.", "3 A", 2019, "2019-03", "Hidar", "Grade 3 monthly", 800, 100, "Sibling", 300.5, 499.5, "2026-11-30", "Partly paid", "2026-11-10T08:00:00Z"]);
     const receipt = sheet("Receipts")[1];
     expect(receipt).toEqual(["SC-000001", "2026-11-12T08:00:00Z", "Chaltu T.", "3 A", "Hidar", 300.5, "Telebirr", "Hana M.", "i1", "pay1", "ref-1", null, null]);
     expect(sheet("Receipts")[2].slice(-2)).toEqual(["2026-11-14T08:00:00Z", "Recorded twice"]);
+  });
+
+  it("tells a cancelled bill from a paid one and lists every correction", () => {
+    expect(sheet("Fees")[2].slice(-2)[0]).toBe("Cancelled");
+    expect(sheet("Fees corrected")[1]).toEqual(["2026-11-10T09:00:00Z", "Chaltu T.", "3 A", "Hidar", "Price", 900, 800, "Wrong price", "Hana M.", "i1"]);
+  });
+
+  it("writes the week of each class in order", () => {
+    expect(sheet("Timetable").slice(1)).toEqual([["3 A", "Monday", 2, "Maths", "Hana M."], ["3 A", "Tuesday", 1, "Maths", null]]);
   });
 
   it("names the student, class and subject on marks and attendance", () => {
