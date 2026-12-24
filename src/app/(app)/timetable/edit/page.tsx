@@ -7,10 +7,9 @@ import { periodsOf } from "@/lib/timetable";
 import { listStaff, listSubjects, listTeacherSubjects } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
-import { hasTimetable, listLessonTimes, listSlots } from "@/server/dal/timetable";
+import { listLessonTimes, listSlots } from "@/server/dal/timetable";
 
 export default async function EditTimetablePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  if (!(await hasTimetable())) notFound();
   const [sp, { profile }, classes, slots, times, staff, assigned, t] = await Promise.all([
     searchParams,
     getSession(),

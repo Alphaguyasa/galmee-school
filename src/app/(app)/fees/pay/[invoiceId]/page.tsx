@@ -11,19 +11,18 @@ import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
 import { getBillGuardian, getInvoice, getInvoiceDiscount, listInvoiceReceipts } from "@/server/dal/fees";
 import { cn } from "@/lib/utils";
-import { canChangeBills, listBillChanges } from "@/server/dal/bill-changes";
+import { listBillChanges } from "@/server/dal/bill-changes";
 import { getSession } from "@/server/dal/session";
 import { uuidParam } from "@/server/validation";
 
 export default async function PayFeePage({ params }: { params: Promise<{ invoiceId: string }> }) {
   const { invoiceId } = await params;
   if (!uuidParam.safeParse(invoiceId).success) notFound();
-  const [invoice, receipts, discount, changes, mayChange, guardianId, { profile }, t, tp, locale] = await Promise.all([
+  const [invoice, receipts, discount, changes, guardianId, { profile }, t, tp, locale] = await Promise.all([
     getInvoice(invoiceId),
     listInvoiceReceipts(invoiceId),
     getInvoiceDiscount(invoiceId),
     listBillChanges(invoiceId),
-    canChangeBills(),
     getBillGuardian(invoiceId),
     getSession(),
     getTranslations("fees"),
@@ -123,7 +122,7 @@ export default async function PayFeePage({ params }: { params: Promise<{ invoice
           </ListSheet>
         </section>
       ) : null}
-      {mayChange && (profile.role === "owner" || profile.role === "manager") ? (
+      {(profile.role === "owner" || profile.role === "manager") ? (
         <Link href={`/fees/change?bill=${invoice.invoiceId}`} prefetch={false} className="flex min-h-12 items-center justify-self-start text-sm text-primary underline underline-offset-4">
           {t("billChangeLink")}
         </Link>

@@ -1,24 +1,13 @@
 import "server-only";
-import { cache } from "react";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { BILL_CHANGE_COLUMNS, billErrorKey, cancelledBills, MAX_BILLS, type BillChange, type BillChangeRow, type BillErrorKey } from "@/lib/bill-change";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
 
-// Not in the generated types until the bill changes are on the live database; before that nothing here is shown.
-const untyped = async () => (await createClient()) as unknown as SupabaseClient;
-
-/** Whether this database can correct a bill. */
-export const canChangeBills = cache(async (): Promise<boolean> => {
-  const { error } = await (await untyped()).from("sc_bill_changes").select("id").limit(1);
-  return !error;
-});
-
 async function changesOf(invoiceIds: readonly string[]): Promise<BillChangeRow[]> {
-  if (invoiceIds.length === 0 || !(await canChangeBills())) return [];
-  const db = await untyped();
-  return readByIds<BillChangeRow>(invoiceIds, (some, a, b) =>
-    db.from("sc_bill_changes").select(BILL_CHANGE_COLUMNS).in("invoice_id", some).order("created_at", { ascending: false }).order("id").range(a, b) as unknown as PromiseLike<{ data: BillChangeRow[] | null; error: { message: string } | null }>,
+  if (invoiceIds.length === 0) return [];
+  const db = await createClient();
+  return readByIds(invoiceIds, (some, a, b) =>
+    db.from("sc_bill_changes").select(BILL_CHANGE_COLUMNS).in("invoice_id", some).order("created_at", { ascending: false }).order("id").range(a, b),
   );
 }
 
@@ -46,17 +35,17 @@ const toBill = (r: Row): BillDTO => ({
 });
 
 export async function getBill(id: string): Promise<BillDTO | null> {
-  const { data, error } = await (await untyped()).from("sc_fee_invoices").select(COLUMNS).eq("id", id).maybeSingle();
+  const { data, error } = await (await createClient()).from("sc_fee_invoices").select(COLUMNS).eq("id", id).maybeSingle();
   if (error) throw new Error("Could not load the bill");
-  return data ? toBill(data as unknown as Row) : null;
+  return data ? toBill(data) : null;
 }
 
 /** The bills of one student with something still to pay, the oldest period first. */
 export async function listOpenBills(studentId: string): Promise<BillDTO[]> {
-  const db = await untyped();
-  const { rows } = await readPages<Row>(
+  const db = await createClient();
+  const { rows } = await readPages(
     (a, b) =>
-      db.from("sc_fee_invoices").select(COLUMNS).eq("sc_enrollments.student_id", studentId).in("status", ["unpaid", "partial"]).order("period_key").order("id").range(a, b) as unknown as PromiseLike<{ data: Row[] | null; error: { message: string } | null }>,
+      db.from("sc_fee_invoices").select(COLUMNS).eq("sc_enrollments.student_id", studentId).in("status", ["unpaid", "partial"]).order("period_key").order("id").range(a, b),
     MAX_BILLS,
   );
   return rows.map(toBill);
@@ -64,9 +53,9 @@ export async function listOpenBills(studentId: string): Promise<BillDTO[]> {
 
 /** Every bill of one fee for one period, without the cancelled ones: a new price leaves those alone. */
 export async function listPlanBills(planId: string, periodKey: string): Promise<{ bills: BillDTO[]; capped: boolean }> {
-  const db = await untyped();
-  const { rows, capped } = await readPages<Row>(
-    (a, b) => db.from("sc_fee_invoices").select(COLUMNS).eq("fee_plan_id", planId).eq("period_key", periodKey).order("id").range(a, b) as unknown as PromiseLike<{ data: Row[] | null; error: { message: string } | null }>,
+  const db = await createClient();
+  const { rows, capped } = await readPages(
+    (a, b) => db.from("sc_fee_invoices").select(COLUMNS).eq("fee_plan_id", planId).eq("period_key", periodKey).order("id").range(a, b),
     MAX_BILLS,
   );
   const gone = await listCancelledBills(rows.map((r) => r.id));
@@ -75,9 +64,9 @@ export async function listPlanBills(planId: string, periodKey: string): Promise<
 
 /** The periods one fee has been billed for, newest first, with how many bills each has. */
 export async function listPlanPeriods(planId: string): Promise<{ periodKey: string; bills: number }[]> {
-  const db = await untyped();
-  const { rows } = await readPages<{ period_key: string }>(
-    (a, b) => db.from("sc_fee_invoices").select("id, period_key").eq("fee_plan_id", planId).order("id").range(a, b) as unknown as PromiseLike<{ data: { period_key: string }[] | null; error: { message: string } | null }>,
+  const db = await createClient();
+  const { rows } = await readPages(
+    (a, b) => db.from("sc_fee_invoices").select("id, period_key").eq("fee_plan_id", planId).order("id").range(a, b),
     50_000,
   );
   const count = new Map<string, number>();
@@ -86,7 +75,7 @@ export async function listPlanPeriods(planId: string): Promise<{ periodKey: stri
 }
 
 export async function changeBills(input: { bills: string[]; change: BillChange; amount: number | null; reason: string }): Promise<{ ok: true; changed: number; kept: number; same: number } | { ok: false; error: BillErrorKey }> {
-  const { data, error } = await (await untyped()).rpc("sc_change_bills", { p_invoices: input.bills, p_change: input.change, p_reason: input.reason, ...(input.amount === null ? {} : { p_amount: input.amount }) });
+  const { data, error } = await (await createClient()).rpc("sc_change_bills", { p_invoices: input.bills, p_change: input.change, p_reason: input.reason, ...(input.amount === null ? {} : { p_amount: input.amount }) });
   if (error) return { ok: false, error: billErrorKey(error.message) };
   const r = (data ?? {}) as { changed?: number; kept?: number; same?: number };
   return { ok: true, changed: r.changed ?? 0, kept: r.kept ?? 0, same: r.same ?? 0 };

@@ -19,7 +19,6 @@ import {
   SOURCES,
   type SourceRunner,
 } from "@/lib/school-reports";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { CANCELLATION_COLUMNS, type CancellationRow } from "@/lib/receipt-cancel";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/client";
@@ -66,7 +65,7 @@ export function FeeReportsView({ lang, today, business }: { lang: Locale; today:
         // A cancelled receipt is taken out again on the day it was cancelled, on a line of its own.
         const cancelled = await paged<CancellationRow, ReportRow>(
           async (from, to) => {
-            const { data, error } = await (supabase as unknown as SupabaseClient)
+            const { data, error } = await supabase
               .from("sc_cancellation_details")
               .select(CANCELLATION_COLUMNS)
               .gte("created_at", range.from)
@@ -90,7 +89,7 @@ export function FeeReportsView({ lang, today, business }: { lang: Locale; today:
         // Discounts are kept on the bill itself, not in the register; only discounted bills are read.
         const off = await paged<{ id: string; discount_amount: number | string }, [string, number]>(
           (from, to) =>
-            (supabase as unknown as SupabaseClient)
+            supabase
               .from("sc_fee_invoices")
               .select("id, discount_amount")
               .in("period_key", keys)

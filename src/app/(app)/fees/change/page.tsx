@@ -7,7 +7,7 @@ import { ListRow, ListSheet } from "@/components/galmee/list-row";
 import type { Locale } from "@/i18n/config";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
-import { canChangeBills, getBill, listOpenBills, listPlanBills, listPlanPeriods, type BillDTO } from "@/server/dal/bill-changes";
+import { getBill, listOpenBills, listPlanBills, listPlanPeriods, type BillDTO } from "@/server/dal/bill-changes";
 import { listFeePlans } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { getStudentForEdit } from "@/server/dal/student-edit";
@@ -16,9 +16,8 @@ import { billScopeSchema } from "@/server/validation";
 /** Correct fee bills already made: one bill, every bill of one fee for a period, or the open bills of one student. */
 export default async function ChangeBillsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const scope = billScopeSchema.parse(await searchParams);
-  const [{ profile }, available, t, locale] = await Promise.all([getSession(), canChangeBills(), getTranslations("fees"), getLocale() as Promise<Locale>]);
+  const [{ profile }, t, locale] = await Promise.all([getSession(), getTranslations("fees"), getLocale() as Promise<Locale>]);
   if (profile.role === "staff") redirect("/fees");
-  if (!available) notFound();
   const when = (key: string) => periodLabel(key, locale, (n) => t("term", { n }));
   const toChoice = (b: BillDTO): BillChoice => ({ id: b.id, label: b.description, period: when(b.periodKey), amount: b.amount, paid: b.paid });
 

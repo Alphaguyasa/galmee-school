@@ -1,5 +1,4 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { guardianChange, samePhone, type Guardian } from "@/lib/guardian-change";
 import { createClient } from "@/lib/supabase/server";
 
@@ -168,8 +167,7 @@ export type StudentDiscountDTO = { id: string; ruleName: string; auto: boolean }
 
 /** Discounts this student has now, by rule name (only rules switched on). Empty when they cannot be read. */
 export async function listStudentDiscounts(studentId: string): Promise<StudentDiscountDTO[]> {
-  // sc_student_discounts is newer than the generated types.
-  const supabase = (await createClient()) as unknown as SupabaseClient;
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from("sc_student_discounts")
     .select("id, source, sc_discount_rules(name, active)")
@@ -178,7 +176,7 @@ export async function listStudentDiscounts(studentId: string): Promise<StudentDi
     .eq("excluded", false)
     .limit(20);
   if (error) return [];
-  return (data as unknown as { id: string; source: string; sc_discount_rules: { name: string; active: boolean } | null }[]).flatMap((d) =>
+  return data.flatMap((d) =>
     d.sc_discount_rules?.active ? [{ id: d.id, ruleName: d.sc_discount_rules.name, auto: d.source === "auto_sibling" }] : [],
   );
 }

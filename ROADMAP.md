@@ -139,7 +139,7 @@
 - [x] An unpaid school is read-only everywhere: attendance and fee payments say why, and what waited offline is kept and sent once it is paid
 - [x] A record that does not exist shows a clear page inside the app, with the navigation still there
 - [x] Cancel a wrong fee payment: the receipt stays with a "cancelled" mark and a reason, the bill is open again, and the day's money and reports are right.
-- [ ] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date (screens built; switches on by itself with its table in the database)
+- [x] Correct fee bills already made (owner and managers): a wrong price for every bill of a fee and period at once with each student's discount worked out again, one bill to another amount, or cancel the open bills of a student who left; nothing already paid is touched and every change keeps its reason, person and date
 
 
 ## M-family: a parent pays at the desk
@@ -148,7 +148,8 @@
 - [x] The month's attendance as an Excel file: one class, or every class on its own sheet
 - [x] The sections of one grade side by side: each subject's average per section, the widest gap first (owner and managers)
 - [x] A note to all parents (meeting, school closed, exams, fees, shorter day, or own words): ready sentences in Amharic, Afaan Oromo and English with the Ethiopian date and time, printed one to eight on a page or shared from the phone
-- [ ] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page (screens built; switches on by itself with its tables in the database)
+- [x] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page
+- [x] A teacher's lessons of today on the home screen: what is on now and what comes next by the phone's clock, with the attendance and the marks of that class one tap away, also without a network
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 

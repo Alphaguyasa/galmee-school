@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Clock, Pencil, TriangleAlert } from "lucide-react";
 import { PrintButton } from "@/components/print-button";
@@ -9,11 +8,10 @@ import { cn } from "@/lib/utils";
 import { listSubjects } from "@/server/dal/marks";
 import { getSession } from "@/server/dal/session";
 import { listClasses } from "@/server/dal/students";
-import { hasTimetable, listLessonTimes, listSlots } from "@/server/dal/timetable";
+import { listLessonTimes, listSlots } from "@/server/dal/timetable";
 
 /** The week of a class, or a teacher's own lessons in all classes (`who=me`). */
 export default async function TimetablePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  if (!(await hasTimetable())) notFound();
   const [sp, { profile, tenant, userId }, classes, slots, times, subjects, t] = await Promise.all([
     searchParams,
     getSession(),

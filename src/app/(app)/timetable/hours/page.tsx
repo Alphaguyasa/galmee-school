@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { LessonHoursForm } from "@/components/lesson-hours-form";
 import { getSession } from "@/server/dal/session";
-import { hasTimetable, listLessonTimes } from "@/server/dal/timetable";
+import { listLessonTimes } from "@/server/dal/timetable";
 
 export default async function LessonHoursPage() {
-  if (!(await hasTimetable())) notFound();
   const [{ profile }, times, t] = await Promise.all([getSession(), listLessonTimes(), getTranslations("timetable")]);
   if (profile.role === "staff") redirect("/timetable");
   return (

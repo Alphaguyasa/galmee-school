@@ -7,24 +7,10 @@ import { getSession, getUserId } from "./session";
  * Staff membership through the shared kit RPCs (staff_create_invite, staff_revoke_invite,
  * staff_set_role, staff_set_active, staff_redeem_invite). The server enforces every rule
  * (who may invite which role, last owner, no self-change); this layer only maps answers.
- * staff_invites and these RPCs are newer than the generated types, so calls go through a
- * narrow local type.
  */
-type RpcResult = { data: unknown; error: { message: string } | null };
-type Db = {
-  rpc(fn: string, args: Record<string, unknown>): PromiseLike<RpcResult>;
-  from(table: "staff_invites"): {
-    select(columns: string): { order(column: string, opts: { ascending: boolean }): { limit(n: number): PromiseLike<RpcResult> } };
-  };
-};
-
-async function db(): Promise<Db> {
-  return (await createClient()) as unknown as Db;
-}
-
 export type StaffOverviewDTO = { members: StaffMember[]; invites: StaffInvite[] };
 
-/** Members of this pharmacy and its invites (invites are readable by owner and manager only). */
+/** Members of this business and its invites (invites are readable by owner and manager only). */
 export async function getStaffOverview(): Promise<StaffOverviewDTO> {
   const session = await getSession();
   const supabase = await createClient();
@@ -35,7 +21,7 @@ export async function getStaffOverview(): Promise<StaffOverviewDTO> {
 
   let invites: StaffInvite[] = [];
   if (session.profile.role === "owner" || session.profile.role === "manager") {
-    const { data } = await (await db())
+    const { data } = await supabase
       .from("staff_invites")
       .select("id, code, role, display_name, phone, expires_at, used_at")
       .order("created_at", { ascending: false })
@@ -53,10 +39,10 @@ export async function createInvite(input: {
   phone?: string;
 }): Promise<StaffActionResult<{ code: string; expires_at: string }>> {
   await getSession();
-  const { data, error } = await (await db()).rpc("staff_create_invite", {
+  const { data, error } = await (await createClient()).rpc("staff_create_invite", {
     p_role: input.role,
-    p_name: input.name || null,
-    p_phone: input.phone || null,
+    p_name: input.name || undefined,
+    p_phone: input.phone || undefined,
   });
   if (error) return { ok: false, code: staffErrorKey(error.message) };
   const row = (Array.isArray(data) ? data[0] : data) as { code?: string; expires_at?: string } | undefined;
@@ -64,19 +50,26 @@ export async function createInvite(input: {
   return { ok: true, data: { code: row.code, expires_at: row.expires_at } };
 }
 
-async function call(fn: string, args: Record<string, unknown>): Promise<StaffActionResult> {
+const done = (error: { message: string } | null): StaffActionResult => (error ? { ok: false, code: staffErrorKey(error.message) } : { ok: true, data: true });
+
+export async function revokeInvite(id: string): Promise<StaffActionResult> {
   await getSession();
-  const { error } = await (await db()).rpc(fn, args);
-  return error ? { ok: false, code: staffErrorKey(error.message) } : { ok: true, data: true };
+  return done((await (await createClient()).rpc("staff_revoke_invite", { p_id: id })).error);
 }
 
-export const revokeInvite = (id: string) => call("staff_revoke_invite", { p_id: id });
-export const setStaffRole = (userId: string, role: StaffRole) => call("staff_set_role", { p_user: userId, p_role: role });
-export const setStaffActive = (userId: string, active: boolean) => call("staff_set_active", { p_user: userId, p_active: active });
+export async function setStaffRole(userId: string, role: StaffRole): Promise<StaffActionResult> {
+  await getSession();
+  return done((await (await createClient()).rpc("staff_set_role", { p_user: userId, p_role: role })).error);
+}
+
+export async function setStaffActive(userId: string, active: boolean): Promise<StaffActionResult> {
+  await getSession();
+  return done((await (await createClient()).rpc("staff_set_active", { p_user: userId, p_active: active })).error);
+}
 
 /** Joining needs a signed-in user without a business yet; it does not use getSession (that sends them to onboarding). */
 export async function redeemInvite(code: string, fullName: string): Promise<RedeemStatus> {
   if (!(await getUserId())) return "not_signed_in";
-  const { data, error } = await (await db()).rpc("staff_redeem_invite", { p_code: code, p_full_name: fullName || null });
+  const { data, error } = await (await createClient()).rpc("staff_redeem_invite", { p_code: code, p_full_name: fullName || undefined });
   return redeemStatus((Array.isArray(data) ? data[0] : data) as { status?: string } | null, error?.message);
 }

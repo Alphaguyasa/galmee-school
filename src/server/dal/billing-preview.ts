@@ -1,5 +1,4 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { billingPreview, type BillingPreview, type PreviewDiscount } from "@/lib/billing-preview";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -9,8 +8,6 @@ const CAP = 50_000;
 /** What creating the bills of this period would do, read with the caller's rights; nothing is written. */
 export async function getBillingPreview(input: { year: number; type: string; key: string }): Promise<BillingPreview> {
   const supabase = await createClient();
-  // sc_student_discounts is newer than the generated types.
-  const loose = supabase as unknown as SupabaseClient;
   const [students, plans, discounts, billed] = await Promise.all([
     readPages(
       (from, to) =>
@@ -24,15 +21,15 @@ export async function getBillingPreview(input: { year: number; type: string; key
       CAP,
     ),
     supabase.from("sc_fee_plans").select("id, grade, amount").eq("active", true).eq("period", input.type),
-    readPages<{ student_id: string; sc_discount_rules: { name: string; pct: number | null; amount: number | null; priority: number; active: boolean } | null }>(
+    readPages(
       (from, to) =>
-        loose
+        supabase
           .from("sc_student_discounts")
           .select("student_id, sc_discount_rules(name, pct, amount, priority, active)")
           .eq("active", true)
           .eq("excluded", false)
           .order("id")
-          .range(from, to) as unknown as PromiseLike<{ data: never[] | null; error: { message: string } | null }>,
+          .range(from, to),
       CAP,
     ),
     readPages(

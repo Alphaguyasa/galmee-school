@@ -1064,7 +1064,12 @@
       "4": "ዓርብ",
       "5": "ቅዳሜ",
       "6": "እሑድ"
-    }
+    },
+    "todayMine": "የዛሬ ክፍለ ጊዜዎቼ",
+    "onNow": "አሁን",
+    "comesNext": "ቀጣይ",
+    "toAttendance": "መገኘት",
+    "toMarks": "ውጤት"
   },
   "parentMessages": {
     "title": "ለወላጆች መልእክት",

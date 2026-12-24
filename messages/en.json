@@ -1064,7 +1064,12 @@
       "4": "Friday",
       "5": "Saturday",
       "6": "Sunday"
-    }
+    },
+    "todayMine": "My lessons today",
+    "onNow": "Now",
+    "comesNext": "Next",
+    "toAttendance": "Attendance",
+    "toMarks": "Marks"
   },
   "parentMessages": {
     "title": "Messages to parents",

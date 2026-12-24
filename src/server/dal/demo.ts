@@ -1,5 +1,4 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { canResetDemo, demoResetOutcome, type DemoResetResult } from "@/lib/demo";
 import { createClient } from "@/lib/supabase/server";
 import { getSession } from "./session";
@@ -11,8 +10,7 @@ import { getSession } from "./session";
 export async function resetDemoSchool(): Promise<DemoResetResult> {
   const session = await getSession();
   if (!canResetDemo(session.tenant.name, session.profile.role)) return "not_allowed";
-  // sc_demo_reset is newer than the generated types.
-  const supabase = (await createClient()) as unknown as SupabaseClient;
+  const supabase = await createClient();
   const { error } = await supabase.rpc("sc_demo_reset");
   return demoResetOutcome(error);
 }

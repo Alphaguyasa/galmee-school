@@ -1,11 +1,7 @@
 import "server-only";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { cancelErrorKey, CANCELLATION_COLUMNS, type CancelErrorKey, type CancellationRow } from "@/lib/receipt-cancel";
 import { readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
-
-// Newer than the generated types; `CancellationRow` says what comes back.
-const untyped = async () => (await createClient()) as unknown as SupabaseClient;
 
 export type CancellationDTO = { receiptId: string; receiptNo: number; amount: number; method: string; reason: string; at: string; fullName: string; classLabel: string; description: string };
 const toDTO = (r: CancellationRow): CancellationDTO => ({
@@ -20,19 +16,19 @@ async function read(page: (a: number, b: number) => Page, cap = 5000): Promise<C
 
 /** Cancellations made in [from, to). */
 export async function listCancellations(from: string, to: string, cap = 5000): Promise<CancellationDTO[]> {
-  const db = await untyped();
+  const db = await createClient();
   return read((a, b) => db.from("sc_cancellation_details").select(CANCELLATION_COLUMNS).gte("created_at", from).lt("created_at", to).order("created_at").order("receipt_id").range(a, b), cap);
 }
 
 /** The cancelled ones among the receipts of these bills. */
 export async function listCancelledOfInvoices(invoiceIds: readonly string[]): Promise<Map<string, CancellationDTO>> {
   if (invoiceIds.length === 0) return new Map();
-  const db = await untyped();
+  const db = await createClient();
   const rows = await read((a, b) => db.from("sc_cancellation_details").select(CANCELLATION_COLUMNS).in("invoice_id", invoiceIds).order("receipt_id").range(a, b));
   return new Map(rows.map((r) => [r.receiptId, r]));
 }
 
 export async function cancelReceipt(receiptId: string, reason: string): Promise<{ ok: true } | { ok: false; error: CancelErrorKey }> {
-  const { error } = await (await untyped()).rpc("sc_cancel_receipt", { p_receipt: receiptId, p_reason: reason });
+  const { error } = await (await createClient()).rpc("sc_cancel_receipt", { p_receipt: receiptId, p_reason: reason });
   return error ? { ok: false, error: cancelErrorKey(error.message) } : { ok: true };
 }

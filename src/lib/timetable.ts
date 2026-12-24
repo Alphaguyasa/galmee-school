@@ -68,3 +68,29 @@ export function localClock(time: string): string {
   const [h, m] = time.split(":").map(Number);
   return `${(h + 6) % 12 || 12}:${String(m).padStart(2, "0")}`;
 }
+
+export type TodayLesson = { period: number; slot: Slot; starts: string | null; ends: string | null; state: "past" | "now" | "next" | "later" };
+
+/**
+ * One person's lessons of a day in order, with the one going on now and the one that comes next. `clock` is 'HH:MM'.
+ * Without the hours of the lessons nothing can be called past or next.
+ */
+export function lessonsOfDay(own: readonly Slot[], times: readonly LessonTime[], weekday: number, clock: string): TodayLesson[] {
+  const hours = new Map(times.map((t) => [t.period, t]));
+  return own
+    .filter((s) => s.weekday === weekday)
+    .sort((a, b) => a.period - b.period || a.classId.localeCompare(b.classId))
+    .map((slot) => {
+      const h = hours.get(slot.period);
+      const state = !h ? "later" : clock >= h.ends ? "past" : clock >= h.starts ? "now" : "next";
+      return { period: slot.period, slot, starts: h?.starts ?? null, ends: h?.ends ?? null, state } as TodayLesson;
+    })
+    // Only the first one still to come is "next"; two classes taught together both are.
+    .map((l, _, all) => (l.state === "next" && l.period !== all.find((x) => x.state === "next")?.period ? { ...l, state: "later" as const } : l));
+}
+
+/** Weekday (Monday 0) and 'HH:MM' in Addis Ababa. */
+export function addisClock(now: Date): { weekday: number; clock: string } {
+  const at = new Date(now.getTime() + 3 * 3_600_000);
+  return { weekday: (at.getUTCDay() + 6) % 7, clock: at.toISOString().slice(11, 16) };
+}

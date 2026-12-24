@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { busyIn, clashes, evenHours, localClock, periodsOf, weekdaysOf, type Slot } from "./timetable";
+import { addisClock, lessonsOfDay, busyIn, clashes, evenHours, localClock, periodsOf, weekdaysOf, type Slot } from "./timetable";
 
 const slot = (classId: string, weekday: number, period: number, teacherName: string | null, teacherId: string | null = null): Slot => ({ classId, weekday, period, subjectId: "m", teacherId, teacherName });
 
@@ -27,5 +27,24 @@ describe("the timetable of the school", () => {
   });
   it("says the hour as people do", () => {
     expect(["08:00", "12:30", "18:05", "06:00"].map(localClock)).toEqual(["2:00", "6:30", "12:05", "12:00"]);
+  });
+});
+
+describe("the lessons of a day", () => {
+  const mine = (weekday: number, period: number, classId = "c1"): Slot => ({ classId, weekday, period, subjectId: "s", teacherId: "me", teacherName: null });
+  const hours = [{ period: 1, starts: "08:00", ends: "08:40" }, { period: 2, starts: "08:40", ends: "09:20" }, { period: 4, starts: "10:20", ends: "11:00" }];
+  const states = (clock: string) => lessonsOfDay([mine(0, 4), mine(0, 1), mine(1, 1), mine(0, 2), mine(0, 4, "c2")], hours, 0, clock).map((l) => `${l.period}${l.slot.classId}:${l.state}`);
+  it("says what is on and what comes next, two classes at once included", () => {
+    expect(states("07:00")).toEqual(["1c1:next", "2c1:later", "4c1:later", "4c2:later"]);
+    expect(states("08:39")).toEqual(["1c1:now", "2c1:next", "4c1:later", "4c2:later"]);
+    expect(states("08:40")).toEqual(["1c1:past", "2c1:now", "4c1:next", "4c2:next"]);
+    expect(states("11:00")).toEqual(["1c1:past", "2c1:past", "4c1:past", "4c2:past"]);
+  });
+  it("calls nothing past or next without hours", () => {
+    expect(lessonsOfDay([mine(0, 1)], [], 0, "12:00")[0]).toMatchObject({ state: "later", starts: null });
+  });
+  it("reads the clock of Addis Ababa", () => {
+    expect(addisClock(new Date("2026-12-24T21:30:00Z"))).toEqual({ weekday: 4, clock: "00:30" });
+    expect(addisClock(new Date("2026-12-21T05:05:00Z"))).toEqual({ weekday: 0, clock: "08:05" });
   });
 });

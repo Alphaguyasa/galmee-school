@@ -1064,7 +1064,12 @@
       "4": "Jimaata",
       "5": "Sanbata",
       "6": "Dilbata"
-    }
+    },
+    "todayMine": "Wayitii kiyya har'aa",
+    "onNow": "Amma",
+    "comesNext": "Itti aanu",
+    "toAttendance": "Argamuu",
+    "toMarks": "Qabxii"
   },
   "parentMessages": {
     "title": "Ergaa maatiif",

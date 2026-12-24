@@ -13,23 +13,30 @@ import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
 import { attendanceToday, listClasses, registerCounts } from "@/server/dal/students";
-import { hasTimetable } from "@/server/dal/timetable";
+import { listLessonTimes, listSlots } from "@/server/dal/timetable";
+import { listSubjects } from "@/server/dal/marks";
+import { MyLessonsToday } from "@/components/my-lessons-today";
 import { cn } from "@/lib/utils";
 import { ThemeSetting } from "@/components/galmee/theme-setting";
 
+const minuteNow = () => Math.floor(Date.now() / 60_000);
+
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const year = currentSchoolYear();
-  const [{ profile, tenant }, counts, unpaidRows, timetable, t, tTime, tCommon, tExport, locale] = await Promise.all([
+  const [{ profile, tenant, userId }, counts, unpaidRows, slots, t, tTime, tCommon, tExport, locale] = await Promise.all([
     getSession(),
     registerCounts(year),
     listUnpaidByClass(year),
-    hasTimetable(),
+    listSlots(),
     getTranslations("home"),
     getTranslations("timetable"),
     getTranslations("common"),
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
+  // A teacher's own lessons; hours and names are read only when there are any.
+  const own = slots.filter((s) => s.teacherId === userId);
+  const [times, subjects, ownClasses] = own.length > 0 ? await Promise.all([listLessonTimes(), listSubjects(), listClasses()]) : [[], [], []];
   const demo = canResetDemo(tenant.name, profile.role);
   const tDemo = demo ? await getTranslations("demo") : null;
   const demoDone = demo && (await searchParams).demo === "reset";
@@ -69,6 +76,15 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </span>
         </p>
       </div>
+      {own.length > 0 ? (
+        <MyLessonsToday
+          own={own}
+          times={times}
+          classNames={Object.fromEntries(ownClasses.map((c) => [c.id, `${c.grade} ${c.section}`]))}
+          subjectNames={Object.fromEntries(subjects.map((s) => [s.id, s.name]))}
+          madeAt={minuteNow()}
+        />
+      ) : null}
       <ul className="border-t">
         {rows.map((row) => (
           <li key={row.label} className="border-b">
@@ -127,13 +143,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           ) : null}
         </section>
       ) : null}
-      {timetable ? (
-        <Link href="/timetable" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
-          <CalendarClock className="size-5 text-muted-foreground" aria-hidden />
-          <span className="flex-1">{tTime("link")}</span>
-          <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
-        </Link>
-      ) : null}
+      <Link href="/timetable" className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+        <CalendarClock className="size-5 text-muted-foreground" aria-hidden />
+        <span className="flex-1">{tTime("link")}</span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
       {profile.role === "owner" || profile.role === "manager" ? (
         <Link
           href="/staff"
