@@ -150,6 +150,8 @@
 - [x] A note to all parents (meeting, school closed, exams, fees, shorter day, or own words): ready sentences in Amharic, Afaan Oromo and English with the Ethiopian date and time, printed one to eight on a page or shared from the phone
 - [x] The weekly timetable: subject and teacher for each lesson of a class, a day copied to another, the hours of the lessons in Ethiopian time, a warning when one teacher is in two classes at once, "my lessons" for teachers, printed on one page
 - [x] A teacher's lessons of today on the home screen: what is on now and what comes next by the phone's clock, with the attendance and the marks of that class one tap away, also without a network
+- [x] A teacher is away: the lessons without a teacher that day, a proposal of who takes each (the same subject first, then the fewest lessons, nobody in two classes), to change by hand, send to the teachers or print (owner and managers)
+- [x] The full export also has discounts, corrected and cancelled fees, the timetable and the money out of the drawer
 
 ## M-offline: a phone that opens anywhere, and a phone that is shared
 
