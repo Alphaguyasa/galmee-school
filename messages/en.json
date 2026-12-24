@@ -1203,5 +1203,20 @@
     "class": "Class",
     "signature": "Signature",
     "ofSeats": "{taken} of {seats} seats"
+  },
+  "certificates": {
+    "title": "Certificates of honour",
+    "back": "Back to marks",
+    "howFar": "For",
+    "upTo": "{n, plural, one {1st place} other {1st to #th place}}",
+    "language": "Language of the paper",
+    "notFinal": "{count, plural, one {# mark is} other {# marks are}} not entered yet, so the places can still change.",
+    "none": "No marks for this term yet.",
+    "print": "{count, plural, one {Print # certificate} other {Print # certificates}}",
+    "heading": "Certificate of Honour",
+    "given": "This certificate is given to",
+    "body": "for place {rank} of {size} students in class {class}, term {term} of the school year {year} E.C., with an average of {average}.",
+    "teacher": "Class teacher",
+    "director": "Director, signature and stamp"
   }
 }

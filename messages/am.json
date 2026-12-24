@@ -1203,5 +1203,20 @@
     "class": "ክፍል",
     "signature": "ፊርማ",
     "ofSeats": "ከ{seats} መቀመጫ {taken}"
+  },
+  "certificates": {
+    "title": "የምስጋና የምስክር ወረቀት",
+    "back": "ወደ ውጤት ተመለስ",
+    "howFar": "ለ",
+    "upTo": "{n, plural, one {1ኛ} other {ከ1ኛ እስከ #ኛ}}",
+    "language": "የወረቀቱ ቋንቋ",
+    "notFinal": "{count} ውጤቶች ገና አልገቡም፤ ስለዚህ ደረጃው ሊቀየር ይችላል።",
+    "none": "ለዚህ ወሰነ ትምህርት ገና ውጤት የለም።",
+    "print": "{count} የምስክር ወረቀት አትም",
+    "heading": "የምስጋና የምስክር ወረቀት",
+    "given": "ይህ የምስክር ወረቀት የተሰጠው ለ",
+    "body": "በ{year} ዓ.ም. የትምህርት ዘመን በወሰነ ትምህርት {term} ከ{class} ክፍል {size} ተማሪዎች {rank}ኛ በመውጣት፣ በአማካይ {average} ውጤት።",
+    "teacher": "የክፍል ኃላፊ መምህር",
+    "director": "ርዕሰ መምህር፣ ፊርማ እና ማህተም"
   }
 }

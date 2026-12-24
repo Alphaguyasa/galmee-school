@@ -1203,5 +1203,20 @@
     "class": "Kutaa",
     "signature": "Mallattoo",
     "ofSeats": "Teessuma {seats} keessaa {taken}"
+  },
+  "certificates": {
+    "title": "Waraqaa ragaa ulfinaa",
+    "back": "Gara qabxiitti deebi'i",
+    "howFar": "Kan",
+    "upTo": "{n, plural, one {1ffaa} other {1ffaa hanga #ffaa}}",
+    "language": "Afaan waraqichaa",
+    "notFinal": "Qabxiin {count} hanga ammaatti hin galle; kanaaf sadarkaan jijjiiramuu danda'a.",
+    "none": "Semisteera kanaaf hanga ammaatti qabxiin hin jiru.",
+    "print": "Waraqaa ragaa {count} maxxansi",
+    "heading": "Waraqaa Ragaa Ulfinaa",
+    "given": "Waraqaan ragaa kun kan kennameef",
+    "body": "bara barnootaa A.L.I. {year} semisteera {term} kutaa {class} barattoota {size} keessaa sadarkaa {rank}ffaa argachuun, giddugaleessa {average}.",
+    "teacher": "Barsiisaa kutaa",
+    "director": "Hogganaa, mallattoo fi chaappaa"
   }
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, ClipboardList, Columns3 } from "lucide-react";
+import { ArrowLeft, Award, ClipboardList, Columns3 } from "lucide-react";
 import { EmptyState } from "@/components/galmee/empty-state";
 import { PrintButton } from "@/components/print-button";
 import { ListRow, ListSheet } from "@/components/galmee/list-row";
@@ -14,7 +14,7 @@ const URGENT_BELOW = 50;
 
 /** The class results screen body: term chips, class average, one row per subject (weakest first). */
 export async function ClassResultsView({ classId, classLabel, term, r, compare = false }: { /** The grade has other sections to compare with. */ compare?: boolean; classId: string; classLabel: string; term: number; r: ClassResults }) {
-  const [t, tm] = await Promise.all([getTranslations("classResults"), getTranslations("marks")]);
+  const [t, tm, tc] = await Promise.all([getTranslations("classResults"), getTranslations("marks"), getTranslations("certificates")]);
   const num = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const tone = (pct: number | null) =>
     pct == null ? "text-muted-foreground" : pct < URGENT_BELOW ? "text-urgent" : pct < WARN_BELOW ? "text-warn" : "text-money-in";
@@ -64,6 +64,10 @@ export async function ClassResultsView({ classId, classLabel, term, r, compare =
                 {t("compare")}
               </Link>
             ) : null}
+            <Link href={`/marks/certificates?class=${classId}&term=${term}`} prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+              <Award className="size-5 shrink-0" aria-hidden />
+              {tc("title")}
+            </Link>
           </div>
           <ListSheet>
             {r.subjects.map((s) => (

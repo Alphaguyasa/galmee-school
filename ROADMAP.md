@@ -176,6 +176,7 @@
 - [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)
 - [x] Year report card: every term side by side with the year's average and rank and the days absent and late, one page per student, with room for conduct, the decision and three signatures
 - [x] Marks still to enter: for every class of the school the subjects not finished this term, with the teacher's name, least finished first (owner and managers)
+- [x] Certificates of honour for the first places of a class in a term, in the three languages, one on a sheet; it says when marks are still missing and the places can change (owner and managers)
 - [x] Exam seats: the classes that write are mixed over the rooms so that neighbours have different papers, every room gets its share, and each room has its page for the door with names, seats and room to sign (owner and managers)
 
 ## M-drawer: the cash of the day

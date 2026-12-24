@@ -249,3 +249,23 @@
     page: galmee-report;
   }
 }
+
+/* Certificates of honour: one on an A4 sheet, sideways, with its frame. */
+@page honour {
+  size: A4 landscape;
+  margin: 12mm;
+}
+@media print {
+  .honour-sheet {
+    page: honour;
+    height: 184mm;
+    break-after: page;
+    break-inside: avoid;
+    border-radius: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .honour-sheet:last-child {
+    break-after: auto;
+  }
+}
