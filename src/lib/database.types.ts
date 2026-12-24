@@ -17,6 +17,156 @@ export type Database = {
   }
   public: {
     Tables: {
+      cash_moves: {
+        Row: {
+          amount: number
+          business_date: string
+          category: string | null
+          client_ref: string | null
+          created_at: string
+          created_by: string
+          created_by_name: string | null
+          id: string
+          kind: string
+          method: Database["public"]["Enums"]["pay_method"]
+          note: string | null
+          tenant_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_date: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          business_date?: string
+          category?: string | null
+          client_ref?: string | null
+          created_at?: string
+          created_by?: string
+          created_by_name?: string | null
+          id?: string
+          kind?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          note?: string | null
+          tenant_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "cash_moves_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sc_receipt_cancellations: {
+        Row: {
+          amount: number
+          cancelled_by: string
+          created_at: string
+          id: string
+          invoice_id: string
+          method: Database["public"]["Enums"]["pay_method"]
+          reason: string
+          receipt_id: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          cancelled_by?: string
+          created_at?: string
+          id?: string
+          invoice_id: string
+          method: Database["public"]["Enums"]["pay_method"]
+          reason: string
+          receipt_id: string
+          tenant_id?: string
+        }
+        Update: {
+          amount?: number
+          cancelled_by?: string
+          created_at?: string
+          id?: string
+          invoice_id?: string
+          method?: Database["public"]["Enums"]["pay_method"]
+          reason?: string
+          receipt_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sc_receipt_cancellations_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: true
+            referencedRelation: "sc_fee_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sc_receipt_cancellations_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: true
+            referencedRelation: "sc_receipt_details"
+            referencedColumns: ["receipt_id"]
+          },
+          {
+            foreignKeyName: "sc_receipt_cancellations_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "sc_owner_summary"
+            referencedColumns: ["tenant_id"]
+          },
+          {
+            foreignKeyName: "sc_receipt_cancellations_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sc_receipt_cancellations_tenant_id_invoice_id_fkey"
+            columns: ["tenant_id", "invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sc_fee_invoices"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "sc_receipt_cancellations_tenant_id_invoice_id_fkey"
+            columns: ["tenant_id", "invoice_id"]
+            isOneToOne: false
+            referencedRelation: "sc_invoice_register"
+            referencedColumns: ["tenant_id", "invoice_id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: string
@@ -4157,6 +4307,22 @@ export type Database = {
       }
     }
     Functions: {
+      cash_move_record: {
+        Args: {
+          p_amount: number
+          p_category?: string
+          p_client_ref?: string
+          p_day?: string
+          p_kind: string
+          p_method?: Database["public"]["Enums"]["pay_method"]
+          p_note?: string
+        }
+        Returns: string
+      }
+      cash_move_void: {
+        Args: { p_move: string; p_reason: string }
+        Returns: undefined
+      }
       adjust_stock: {
         Args: { p_batch: string; p_new_qty: number; p_reason: string }
         Returns: undefined

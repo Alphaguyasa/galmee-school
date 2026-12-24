@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BadgePercent, Banknote, ChartColumn, History, ListChecks, MessageSquareText, ReceiptText, TrendingUp } from "lucide-react";
+import { BadgePercent, Banknote, ChartColumn, History, ListChecks, MessageSquareText, ReceiptText, TrendingUp, Wallet } from "lucide-react";
 import { GenerateInvoicesForm } from "@/components/fee-forms";
 import { FeeStatusMark } from "@/components/fee-status";
 import { EmptyState } from "@/components/galmee/empty-state";
@@ -9,6 +9,7 @@ import { MoneySummaryCard } from "@/components/galmee/money-summary-card";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { currentPeriodKey, periodLabel, periodOptions } from "@/lib/fee-period";
+import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr, sumMoney } from "@/lib/money";
 import { currentSchoolYear } from "@/lib/school-year";
 import { cn } from "@/lib/utils";
@@ -72,6 +73,11 @@ export default async function FeesPage({
           </div>
         ) : null}
       </div>
+
+      <Link href="/fees/cash" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 justify-self-start whitespace-normal")}>
+        <Wallet aria-hidden />
+        {canManage ? cashDayStrings(locale).link : cashDayStrings(locale).linkMine}
+      </Link>
 
       {query.generated !== undefined ? (
         <p role="status" className="rounded-md bg-accent p-3 text-sm">

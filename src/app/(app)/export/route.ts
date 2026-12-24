@@ -1,7 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { parseGregorian } from "@/lib/ethiopian-date";
+import { cashMoveSheet } from "@/lib/galmee/cash-moves";
 import { schoolExportSheets } from "@/lib/school-export";
+import { addisToday } from "@/lib/school-year";
 import { buildXlsx } from "@/lib/xlsx";
+import { listCashMoves } from "@/server/dal/cash-moves";
 import { EXPORT_ROW_CAP, exportSchoolData } from "@/server/dal/export";
 
 /** Every record of this school as one Excel workbook. Owner only (checked in the DAL). */
@@ -15,7 +18,8 @@ export async function GET() {
   }
 
   const now = new Date();
-  const file = buildXlsx(schoolExportSheets(result.data, (key, values) => t(key, values), now.toISOString(), EXPORT_ROW_CAP));
+  const sheets = schoolExportSheets(result.data, (key, values) => t(key, values), now.toISOString(), EXPORT_ROW_CAP);
+  const file = buildXlsx([...sheets, cashMoveSheet(await listCashMoves("2020-01-01", addisToday()), await getLocale())]);
   const { year, month, day } = parseGregorian(now);
   const stamp = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 

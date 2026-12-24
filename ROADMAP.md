@@ -172,3 +172,8 @@
 - [x] Class roster: every student with every subject, total, average and rank, one term or the whole year; a missing mark is shown, printed sideways with room for signatures, or as an Excel file (one class with a sheet per term, or every class)
 - [x] Year report card: every term side by side with the year's average and rank and the days absent and late, one page per student, with room for conduct, the decision and three signatures
 - [x] Marks still to enter: for every class of the school the subjects not finished this term, with the teacher's name, least finished first (owner and managers)
+
+## M-drawer: the cash of the day
+
+- [x] Fees taken in on one day by way of paying and by person, less receipts cancelled that day, with the cash that should be in the drawer; staff see what they took in themselves; on paper with two signatures
+- [x] Expenses, what the owner took, what went to the bank and change put in are written down when they happen, taken off that figure and struck out with a reason when wrong; expenses of the month by kind for owner and manager; in the Excel export
