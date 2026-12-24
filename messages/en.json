@@ -1179,5 +1179,28 @@
     "left": "{name}: {entered} of {students}",
     "empty": "Add classes, students and subjects first.",
     "noSubjects": "Classes without subjects"
+  },
+  "examSeats": {
+    "title": "Exam seats",
+    "back": "Back to marks",
+    "intro": "The classes that write are mixed, so that the next seat has another paper. One page for the door of each room.",
+    "noClasses": "Add a class first.",
+    "about": "Exam",
+    "aboutHint": "For example: Mathematics, Tir 12, 2:30",
+    "who": "Classes that write",
+    "rooms": "Rooms with their seats",
+    "roomsHint": "One room on each line, the number of seats at the end.",
+    "roomsExample": "Room 1  30\nLibrary  40",
+    "make": "Give out the seats",
+    "chooseClass": "Tick at least one class.",
+    "badRooms": "These lines have no number of seats: {lines}",
+    "noSeat": "{count, plural, one {# student has no seat. Add a room.} other {# students have no seat. Add a room.}}",
+    "sameNext": "{count, plural, one {# time two of one class sit side by side. Another class helps.} other {# times two of one class sit side by side. Another class helps.}}",
+    "print": "Print one page a room",
+    "seated": "{count} students in {rooms} rooms",
+    "seat": "Seat",
+    "name": "Name",
+    "class": "Class",
+    "signature": "Signature"
   }
 }

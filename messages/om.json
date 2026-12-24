@@ -1179,5 +1179,28 @@
     "left": "{name}: {students} keessaa {entered}",
     "empty": "Jalqaba kutaalee, barattootaa fi gosoota barnootaa dabali.",
     "noSubjects": "Kutaalee gosa barnootaa hin qabne"
+  },
+  "examSeats": {
+    "title": "Teessuma qormaataa",
+    "back": "Gara qabxiitti deebi'i",
+    "intro": "Kutaaleen qoramanitu walitti makama; kanaaf kan cinaa taa'u waraqaa biraa qaba. Balbala daree hundaaf fuula tokko.",
+    "noClasses": "Dura kutaa dabalaa.",
+    "about": "Qormaata",
+    "aboutHint": "Fakkeenyaaf: Herrega, Amajjii 12, 2:30",
+    "who": "Kutaalee qoramanu",
+    "rooms": "Dareewwan teessuma isaanii waliin",
+    "roomsHint": "Sarara tokko irratti daree tokko, dhuma irratti baay'ina teessumaa.",
+    "roomsExample": "Daree 1  30\nMana kitaabaa  40",
+    "make": "Teessuma qoodi",
+    "chooseClass": "Yoo xiqqaate kutaa tokko filadhaa.",
+    "badRooms": "Sararoonni kun baay'ina teessumaa hin qaban: {lines}",
+    "noSeat": "Barattoonni {count} teessuma hin qaban. Daree dabalaa.",
+    "sameNext": "Yeroo {count} barattoonni kutaa tokkoo lama cinaa wal taa'u. Kutaa biraa dabaluun ni gargaara.",
+    "print": "Daree tokkoof fuula tokko maxxansi",
+    "seated": "Barattoota {count} dareewwan {rooms} keessatti",
+    "seat": "Teessuma",
+    "name": "Maqaa",
+    "class": "Kutaa",
+    "signature": "Mallattoo"
   }
 }
