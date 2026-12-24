@@ -258,7 +258,8 @@
 @media print {
   .honour-sheet {
     page: honour;
-    height: 184mm;
+    height: 172mm;
+    max-width: none;
     break-after: page;
     break-inside: avoid;
     border-radius: 0;

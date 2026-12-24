@@ -54,7 +54,7 @@ export default async function CertificatesPage({ searchParams }: { searchParams:
   );
 
   return (
-    <div className="grid max-w-3xl grid-cols-1 gap-4">
+    <div className="grid max-w-3xl grid-cols-1 gap-4 print:block print:max-w-none">
       <Link href={`/marks?class=${selected.id}&term=${term}`} className="flex h-12 items-center gap-2 justify-self-start text-sm text-primary print:hidden">
         <ArrowLeft className="size-4" aria-hidden />
         {t("back")}
