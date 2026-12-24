@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Clock, Pencil, TriangleAlert } from "lucide-react";
+import { Clock, Pencil, TriangleAlert, UserX } from "lucide-react";
 import { PrintButton } from "@/components/print-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cellKey, clashes, localClock, periodsOf, weekdaysOf } from "@/lib/timetable";
@@ -70,6 +70,12 @@ export default async function TimetablePage({ searchParams }: { searchParams: Pr
               <Link href="/timetable/hours" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
                 <Clock className="size-5 shrink-0" aria-hidden />
                 {t("hours")}
+              </Link>
+            ) : null}
+            {office && slots.length > 0 ? (
+              <Link href="/timetable/cover" prefetch={false} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-auto min-h-12 whitespace-normal")}>
+                <UserX className="size-5 shrink-0" aria-hidden />
+                {t("coverTitle")}
               </Link>
             ) : null}
             {shown.length > 0 ? <PrintButton label={t("print")} /> : null}

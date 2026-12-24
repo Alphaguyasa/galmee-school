@@ -1096,7 +1096,21 @@
     "onNow": "Now",
     "comesNext": "Next",
     "toAttendance": "Attendance",
-    "toMarks": "Marks"
+    "toMarks": "Marks",
+    "coverTitle": "A teacher is away",
+    "coverIntro": "Tick who does not come. The lessons without a teacher are listed with who is free then.",
+    "coverNoTeachers": "There are no teachers on the timetable yet.",
+    "coverWho": "Who is away",
+    "coverShow": "Show the lessons",
+    "coverNothing": "They have no lessons on {day}.",
+    "coverHeading": "Lessons to take over on {day}",
+    "coverFor": "instead of {name}",
+    "coverChoose": "Who takes lesson {n} in {name}",
+    "coverNobody": "Nobody yet",
+    "coverNoneFree": "Nobody is free in this lesson.",
+    "coverTwice": "Two classes at the same time.",
+    "coverShare": "Send to the teachers",
+    "coverKept": "Only for sharing and printing: the timetable itself does not change."
   },
   "parentMessages": {
     "title": "Messages to parents",

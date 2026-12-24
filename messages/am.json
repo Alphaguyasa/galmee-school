@@ -1096,7 +1096,21 @@
     "onNow": "አሁን",
     "comesNext": "ቀጣይ",
     "toAttendance": "መገኘት",
-    "toMarks": "ውጤት"
+    "toMarks": "ውጤት",
+    "coverTitle": "መምህር ሲቀር",
+    "coverIntro": "የማይመጣውን ይምረጡ። መምህር የሌላቸው ክፍለ ጊዜዎች በዚያ ሰዓት ነፃ ከሆኑት ጋር ይዘረዘራሉ።",
+    "coverNoTeachers": "በፕሮግራሙ ላይ ገና መምህራን የሉም።",
+    "coverWho": "የማይመጣው",
+    "coverShow": "ክፍለ ጊዜዎቹን አሳይ",
+    "coverNothing": "{day} ክፍለ ጊዜ የላቸውም።",
+    "coverHeading": "{day} የሚተኩ ክፍለ ጊዜዎች",
+    "coverFor": "በ{name} ምትክ",
+    "coverChoose": "በ{name} ክፍለ ጊዜ {n}ን የሚይዘው",
+    "coverNobody": "ገና የለም",
+    "coverNoneFree": "በዚህ ክፍለ ጊዜ ነፃ የሆነ የለም።",
+    "coverTwice": "በአንድ ሰዓት ሁለት ክፍል።",
+    "coverShare": "ለመምህራን ላክ",
+    "coverKept": "ለመላክና ለማተም ብቻ ነው፤ ፕሮግራሙ ራሱ አይቀየርም።"
   },
   "parentMessages": {
     "title": "ለወላጆች መልእክት",

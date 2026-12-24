@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addisClock, lessonsOfDay, busyIn, clashes, evenHours, localClock, periodsOf, weekdaysOf, type Slot } from "./timetable";
+import { addisClock, coverPlan, lessonsOfDay, teachersOf, busyIn, clashes, evenHours, localClock, periodsOf, weekdaysOf, type Slot } from "./timetable";
 
 const slot = (classId: string, weekday: number, period: number, teacherName: string | null, teacherId: string | null = null): Slot => ({ classId, weekday, period, subjectId: "m", teacherId, teacherName });
 
@@ -46,5 +46,23 @@ describe("the lessons of a day", () => {
   it("reads the clock of Addis Ababa", () => {
     expect(addisClock(new Date("2026-12-24T21:30:00Z"))).toEqual({ weekday: 4, clock: "00:30" });
     expect(addisClock(new Date("2026-12-21T05:05:00Z"))).toEqual({ weekday: 0, clock: "08:05" });
+  });
+});
+
+describe("cover for a teacher who is away", () => {
+  const s = (classId: string, period: number, teacherName: string | null, subjectId = "m", weekday = 0): Slot => ({ classId, weekday, period, subjectId, teacherId: null, teacherName });
+  // Monday: Abel is away. Bona teaches maths too, Chala has nothing on Monday, Desta is busy all morning.
+  const week = [s("5A", 1, "Abel"), s("5B", 2, "Abel"), s("5B", 1, "Desta", "e"), s("5A", 2, "desta ", "e"), s("6A", 2, "Bona"), s("6A", 3, "Bona"), s("6A", 1, "Chala", "e", 1), s("5A", 3, null)];
+  it("lists every teacher once", () => {
+    expect(teachersOf(week).map((x) => x.name)).toEqual(["Abel", "Bona", "Chala", "Desta"]);
+  });
+  it("proposes the one who teaches the subject, then the one with the fewest lessons", () => {
+    const plan = coverPlan(week, 0, new Set(["abel"]));
+    expect(plan.map((l) => [l.classId, l.period, l.choice])).toEqual([["5A", 1, "bona"], ["5B", 2, "chala"]]);
+    expect(plan[1].free.map((x) => x.name)).toEqual(["Chala"]);
+  });
+  it("gives nobody two classes at once and says when nobody is free", () => {
+    const plan = coverPlan([s("5A", 1, "Abel"), s("5B", 1, "Eden"), s("5C", 2, "Bona")], 0, new Set(["abel", "eden"]));
+    expect(plan.map((l) => l.choice)).toEqual(["bona", null]);
   });
 });

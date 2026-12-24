@@ -94,3 +94,47 @@ export function addisClock(now: Date): { weekday: number; clock: string } {
   const at = new Date(now.getTime() + 3 * 3_600_000);
   return { weekday: (at.getUTCDay() + 6) % 7, clock: at.toISOString().slice(11, 16) };
 }
+
+export type Teacher = { key: string; name: string };
+export type CoverLesson = { period: number; classId: string; subjectId: string; awayKey: string; /** Who is free then, the best choice first. */ free: Teacher[]; /** Proposed; null when nobody is free. */ choice: string | null };
+
+/** Everybody who has a lesson in the week, by name. */
+export function teachersOf(slots: readonly Slot[]): Teacher[] {
+  const out = new Map<string, string>();
+  for (const s of slots) {
+    const key = teacherKey(s);
+    if (key && !out.has(key)) out.set(key, s.teacherName?.trim() || key);
+  }
+  return [...out].map(([key, name]) => ({ key, name })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Who can take the lessons of the teachers who are away on one day. Free then means no lesson of their own; first come those
+ * who teach the same subject, then those with the fewest lessons that day, and nobody is given two classes at once.
+ */
+export function coverPlan(slots: readonly Slot[], weekday: number, away: ReadonlySet<string>): CoverLesson[] {
+  const day = slots.filter((s) => s.weekday === weekday);
+  const teachers = teachersOf(slots).filter((t) => !away.has(t.key));
+  const load = new Map<string, number>();
+  const busy = new Set<string>();
+  const teaches = new Set(slots.map((s) => `${teacherKey(s)}|${s.subjectId}`));
+  for (const s of day) {
+    const key = teacherKey(s);
+    if (!key || busy.has(`${key}|${s.period}`)) continue;
+    busy.add(`${key}|${s.period}`);
+    load.set(key, (load.get(key) ?? 0) + 1);
+  }
+  return day
+    .filter((s) => away.has(teacherKey(s) ?? ""))
+    .sort((a, b) => a.period - b.period || a.classId.localeCompare(b.classId))
+    .map((s) => {
+      const rank = (t: Teacher) => (teaches.has(`${t.key}|${s.subjectId}`) ? 0 : 100) + (load.get(t.key) ?? 0);
+      const free = teachers.filter((t) => !day.some((d) => d.period === s.period && teacherKey(d) === t.key)).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+      const choice = free.find((t) => !busy.has(`${t.key}|${s.period}`))?.key ?? null;
+      if (choice) {
+        busy.add(`${choice}|${s.period}`);
+        load.set(choice, (load.get(choice) ?? 0) + 1);
+      }
+      return { period: s.period, classId: s.classId, subjectId: s.subjectId, awayKey: teacherKey(s)!, free, choice };
+    });
+}

@@ -1096,7 +1096,21 @@
     "onNow": "Amma",
     "comesNext": "Itti aanu",
     "toAttendance": "Argamuu",
-    "toMarks": "Qabxii"
+    "toMarks": "Qabxii",
+    "coverTitle": "Barsiisaan yoo hafe",
+    "coverIntro": "Kan hin dhufne filadhaa. Wayitiiwwan barsiisaa hin qabne warra yeroo sana bilisa ta'an waliin tarreeffamu.",
+    "coverNoTeachers": "Sagantaa irra hanga ammaatti barsiisonni hin jiran.",
+    "coverWho": "Eenyutu hafe",
+    "coverShow": "Wayitiiwwan agarsiisi",
+    "coverNothing": "{day} wayitii hin qaban.",
+    "coverHeading": "Wayitiiwwan {day} bakka bu'aman",
+    "coverFor": "bakka {name}",
+    "coverChoose": "Eenyutu wayitii {n} kutaa {name} fudhata",
+    "coverNobody": "Hanga ammaatti hin jiru",
+    "coverNoneFree": "Wayitii kana namni bilisa ta'e hin jiru.",
+    "coverTwice": "Yeroo tokkotti kutaa lama.",
+    "coverShare": "Barsiisotaaf ergi",
+    "coverKept": "Erguu fi maxxansuuf qofa: sagantaan mataan isaa hin jijjiiramu."
   },
   "parentMessages": {
     "title": "Ergaa maatiif",
