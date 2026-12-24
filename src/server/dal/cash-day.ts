@@ -28,6 +28,7 @@ export async function getCashDay(day: string): Promise<{ cash: CashDay; names: M
   const back = own(cancelled.rows.map((c) => ({ userId: receiver.get(c.receipt_id) ?? null, amount: -Number(c.amount), method: c.method as string, current: true })));
   return {
     cash: { ...cashDay([...taken, ...back]), count: taken.length },
+    // read-ok: only the names beside the figures; a line without one stays right.
     names: new Map((people.data ?? []).map((p) => [p.user_id, p.full_name])),
     mine: mineOnly ? profile.fullName : null,
   };

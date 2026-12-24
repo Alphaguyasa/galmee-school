@@ -320,6 +320,7 @@ export async function listReceipts(ids: string[]): Promise<FamilyReceiptDTO[]> {
 /** The parent's phone for a bill, to send the receipt from the school's own phone; null when there is none or it cannot be read now. */
 export async function getBillPhone(invoiceId: string): Promise<string | null> {
   const supabase = await createClient();
+  // read-ok: the text can still be shared without the number.
   const { data } = await supabase.from("sc_invoice_register").select("guardian_phone").eq("invoice_id", invoiceId).maybeSingle();
   return data?.guardian_phone ?? null;
 }
@@ -327,8 +328,10 @@ export async function getBillPhone(invoiceId: string): Promise<string | null> {
 /** The parent of the student on a bill, for paying the whole family at once; null when no parent is recorded. */
 export async function getBillGuardian(invoiceId: string): Promise<string | null> {
   const supabase = await createClient();
+  // read-ok: only offers to pay for the whole family.
   const { data: bill } = await supabase.from("sc_invoice_register").select("student_id, academic_year").eq("invoice_id", invoiceId).maybeSingle();
   if (!bill) return null;
+  // read-ok: as above.
   const { data } = await supabase.from("sc_student_register").select("guardian_id").eq("student_id", bill.student_id).eq("academic_year", bill.academic_year).limit(1);
   return data?.[0]?.guardian_id ?? null;
 }

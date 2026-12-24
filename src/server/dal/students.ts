@@ -215,6 +215,7 @@ export async function createClass(input: { grade: string; section: string }): Pr
 /** Stores the order of the classes, because the register, fee and report lists sort by it. */
 async function numberClasses(): Promise<void> {
   const supabase = await createClient();
+  // read-ok: the classes stay in their old order until the next change.
   const { data } = await supabase.from("sc_classes").select("id, grade, section, sort_order").eq("active", true);
   const moved = sortClasses(data ?? []).flatMap((c, i) => (c.sort_order === i ? [] : [{ id: c.id, sort_order: i }]));
   // A failed one only leaves that class in its old place; the next change to a class puts it right.
