@@ -3,12 +3,14 @@ import { readPages } from "@/lib/read-pages";
 import type { LessonTime, Slot } from "@/lib/timetable";
 import { createClient } from "@/lib/supabase/server";
 
-/** The timetable of every class. */
-export async function listSlots(): Promise<Slot[]> {
+/** The timetable of every class, or the lessons of one teacher in all of them. */
+export async function listSlots(teacherId?: string): Promise<Slot[]> {
   const db = await createClient();
   const { rows } = await readPages(
-    (a, b) =>
-      db.from("sc_timetable_slots").select("class_id, weekday, period, subject_id, teacher_id, teacher_name").order("id").range(a, b),
+    (a, b) => {
+      const slots = db.from("sc_timetable_slots").select("class_id, weekday, period, subject_id, teacher_id, teacher_name");
+      return (teacherId ? slots.eq("teacher_id", teacherId) : slots).order("id").range(a, b);
+    },
     20_000,
   );
   return rows.map((r) => ({ classId: r.class_id, weekday: r.weekday, period: r.period, subjectId: r.subject_id, teacherId: r.teacher_id, teacherName: r.teacher_name }));

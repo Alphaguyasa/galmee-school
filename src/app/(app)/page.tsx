@@ -23,11 +23,11 @@ const minuteNow = () => Math.floor(Date.now() / 60_000);
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const year = currentSchoolYear();
-  const [{ profile, tenant, userId }, counts, unpaidRows, slots, t, tTime, tCommon, tExport, locale] = await Promise.all([
+  const [{ profile, tenant }, counts, unpaidRows, own, t, tTime, tCommon, tExport, locale] = await Promise.all([
     getSession(),
     registerCounts(year),
     listUnpaidByClass(year),
-    listSlots(),
+    getSession().then(({ userId }) => listSlots(userId)),
     getTranslations("home"),
     getTranslations("timetable"),
     getTranslations("common"),
@@ -35,7 +35,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     getLocale() as Promise<Locale>,
   ]);
   // A teacher's own lessons; hours and names are read only when there are any.
-  const own = slots.filter((s) => s.teacherId === userId);
   const [times, subjects, ownClasses] = own.length > 0 ? await Promise.all([listLessonTimes(), listSubjects(), listClasses()]) : [[], [], []];
   const demo = canResetDemo(tenant.name, profile.role);
   const tDemo = demo ? await getTranslations("demo") : null;
