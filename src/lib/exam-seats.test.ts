@@ -12,6 +12,7 @@ describe("rooms as they are typed", () => {
   });
   it("gives back what it cannot read", () => {
     expect(readRooms("Library\n30\nHall 0\nField 9999").bad).toEqual(["Library", "30", "Hall 0", "Field 9999"]);
+    expect(readRooms("Room 1\nRoom 2\nHall 40")).toEqual({ rooms: [{ name: "Hall", seats: 40 }], bad: ["Room 1", "Room 2"] });
   });
 });
 

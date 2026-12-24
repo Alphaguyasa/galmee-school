@@ -1201,6 +1201,7 @@
     "seat": "መቀመጫ",
     "name": "ስም",
     "class": "ክፍል",
-    "signature": "ፊርማ"
+    "signature": "ፊርማ",
+    "ofSeats": "ከ{seats} መቀመጫ {taken}"
   }
 }

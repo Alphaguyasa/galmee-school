@@ -1201,6 +1201,7 @@
     "seat": "Teessuma",
     "name": "Maqaa",
     "class": "Kutaa",
-    "signature": "Mallattoo"
+    "signature": "Mallattoo",
+    "ofSeats": "Teessuma {seats} keessaa {taken}"
   }
 }

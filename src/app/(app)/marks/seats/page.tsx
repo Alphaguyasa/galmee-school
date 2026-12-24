@@ -98,6 +98,7 @@ export default async function ExamSeatsPage({ searchParams }: { searchParams: Pr
                     {about ? ` · ${about}` : ""}
                   </p>
                   <p className="num w-full text-sm">
+                    {t("ofSeats", { taken: r.sitters.length, seats: r.seats })} ·{" "}
                     {[...new Set(r.sitters.map((s) => s.classId))]
                       .map((id) => `${className.get(id)}: ${r.sitters.filter((s) => s.classId === id).length}`)
                       .join(" · ")}

@@ -8,7 +8,10 @@ export type SeatPlan = { rooms: SeatedRoom[]; /** Without a seat, because the ro
 export const MAX_ROOMS = 60;
 export const MAX_SEATS = 500;
 
-/** One room a line, the seats at the end: "Library 40", "5 A = 30". Lines without a number of seats come back as `bad`. */
+/**
+ * One room a line, the seats at the end: "Library 40", "5 A = 30". Lines without a number of seats come back as
+ * `bad`, also "Room 1", "Room 2": the same name twice means the number belongs to the name.
+ */
 export function readRooms(text: string): { rooms: Room[]; bad: string[] } {
   const rooms: Room[] = [];
   const bad: string[] = [];
@@ -21,7 +24,8 @@ export function readRooms(text: string): { rooms: Room[]; bad: string[] } {
     if (!name || seats < 1 || seats > MAX_SEATS || rooms.length >= MAX_ROOMS) bad.push(line.slice(0, 60));
     else rooms.push({ name: name.slice(0, 40), seats });
   }
-  return { rooms, bad };
+  const twice = new Set(rooms.map((r) => r.name).filter((n, i, all) => all.indexOf(n) !== i));
+  return { rooms: rooms.filter((r) => !twice.has(r.name)), bad: [...bad, ...rooms.filter((r) => twice.has(r.name)).map((r) => `${r.name} ${r.seats}`)] };
 }
 
 /** Everybody in one line: always from the class with the most still waiting, unless that is the class just seated. */

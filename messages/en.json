@@ -1201,6 +1201,7 @@
     "seat": "Seat",
     "name": "Name",
     "class": "Class",
-    "signature": "Signature"
+    "signature": "Signature",
+    "ofSeats": "{taken} of {seats} seats"
   }
 }
