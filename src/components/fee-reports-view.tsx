@@ -41,7 +41,7 @@ async function paged<T, R>(page: Parameters<typeof readPages<T>>[0], limit: numb
  * from Supabase with the user's session (RLS keeps them to this school); offline, the last
  * loaded copy shows with a "saved copy" badge.
  */
-export function FeeReportsView({ lang, today }: { lang: Locale; today: string }) {
+export function FeeReportsView({ lang, today, business }: { lang: Locale; today: string; business: string }) {
   const t = useTranslations("fees");
   const fetcher = useMemo(() => {
     const supabase = createClient();
@@ -124,6 +124,7 @@ export function FeeReportsView({ lang, today }: { lang: Locale; today: string })
 
   return (
     <ReportScreen
+      business={business}
       defs={SCHOOL_REPORTS}
       extras={SCHOOL_PERIODS}
       lang={lang}
