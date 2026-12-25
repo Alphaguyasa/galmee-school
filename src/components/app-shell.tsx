@@ -24,7 +24,7 @@ function TenantBadge({
   inverse = false,
 }: Pick<ShellProps, "tenantName" | "logoUrl"> & { inverse?: boolean }) {
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="flex min-w-0 flex-[1_1_3.5rem] items-center gap-2">
       {logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- tenant logos come from Supabase Storage
         <img src={logoUrl} alt="" className="size-8 rounded-lg object-cover" />
@@ -62,9 +62,9 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-primary px-4 text-primary-foreground md:hidden print:hidden">
+        <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center gap-2 bg-primary px-4 py-2 text-primary-foreground md:hidden print:hidden">
           <TenantBadge tenantName={tenantName} logoUrl={logoUrl} inverse />
-          <div className="flex items-center gap-1">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
             <OfflineSync role={role} />
             <LanguageSwitcher inverse />
             <LogoutButton variant="header" />
