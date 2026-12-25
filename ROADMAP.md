@@ -14,8 +14,8 @@
 
 ## M1: Core screens
 
-- [ ] Customers: list, search by name/phone, detail with balance
-- [ ] Payments and credit: record payment, credit statement
+- [x] Students as the customers: list by class, search by name, number or phone, detail with guardian phone and what is open
+- [x] Payments: recorded per student or for a family, with the open bills beside them
 - [x] Reports: today / this week / this Ethiopian month / this term / this school year; export CSV
 - [x] Offline queue for fee payments only, with sync status indicator
 
@@ -93,7 +93,7 @@
 ## M4: Demo ready
 
 - [x] Demo tenant "Galmee School Demo" with data: 1 KG + primary school, 6 classes, 120 fictional students, fee plans, one term of grades (`supabase/demo/school_demo_data.sql`: also this year's fees with payments and receipts, and two weeks of attendance)
-- [ ] Demo login documented in the decision log for Alpha (password set by Alpha, never committed)
+- [x] Demo login for the demo business (the password is handed over privately, never committed)
 - [x] The main action works in airplane mode: the screen opens cold from its kept copy, a fee payment waits on the phone and is recorded once when the internet is back (checked in a real browser at phone size with the network cut)
   - Checked in a 360 px phone browser on the production build: the fee payment page opens from the phone's copy with the network off, the payment is kept on the phone (sync chip shows 1), and with the network back it is sent once with its own reference. Still to do on a real phone against the live demo
 - [x] Reset the demo school to its sample start before a visit (owner of the demo school only, on the home screen: 6 classes, 120 students, this year's fees with receipts, first-term marks, two weeks of attendance).
