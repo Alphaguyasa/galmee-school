@@ -16,7 +16,7 @@ const TIME = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digi
 
 const chip = (active: boolean) =>
   cn(
-    "flex h-12 shrink-0 items-center rounded-md border px-4 text-sm",
+    "flex min-h-12 shrink-0 items-center rounded-md border px-4 text-sm",
     active ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card hover:bg-accent",
   );
 
@@ -90,7 +90,7 @@ export default async function MarksPage({
             ))}
           </nav>
 
-          <nav aria-label={t("term")} className="grid grid-cols-4 gap-2 md:flex">
+          <nav aria-label={t("term")} className="grid grid-cols-2 gap-2 md:flex">
             {TERMS.map((n) => (
               <Link key={n} href={href({ term: n })} aria-current={n === term ? "page" : undefined} className={cn(chip(n === term), "justify-center")}>
                 {t("termN", { n })}
