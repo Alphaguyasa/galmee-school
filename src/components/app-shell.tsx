@@ -46,7 +46,7 @@ export async function AppShell({ tenantName, logoUrl, userName, roleLabel, role,
       >
         {tCommon("skipToContent")}
       </a>
-      <aside className="hidden border-r bg-card md:flex md:flex-col md:gap-6 md:p-4 print:hidden">
+      <aside className="hidden border-r bg-card md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:self-start md:overflow-y-auto md:gap-6 md:p-4 print:hidden">
         <TenantBadge tenantName={tenantName} logoUrl={logoUrl} />
         <OfflineSync role={role} />
         <AppNav variant="side" />
