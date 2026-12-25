@@ -223,7 +223,7 @@
     "reprint": "Reprint",
     "backToInvoice": "Back to this fee",
     "remindHeading": "Remind parents",
-    "remindHint": "One SMS to each parent of a student who still owes for this period. Each parent gets at most one reminder a day.",
+    "remindHint": "One message to each parent of a student who still owes for this period. Each parent gets at most one reminder a day.",
     "remindButton": "{count, plural, one {Remind the parent of # student} other {Remind parents of # students}}",
     "remindQueued": "{count, plural, =0 {No new reminders.} one {# reminder will be sent.} other {# reminders will be sent.}}",
     "remindNoPhone": "{count, plural, one {# student has no valid parent phone.} other {# students have no valid parent phone.}}",
@@ -268,7 +268,7 @@
     "cancelled": "Cancelled",
     "cancelOpen": "Recorded by mistake?",
     "cancelTitle": "Cancel receipt no. {no}",
-    "cancelExplain": "The receipt stays with a cancelled mark. The bill is open again for {amount}, today's money goes down by it, and the parent is told by SMS. This cannot be undone; record the right payment after it.",
+    "cancelExplain": "The receipt stays with a cancelled mark. The bill is open again for {amount}, today's money goes down by it, and the parent is told by a message. This cannot be undone; record the right payment after it.",
     "cancelWhy": "Why?",
     "cancelReasons": {
       "wrongStudent": "Wrong student",
@@ -346,7 +346,7 @@
     "errorRole": "Only the owner or a manager can do this.",
     "errorDay": "Choose today or a past day.",
     "errorSave": "Could not save. Check your connection and try again.",
-    "savedSms": "Attendance saved. {count, plural, one {The parent of # absent student gets an SMS.} other {Parents of # absent students get an SMS.}}",
+    "savedSms": "Attendance saved. {count, plural, one {The parent of # absent student gets a message.} other {Parents of # absent students get a message.}}",
     "savedOnPhone": "No network: the attendance is saved on this phone and will be sent when the internet is back.",
     "waitingHere": "These marks are still waiting on this phone.",
     "errorLocked": "Read-only: the subscription is not paid, so nothing new can be recorded. The owner or a manager can pay on the Subscription page.",
@@ -1218,5 +1218,26 @@
     "body": "for place {rank} of {size} students in class {class}, term {term} of the school year {year} E.C., with an average of {average}.",
     "teacher": "Class teacher",
     "director": "Director, signature and stamp"
+  },
+  "parentTelegram": {
+    "title": "Messages on Telegram",
+    "back": "Family statement",
+    "link": "Messages on Telegram",
+    "hint": "Fees to pay, payments with their receipt number, absences and report cards reach this parent on Telegram, for free. Without Telegram they go out by SMS.",
+    "connected": "On Telegram",
+    "notConnected": "Not on Telegram yet",
+    "replaceHint": "A new link moves the messages to another phone; the old one stops getting them.",
+    "make": "Make a link",
+    "again": "Make a new link",
+    "print": "Print the slip",
+    "codeLabel": "Code for {name}",
+    "slipTitle": "School messages on Telegram",
+    "slipHow": "Scan the code with the phone's camera and press START. It works once, for 3 days.",
+    "slipFor": "For {name}",
+    "errors": {
+      "tooMany": "Too many links are waiting to be opened. Try again tomorrow.",
+      "notReady": "Telegram is not set up for the school yet.",
+      "failed": "The link was not made. Try again."
+    }
   }
 }

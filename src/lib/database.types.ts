@@ -4908,6 +4908,7 @@ export type Database = {
       }
     }
     Functions: {
+      bot_create_guardian_code: { Args: { p_guardian: string }; Returns: string }
       cash_move_record: {
         Args: {
           p_amount: number

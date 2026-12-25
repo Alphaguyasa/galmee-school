@@ -223,7 +223,7 @@
     "reprint": "Irra deebi'ii maxxansi",
     "backToInvoice": "Gara kaffaltii kanaatti deebi'i",
     "remindHeading": "Maatii yaadachiisi",
-    "remindHint": "Maatii barattoota yeroo kanaaf hin kaffalin hundaaf SMS tokko ergama. Maatiin tokko guyyaatti yaadachiisa tokkoo ol hin argatu.",
+    "remindHint": "Maatii barattoota yeroo kanaaf hin kaffalin hundaaf ergaan tokko ni ergama. Maatiin tokko guyyaatti yaadachiisa tokkoo ol hin argatu.",
     "remindButton": "{count, plural, one {Maatii barataa # yaadachiisi} other {Maatii barattoota # yaadachiisi}}",
     "remindQueued": "{count, plural, =0 {Yaadachiisni haaraan hin jiru.} one {Yaadachiisni # ni ergama.} other {Yaadachiisni # ni ergama.}}",
     "remindNoPhone": "{count, plural, one {Barataan # bilbila maatii sirrii hin qabu.} other {Barattoonni # bilbila maatii sirrii hin qaban.}}",
@@ -268,7 +268,7 @@
     "cancelled": "Haqameera",
     "cancelOpen": "Dogoggoraan galmaa'ee?",
     "cancelTitle": "Nagahee lakk. {no} haqi",
-    "cancelExplain": "Nagaheen «haqameera» jedhamee ni hafa. Kaffaltiin {amount}n irra deebi'ee banama, maallaqni har'aa hammuma sanaan hir'ata, maatiin SMSn itti himama. Kun hin deebi'u; sana booda kaffaltii sirrii galmeessi.",
+    "cancelExplain": "Nagaheen «haqameera» jedhamee ni hafa. Kaffaltiin {amount}n irra deebi'ee banama, maallaqni har'aa hammuma sanaan hir'ata, maatiin ergaadhaan itti himama. Kun hin deebi'u; sana booda kaffaltii sirrii galmeessi.",
     "cancelWhy": "Maaliif?",
     "cancelReasons": {
       "wrongStudent": "Barataa dogoggoraa",
@@ -346,7 +346,7 @@
     "errorRole": "Kana kan raawwachuu danda'an abbaa qabeenyaa ykn hoogganaa qofa.",
     "errorDay": "Har'a ykn guyyaa darbe filadhaa.",
     "errorSave": "Olkaa'uun hin danda'amne. Quunnamtii keessan mirkaneeffadhaa irra deebi'aa yaalaa.",
-    "savedSms": "Argamuun olkaa'ameera. {count, plural, one {Maatiin barataa hafe # SMS ni argata.} other {Maatiin barattoota hafan # SMS ni argatu.}}",
+    "savedSms": "Argamuun olkaa'ameera. {count, plural, one {Maatiin barataa hafe # ergaa ni argata.} other {Maatiin barattoota hafan # ergaa ni argatu.}}",
     "savedOnPhone": "Neetworkiin hin jiru: argamuun bilbila kana irratti olkaa'ameera; interneetiin yommuu deebi'u ni ergama.",
     "waitingHere": "Argamuun kun ammallee bilbila kana irratti eegaa jira.",
     "errorLocked": "Ilaaluuf qofa: kaffaltiin waan hin kaffalamneef wanti haaraan galmaa'uu hin danda'u. Abbaan qabeenyaa ykn hoggansi fuula kaffaltii irratti kaffaluu danda'a.",
@@ -1218,5 +1218,26 @@
     "body": "bara barnootaa A.L.I. {year} semisteera {term} kutaa {class} barattoota {size} keessaa sadarkaa {rank}ffaa argachuun, giddugaleessa {average}.",
     "teacher": "Barsiisaa kutaa",
     "director": "Hogganaa, mallattoo fi chaappaa"
+  },
+  "parentTelegram": {
+    "title": "Ergaa Telegram irratti",
+    "back": "Ibsa maatii",
+    "link": "Ergaa Telegram irratti",
+    "hint": "Kaffaltiin kaffalamuu qabu, kaffaltiin raawwatame lakkoofsa nagahee waliin, hafuu fi kaardiin qabxii maatii kanaaf Telegram irratti bilisaan ni ga'a. Telegram yoo hin jirre SMSn ergama.",
+    "connected": "Telegram irra jira",
+    "notConnected": "Ammaaf Telegram irra hin jiru",
+    "replaceHint": "Liinkiin haaraan ergaa gara bilbila biraatti dabarsa; bilbilli duraanii kana booda hin argatu.",
+    "make": "Liinkii uumi",
+    "again": "Liinkii haaraa uumi",
+    "print": "Waraqaa maxxansi",
+    "codeLabel": "Koodii {name}",
+    "slipTitle": "Ergaa mana barumsaa Telegram irratti",
+    "slipHow": "Koodii kana kaameraa bilbilaatiin dubbisaatii START tuqaa. Yeroo tokko qofa, guyyaa 3f hojjeta.",
+    "slipFor": "{name}f",
+    "errors": {
+      "tooMany": "Liinkiin hin banamin baay'een jira. Boru irra deebi'aa yaalaa.",
+      "notReady": "Telegram mana barumsaa kanaaf ammaaf hin qophoofne.",
+      "failed": "Liinkiin hin uumamne. Irra deebi'aa yaalaa."
+    }
   }
 }

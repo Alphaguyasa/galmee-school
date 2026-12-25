@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import { formatEthiopianDate } from "@/lib/ethiopian-date";
 import { periodLabel } from "@/lib/fee-period";
 import { formatBirr } from "@/lib/money";
+import { parentTelegramIsOn } from "@/lib/parent-telegram";
 import { addisToday, shiftDay } from "@/lib/school-year";
 import { attendanceSummary, feeSummary, orderInvoices, termLines } from "@/lib/student-profile";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   if (!uuidParam.safeParse(id).success) notFound();
   const today = addisToday();
   const since = shiftDay(today, -30);
-  const [s, t, tl, tf, tfam, tpay, tm, locale, session] = await Promise.all([
+  const [s, t, tl, tf, tfam, tpay, tm, tg, locale, session] = await Promise.all([
     getStudentProfile(id, since),
     getTranslations("student"),
     getTranslations("letter"),
@@ -32,6 +33,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     getTranslations("family"),
     getTranslations("familyPay"),
     getTranslations("marks"),
+    getTranslations("parentTelegram"),
     getLocale() as Promise<Locale>,
     getSession(),
   ]);
@@ -114,6 +116,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         {s.guardianId ? (
           <Link href={`/fees/family/${s.guardianId}`} className="flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline underline-offset-4">
             {tpay("link")}
+          </Link>
+        ) : null}
+        {s.guardianId && parentTelegramIsOn() ? (
+          <Link href={`/students/family/${s.guardianId}/telegram`} prefetch={false} className="flex min-h-11 w-fit items-center text-sm font-semibold text-primary underline underline-offset-4">
+            {tg("link")}
           </Link>
         ) : null}
         {s.siblings.length > 0 ? (
