@@ -17,6 +17,77 @@ export type Database = {
   }
   public: {
     Tables: {
+      bot_links: {
+        Row: {
+          active: boolean
+          brief_day: string | null
+          chat_id: string
+          created_at: string
+          customer_id: string | null
+          guardian_id: string | null
+          id: string
+          kind: string
+          lang: string
+          revoked_at: string | null
+          summary_day: string | null
+          tenant_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          brief_day?: string | null
+          chat_id: string
+          created_at?: string
+          customer_id?: string | null
+          guardian_id?: string | null
+          id?: string
+          kind: string
+          lang?: string
+          revoked_at?: string | null
+          summary_day?: string | null
+          tenant_id: string
+          user_id?: string | null
+        }
+        Update: {
+          active?: boolean
+          brief_day?: string | null
+          chat_id?: string
+          created_at?: string
+          customer_id?: string | null
+          guardian_id?: string | null
+          id?: string
+          kind?: string
+          lang?: string
+          revoked_at?: string | null
+          summary_day?: string | null
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bot_links_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_balances"
+            referencedColumns: ["customer_id"]
+          },
+          {
+            foreignKeyName: "bot_links_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bot_links_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cash_moves: {
         Row: {
           amount: number
@@ -4908,6 +4979,38 @@ export type Database = {
       }
     }
     Functions: {
+      bot_confirm_link: {
+        Args: { p_accept: boolean; p_id: string }
+        Returns: Json
+      }
+      bot_create_link_code: {
+        Args: { p_customer?: string; p_kind: string; p_user?: string }
+        Returns: string
+      }
+      bot_pending_links: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chat_name: string
+          expires_at: string
+          id: string
+          kind: string
+          requested_at: string
+        }[]
+      }
+      bot_revoke_link: { Args: { p_link: string }; Returns: undefined }
+      tenant_notify_settings_get: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          observance: string
+          quiet_from: string
+          quiet_to: string
+          saved: boolean
+        }[]
+      }
+      tenant_notify_settings_set: {
+        Args: { p_observance: string; p_quiet_from: string; p_quiet_to: string }
+        Returns: undefined
+      }
       bot_create_guardian_code: { Args: { p_guardian: string }; Returns: string }
       cash_move_record: {
         Args: {

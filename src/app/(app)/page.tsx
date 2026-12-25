@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarClock, CalendarDays, CircleAlert, ChevronRight, Download, Users } from "lucide-react";
+import { CalendarClock, CalendarDays, ChevronRight, CircleAlert, Download, Send, Users } from "lucide-react";
 import { DemoReset } from "@/components/demo-reset";
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -35,6 +35,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     getTranslations("export"),
     getLocale() as Promise<Locale>,
   ]);
+  const tTelegram = await getTranslations("telegram");
   // A teacher's own lessons; hours and names are read only when there are any.
   const [times, subjects, ownClasses] = own.length > 0 ? await Promise.all([listLessonTimes(), listSubjects(), listClasses()]) : [[], [], []];
   const demo = canResetDemo(tenant.name, profile.role);
@@ -157,6 +158,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         >
           <Users className="size-5 text-muted-foreground" aria-hidden />
           <span className="flex-1">{t("staffLink")}</span>
+          <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+        </Link>
+      ) : null}
+      {profile.role === "owner" || profile.role === "manager" ? (
+        <Link href="/telegram" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 font-semibold md:max-w-md">
+          <Send className="size-5 text-muted-foreground" aria-hidden />
+          <span className="flex-1">{tTelegram("link")}</span>
           <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
         </Link>
       ) : null}
