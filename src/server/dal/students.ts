@@ -1,4 +1,5 @@
 import "server-only";
+import { phoneSearch } from "@/lib/phone";
 import { sortClasses } from "@/lib/promotion";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -48,7 +49,7 @@ export async function listRegister(input: {
   if (term) {
     const compact = term.replace(/[\s-]/g, "");
     query = /^\+?\d+$/.test(compact)
-      ? query.or(`guardian_phone.ilike."*${compact}*",student_no.ilike."*${compact}*"`)
+      ? query.or(`guardian_phone.ilike."*${phoneSearch(term) ?? compact}*",student_no.ilike."*${compact}*"`)
       : query.or(`full_name.ilike."*${term}*",student_no.ilike."*${term}*",guardian_name.ilike."*${term}*"`);
     query = query.order("full_name");
   } else if (input.classId) {
