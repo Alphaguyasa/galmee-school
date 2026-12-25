@@ -87,7 +87,7 @@
 
 ## M3: Notifications
 
-- [ ] SMS/Telegram to parents: fee due, payment received, report card ready, absence
+- [ ] SMS/Telegram to parents: fee due, payment received, report card ready, absence. A parent connects with a code at the window; Telegram first, SMS for everybody else. Ready, it is switched on with the bot
 - [x] Edge Function reads the `notifications` queue and sends the Telegram messages, every minute
 - [ ] The same queue sends SMS (needs the key of the SMS service)
 
@@ -102,7 +102,7 @@
 
 ## M5: Client ready
 
-- [ ] Receipt printing (58/80 mm thermal) and Telegram receipt
+- [ ] Receipt printing (58/80 mm thermal, done) and Telegram receipt (the payment message with the receipt number, switched on with the bot)
 - [x] Data import from Excel/CSV: students (with a check of every row) and balances from before (see M2)
 - [x] Export all tenant data to Excel
 - [x] Error monitoring hook (Sentry, DSN via env): server errors and screens that crash in the browser, only when SENTRY_DSN is set
