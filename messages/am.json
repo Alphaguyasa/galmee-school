@@ -477,7 +477,9 @@
       "attendance": "መገኘት",
       "staff": "ሠራተኞች",
       "billChanges": "የተስተካከሉ ክፍያዎች",
-      "timetable": "የትምህርት ፕሮግራም"
+      "timetable": "የትምህርት ፕሮግራም",
+      "discounts": "ቅናሾች",
+      "markChanges": "የተቀየሩ ውጤቶች"
     },
     "col": {
       "id": "መለያ",
@@ -535,7 +537,13 @@
       "by": "ያደረገው",
       "weekday": "የሳምንቱ ቀን",
       "lesson": "ክፍለ ጊዜ",
-      "teacher": "መምህር"
+      "teacher": "መምህር",
+      "rule": "ቅናሽ",
+      "percent": "በመቶ",
+      "notes": "ማስታወሻ",
+      "oldMark": "የቀድሞ ውጤት",
+      "newMark": "አዲሱ ውጤት",
+      "excluded": "ለዚህ ተማሪ የማይሠራ"
     },
     "value": {
       "gender": {

@@ -477,7 +477,9 @@
       "attendance": "Attendance",
       "staff": "Staff",
       "billChanges": "Fees corrected",
-      "timetable": "Timetable"
+      "timetable": "Timetable",
+      "discounts": "Discounts",
+      "markChanges": "Marks changed"
     },
     "col": {
       "id": "ID",
@@ -535,7 +537,13 @@
       "by": "By",
       "weekday": "Weekday",
       "lesson": "Lesson",
-      "teacher": "Teacher"
+      "teacher": "Teacher",
+      "rule": "Discount",
+      "percent": "Percent",
+      "notes": "Notes",
+      "oldMark": "Mark before",
+      "newMark": "Mark after",
+      "excluded": "Not for this student"
     },
     "value": {
       "gender": {

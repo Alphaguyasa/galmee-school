@@ -477,7 +477,9 @@
       "attendance": "Argama",
       "staff": "Hojjettoota",
       "billChanges": "Kaffaltii sirreeffame",
-      "timetable": "Sagantaa barnootaa"
+      "timetable": "Sagantaa barnootaa",
+      "discounts": "Hir'inoota",
+      "markChanges": "Qabxii jijjiirame"
     },
     "col": {
       "id": "Eenyummeessaa",
@@ -535,7 +537,13 @@
       "by": "Kan godhe",
       "weekday": "Guyyaa torbanii",
       "lesson": "Wayitii",
-      "teacher": "Barsiisaa"
+      "teacher": "Barsiisaa",
+      "rule": "Hir'ina",
+      "percent": "Dhibbeentaa",
+      "notes": "Yaadannoo",
+      "oldMark": "Qabxii duraa",
+      "newMark": "Qabxii booda",
+      "excluded": "Barataa kanaaf hin hojjetu"
     },
     "value": {
       "gender": {

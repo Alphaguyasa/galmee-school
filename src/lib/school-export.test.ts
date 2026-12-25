@@ -45,6 +45,9 @@ const data: SchoolExportInput = {
     { class_id: "c1", weekday: 1, period: 1, subject_id: "sub1", teacher_name: null },
     { class_id: "c1", weekday: 0, period: 2, subject_id: "sub1", teacher_name: "Hana M." },
   ]),
+  discountRules: table([{ id: "dr1", name: "Sibling", kind: "sibling", pct: 10, amount: null, active: true, created_at: "2026-09-10T08:00:00Z" }]),
+  studentDiscounts: table([{ id: "sd1", student_id: "s1", rule_id: "dr1", active: true, excluded: false, note: null, approved_by: "u1", created_at: "2026-09-12T08:00:00Z" }]),
+  markChanges: table([{ id: 1, enrollment_id: "e1", subject_id: "sub1", term: 1, old_mark: 57.5, new_mark: 87.5, changed_by: "u1", changed_at: "2026-11-20T08:00:00Z" }]),
   staff: table([{ user_id: "u1", full_name: "Hana M.", role: "manager" }]),
 };
 
@@ -54,7 +57,7 @@ const sheet = (name: string) => sheets.find((s) => s.name === name)!.rows;
 describe("schoolExportSheets", () => {
   it("starts with an About sheet, then one sheet per kind of record", () => {
     expect(sheets.map((s) => s.name)).toEqual([
-      "About", "Students", "Parents", "Classes", "Enrollments", "Fee plans", "Fees", "Receipts", "Fees corrected", "Subjects", "Marks", "Attendance", "Timetable", "Staff",
+      "About", "Students", "Parents", "Classes", "Enrollments", "Fee plans", "Fees", "Receipts", "Fees corrected", "Discounts", "Subjects", "Marks", "Marks changed", "Attendance", "Timetable", "Staff",
     ]);
     const about = sheet("About");
     expect(about[1]).toEqual(["School", "Bright Future School"]);
@@ -92,6 +95,11 @@ describe("schoolExportSheets", () => {
   it("tells a cancelled bill from a paid one and lists every correction", () => {
     expect(sheet("Fees")[2].slice(-2)[0]).toBe("Cancelled");
     expect(sheet("Fees corrected")[1]).toEqual(["2026-11-10T09:00:00Z", "Chaltu T.", "3 A", "Hidar", "Price", 900, 800, "Wrong price", "Hana M.", "i1"]);
+  });
+
+  it("keeps who has a discount and every mark that was changed", () => {
+    expect(sheet("Discounts")[1]).toEqual(["Chaltu T.", "s1", "Sibling", 10, null, "Yes", "No", null, "Hana M.", "2026-09-12T08:00:00Z"]);
+    expect(sheet("Marks changed")[1]).toEqual(["2026-11-20T08:00:00Z", "Chaltu T.", "3 A", 2019, "Maths", 1, 57.5, 87.5, "Hana M."]);
   });
 
   it("writes the week of each class in order", () => {

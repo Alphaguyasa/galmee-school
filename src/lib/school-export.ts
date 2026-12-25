@@ -18,6 +18,9 @@ export type SchoolExportInput = {
   attendance: Table;
   billChanges: Table;
   timetable: Table;
+  discountRules: Table;
+  studentDiscounts: Table;
+  markChanges: Table;
   staff: Table;
 };
 
@@ -72,6 +75,8 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
   const invoices = index(data.invoices.rows, "id");
   const subjects = index(data.subjects.rows, "id");
   const staff = index(data.staff.rows, "user_id");
+  const rules = index(data.discountRules.rows, "id");
+  const person = (id: unknown): XlsxCell => (id ? text(staff.get(String(id))?.full_name) : null);
   // A cancelled bill has nothing left to pay, but nobody paid it.
   const gone = cancelledBills(data.billChanges.rows.map((r) => ({ invoice_id: String(r.invoice_id), change: String(r.change), created_at: String(r.created_at) })));
 
@@ -190,6 +195,20 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
       ],
     },
     {
+      key: "discounts",
+      table: data.studentDiscounts,
+      rows: [
+        head("student", "studentId", "rule", "percent", "amount", "active", "excluded", "notes", "by", "created"),
+        ...data.studentDiscounts.rows.map((r) => {
+          const rule = rules.get(String(r.rule_id));
+          return [
+            studentName(r.student_id), text(r.student_id), text(rule?.name), num(rule?.pct), money(rule?.amount), yesNo(Boolean(r.active) && rule?.active !== false), yesNo(r.excluded),
+            text(r.note), person(r.approved_by), text(r.created_at),
+          ];
+        }),
+      ],
+    },
+    {
       key: "subjects",
       table: data.subjects,
       rows: [
@@ -206,6 +225,16 @@ export function schoolExportSheets(data: SchoolExportInput, t: ExportT, exported
           const s = r.subject_id ? subjects.get(String(r.subject_id)) : undefined;
           return [...enrolled(r.enrollment_id), text(s?.name), num(r.term), num(r.mark), num(s?.max_mark), text(r.updated_at)];
         }),
+      ],
+    },
+    {
+      key: "markChanges",
+      table: data.markChanges,
+      rows: [
+        head("updated", "student", "class", "year", "subject", "term", "oldMark", "newMark", "by"),
+        ...data.markChanges.rows.map((r) => [
+          text(r.changed_at), ...enrolled(r.enrollment_id), text(subjects.get(String(r.subject_id))?.name), num(r.term), num(r.old_mark), num(r.new_mark), person(r.changed_by),
+        ]),
       ],
     },
     {
