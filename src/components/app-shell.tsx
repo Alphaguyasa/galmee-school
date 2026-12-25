@@ -31,7 +31,7 @@ function TenantBadge({
       ) : (
         <Logo inverse={inverse} />
       )}
-      <span className="truncate font-bold">{tenantName}</span>
+      <span className="truncate font-bold md:line-clamp-2 md:whitespace-normal">{tenantName}</span>
     </div>
   );
 }
