@@ -1,5 +1,6 @@
 import "server-only";
-import { phoneSearch } from "@/lib/phone";
+import { phoneForms, phoneSearch } from "@/lib/phone";
+import { sameName } from "@/lib/same-name";
 import { sortClasses } from "@/lib/promotion";
 import { readByIds, readPages } from "@/lib/read-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -18,7 +19,7 @@ export type RegisterRowDTO = {
   guardianName: string | null;
   guardianPhone: string | null;
 };
-export type WriteResult = { ok: true } | { ok: false; reason: "duplicate" | "error" };
+export type WriteResult = { ok: true } | { ok: false; reason: "duplicate" | "exists" | "error" };
 
 const REGISTER_LIMIT = 200;
 
@@ -278,6 +279,20 @@ export async function classSizes(year: number): Promise<Map<string, number>> {
   return sizes;
 }
 
+/** Is this child on the register already? The form or the file was sent again after a lost answer: it would be billed twice. Null when it cannot be read. */
+async function isRegistered(input: { fullName: string; guardianPhone: string; year: number }): Promise<boolean | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("sc_student_register")
+    .select("full_name")
+    .eq("academic_year", input.year)
+    .eq("status", "active")
+    .in("guardian_phone", phoneForms(input.guardianPhone))
+    .limit(100);
+  if (error) return null;
+  return data.some((r) => sameName(r.full_name ?? "", input.fullName));
+}
+
 export async function addStudent(input: {
   fullName: string;
   gender: "m" | "f";
@@ -289,6 +304,8 @@ export async function addStudent(input: {
   relation: string;
 }): Promise<WriteResult & { studentId?: string }> {
   const supabase = await createClient();
+  const known = await isRegistered(input);
+  if (known !== false) return { ok: false, reason: known ? "exists" : "error" };
   const { data, error } = await supabase.rpc("sc_add_student", {
     p_full_name: input.fullName,
     p_gender: input.gender,

@@ -77,7 +77,7 @@ export async function addStudentAction(_prev: FormState, formData: FormData): Pr
 
   const year = currentSchoolYear();
   const result = await addStudent({ ...parsed.data, year });
-  if (!result.ok) return { error: result.reason === "duplicate" ? "errorStudentNoTaken" : "errorSave" };
+  if (!result.ok) return { error: result.reason === "duplicate" ? "errorStudentNoTaken" : result.reason === "exists" ? "errorStudentExists" : "errorSave" };
   let openingFailed = false;
   if (opening?.success) {
     const enrollment = result.studentId ? await enrollmentFor(result.studentId, year) : null;
@@ -139,7 +139,7 @@ export type ImportResult =
 
 /**
  * Adds the checked rows one by one through the same database call as the single-student form.
- * Owner or manager only. A row whose student number is already taken is skipped, not overwritten.
+ * Owner or manager only. A student who is already on the register, or whose number is taken, is skipped, not overwritten.
  */
 export async function importStudentsAction(rows: ImportStudent[]): Promise<ImportResult> {
   const { profile } = await getSession();
@@ -164,7 +164,7 @@ export async function importStudentsAction(rows: ImportStudent[]): Promise<Impor
       for (const row of group) {
         const result = await addStudent({ ...row, year });
         if (result.ok) added++;
-        else if (result.reason === "duplicate") duplicates++;
+        else if (result.reason !== "error") duplicates++;
         else failed++;
       }
     }
