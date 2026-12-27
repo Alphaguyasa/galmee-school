@@ -9,6 +9,7 @@ import { getSession } from "@/server/dal/session";
 import { cancelReceipt } from "@/server/dal/cancellations";
 import { cancelReceiptSchema, feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
+import { plainNumber } from "@/lib/galmee/typed-number";
 
 export async function addFeePlanAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const { profile } = await getSession();
@@ -94,7 +95,7 @@ export async function addOpeningBalanceAction(_prev: FormState, formData: FormDa
   if (profile.role === "staff") return { error: "errorRole" };
   const raw = formToObject(formData, ["enrollmentId", "amount", "note"]);
   // "1,200.50" as people write it on paper.
-  const parsed = openingBalanceSchema.safeParse({ ...raw, amount: String(raw.amount).replace(/[,\s]/g, "") });
+  const parsed = openingBalanceSchema.safeParse({ ...raw, amount: plainNumber(String(raw.amount).trim()) });
   if (!parsed.success) {
     const field = parsed.error.issues[0]?.path[0];
     return { error: field === "note" ? "errorNote" : field === "amount" ? "errorAmount" : "errorSave" };

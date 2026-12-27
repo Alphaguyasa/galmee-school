@@ -12,6 +12,7 @@ import { importPayloadSchema, type ImportStudent } from "@/lib/student-import";
 import { z } from "zod";
 import { classSchema, formToObject, openingAmountSchema, studentSchema } from "@/server/validation";
 import type { FormState } from "./auth";
+import { plainNumber } from "@/lib/galmee/typed-number";
 
 export async function addClassAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const { profile } = await getSession();
@@ -67,7 +68,7 @@ export async function addStudentAction(_prev: FormState, formData: FormData): Pr
     formToObject(formData, ["fullName", "gender", "studentNo", "classId", "guardianName", "guardianPhone", "relation"]),
   );
   // Balance from before (owner/manager only): checked before the student is added, so a typo adds nothing.
-  const rawOpening = String(formData.get("opening") ?? "").replace(/[,\s]/g, "");
+  const rawOpening = plainNumber(String(formData.get("opening") ?? "").trim());
   const opening = rawOpening === "" || profile.role === "staff" ? null : openingAmountSchema.safeParse(rawOpening);
   if (opening && !opening.success) return { error: "errorOpeningAmount" };
   if (!parsed.success) {
