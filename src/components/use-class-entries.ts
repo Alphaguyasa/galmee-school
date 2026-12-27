@@ -6,6 +6,7 @@ import type { FormState } from "@/actions/auth";
 import { ATTENDANCE_LOCKED, changedEntries, MARKS_LOCKED, type ClassEntries } from "@/lib/class-offline";
 import type { QueueEntry } from "@/lib/galmee/offline-queue";
 import { QueueClosedError } from "@/lib/galmee/offline-sync";
+import { isConnectionLoss, isOldPage } from "@/lib/galmee/steady";
 import { getOffline, type QUEUEABLE_RPCS } from "@/lib/offline";
 
 /**
@@ -79,7 +80,8 @@ export function useClassEntries({
     try {
       return await send(changed);
     } catch (e) {
-      if (e instanceof TypeError || !navigator.onLine) return queueIt(changed);
+      // The connection broke, or this page is older than the app: the entries go straight to the database, or wait.
+      if (isConnectionLoss(e) || isOldPage(e) || !navigator.onLine) return queueIt(changed);
       throw e;
     }
   }
