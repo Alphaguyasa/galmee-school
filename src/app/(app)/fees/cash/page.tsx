@@ -37,6 +37,7 @@ export default async function CashDayPage({ searchParams }: { searchParams: Prom
       <CashDaySheet
         lang={locale}
         cash={cash}
+        day={day}
         business={tenant.name}
         dayLabel={formatEthiopianDate(day, locale)}
         previousHref={href(shiftDay(day, -1))}
