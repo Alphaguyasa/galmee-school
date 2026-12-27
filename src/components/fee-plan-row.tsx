@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { editFeePlanAction, toggleFeePlanAction } from "@/actions/fees";
 import type { FormState } from "@/actions/auth";
 import { FormFeedback } from "@/components/form-feedback";
+import { steady } from "@/lib/galmee/steady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,7 +23,7 @@ export function FeePlanRow({ id, name, amount, about, active }: { id: string; na
     if (next?.info) setEditing(false);
     return next;
   }, undefined);
-  const [toggled, toggle, toggling] = useActionState(toggleFeePlanAction, undefined);
+  const [toggled, toggle, toggling] = useActionState(steady(toggleFeePlanAction), undefined);
 
   return (
     <li className="grid gap-2 border-b py-3">

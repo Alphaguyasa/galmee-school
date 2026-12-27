@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { editSubjectAction, removeSubjectAction } from "@/actions/marks";
 import type { FormState } from "@/actions/auth";
 import { FormFeedback } from "@/components/form-feedback";
+import { steady } from "@/lib/galmee/steady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +19,7 @@ export function SubjectEditor({ id, name, maxMark, hasMarks }: { id: string; nam
     if (next?.info) setEditing(false);
     return next;
   }, undefined);
-  const [removed, remove, removing] = useActionState(removeSubjectAction, undefined);
+  const [removed, remove, removing] = useActionState(steady(removeSubjectAction), undefined);
 
   if (!editing) {
     return (

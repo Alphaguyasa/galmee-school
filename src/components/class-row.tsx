@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { FormState } from "@/actions/auth";
 import { hideClassAction, renameClassAction } from "@/actions/students";
 import { FormFeedback } from "@/components/form-feedback";
+import { steady } from "@/lib/galmee/steady";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +19,7 @@ export function ClassRow({ id, grade, section, students }: { id: string; grade: 
     if (next?.info) setEditing(false);
     return next;
   }, undefined);
-  const [hidden, hide, hiding] = useActionState(hideClassAction, undefined);
+  const [hidden, hide, hiding] = useActionState(steady(hideClassAction), undefined);
   const name = `${grade} ${section}`;
 
   return (
