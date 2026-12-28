@@ -6,6 +6,8 @@ import { canManageDiscounts, parseRuleInput } from "@/lib/discounts";
 import { assignDiscount, refreshSiblingDiscounts, removeDiscount, saveDiscountRule, toggleDiscountRule } from "@/server/dal/discounts";
 import { getSession } from "@/server/dal/session";
 import type { FormState } from "./auth";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
 
 const idSchema = z.string().uuid();
 
@@ -28,14 +30,15 @@ export async function saveDiscountRuleAction(_prev: FormState, formData: FormDat
 }
 
 /** Owner or manager: switch a rule on or off (bills already made keep their discount). */
-export async function toggleDiscountRuleAction(formData: FormData): Promise<void> {
+export async function toggleDiscountRuleAction(formData: FormData): Promise<TapAnswer> {
   const { profile } = await getSession();
   if (!canManageDiscounts(profile.role)) return;
   const id = idSchema.safeParse(formData.get("id"));
   const active = formData.get("active");
   if (!id.success || (active !== "1" && active !== "0")) return;
-  await toggleDiscountRule(id.data, active === "1");
+  const result = await toggleDiscountRule(id.data, active === "1");
   revalidatePath("/fees/discounts");
+  return result.ok ? undefined : { error: (await getTranslations("discounts"))(result.error) };
 }
 
 /** Owner or manager: find brothers and sisters again (the child in the highest class pays in full). */
@@ -68,11 +71,12 @@ export async function assignDiscountAction(_prev: FormState, formData: FormData)
 }
 
 /** Owner or manager: take a discount away (a brothers-and-sisters one stays away when siblings are checked again). */
-export async function removeDiscountAction(formData: FormData): Promise<void> {
+export async function removeDiscountAction(formData: FormData): Promise<TapAnswer> {
   const { profile } = await getSession();
   if (!canManageDiscounts(profile.role)) return;
   const id = idSchema.safeParse(formData.get("id"));
   if (!id.success) return;
-  await removeDiscount(id.data);
+  const result = await removeDiscount(id.data);
   revalidatePath("/fees/discounts");
+  return result.ok ? undefined : { error: (await getTranslations("discounts"))(result.error) };
 }

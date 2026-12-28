@@ -12,6 +12,7 @@ import { currentSchoolYear } from "@/lib/school-year";
 import { formatBirr } from "@/lib/money";
 import { listDiscountHolders, listDiscountRules, listStudentOptions } from "@/server/dal/discounts";
 import { getSession } from "@/server/dal/session";
+import { TapForm } from "@/components/galmee/tap-form";
 
 /** Discount rules (sibling, staff child, scholarship, sponsor): owner and managers. */
 export default async function DiscountsPage() {
@@ -58,7 +59,7 @@ export default async function DiscountsPage() {
                     </span>
                     <span className="flex items-center gap-2">
                       <StatusBadge tone={r.active ? "ok" : "neutral"} icon={r.active ? CircleCheck : CircleDashed}>{r.active ? t("on") : t("off")}</StatusBadge>
-                      <form action={toggleDiscountRuleAction}>
+                      <TapForm action={toggleDiscountRuleAction}>
                         <input type="hidden" name="id" value={r.id} />
                         <input type="hidden" name="active" value={r.active ? "0" : "1"} />
                         <Button type="submit" variant="outline" className="min-h-12">
@@ -66,7 +67,7 @@ export default async function DiscountsPage() {
                           {/* The visible words stay first in the spoken name. */}
                           <span className="sr-only">: {r.name}</span>
                         </Button>
-                      </form>
+                      </TapForm>
                     </span>
                   </li>
                 ))}
@@ -99,13 +100,13 @@ export default async function DiscountsPage() {
                         {h.note ? ` · ${h.note}` : ""}
                       </span>
                     </span>
-                    <form action={removeDiscountAction}>
+                    <TapForm action={removeDiscountAction}>
                       <input type="hidden" name="id" value={h.id} />
                       <Button type="submit" variant="outline" className="min-h-12">
                         {t("remove")}
                         <span className="sr-only">: {h.studentName}</span>
                       </Button>
-                    </form>
+                    </TapForm>
                   </li>
                 ))}
               </ul>

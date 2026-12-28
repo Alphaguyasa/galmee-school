@@ -131,7 +131,8 @@ export async function assignDiscount(studentId: string, ruleId: string, note: st
   return error ? { ok: false, error: discountErrorKey(error.message) } : { ok: true };
 }
 
-export async function removeDiscount(assignmentId: string): Promise<void> {
+export async function removeDiscount(assignmentId: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const supabase = await createClient();
-  await supabase.rpc("sc_remove_discount", { p_assignment: assignmentId });
+  const { error } = await supabase.rpc("sc_remove_discount", { p_assignment: assignmentId });
+  return error ? { ok: false, error: discountErrorKey(error.message) } : { ok: true };
 }

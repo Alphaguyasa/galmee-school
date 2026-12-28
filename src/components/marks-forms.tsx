@@ -20,6 +20,7 @@ import { Select } from "@/components/ui/select";
 import { marksArgs, readMarks, waitingMarks } from "@/lib/class-offline";
 import { useBilling } from "@/lib/galmee/use-billing";
 import { steady } from "@/lib/galmee/steady";
+import { TapForm } from "@/components/galmee/tap-form";
 
 export function SubjectForm({ grades }: { grades: string[] }) {
   const t = useTranslations("marks");
@@ -104,7 +105,7 @@ export function AssignTeacherForm({
 /** Small remove button beside a teacher's name on the subjects screen. */
 export function RemoveTeacherButton({ id, label }: { id: string; label: string }) {
   return (
-    <form action={removeTeacherAction}>
+    <TapForm action={removeTeacherAction}>
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
@@ -113,7 +114,7 @@ export function RemoveTeacherButton({ id, label }: { id: string; label: string }
       >
         <X className="size-4" aria-hidden />
       </button>
-    </form>
+    </TapForm>
   );
 }
 

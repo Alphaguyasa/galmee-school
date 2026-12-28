@@ -22,6 +22,8 @@ import {
   teacherSubjectSchema,
 } from "@/server/validation";
 import type { FormState } from "./auth";
+import { getTranslations } from "next-intl/server";
+import type { TapAnswer } from "@/components/galmee/tap-form";
 
 const MARK_PREFIX = "mark_";
 
@@ -105,13 +107,14 @@ export async function assignTeacherAction(_prev: FormState, formData: FormData):
 }
 
 /** Owner/manager: take a subject away from a teacher. */
-export async function removeTeacherAction(formData: FormData): Promise<void> {
+export async function removeTeacherAction(formData: FormData): Promise<TapAnswer> {
   const { profile } = await getSession();
   if (profile.role === "staff") return;
   const parsed = removeTeacherSubjectSchema.safeParse(formToObject(formData, ["id"]));
   if (!parsed.success) return;
-  await removeTeacherSubject(parsed.data.id);
+  const result = await removeTeacherSubject(parsed.data.id);
   revalidatePath("/marks", "layout");
+  return result.ok ? undefined : { error: (await getTranslations("marks"))("errorSave") };
 }
 
 export type NoticeState =
