@@ -90,6 +90,11 @@ export const generateSchema = z.object({
       return { type: type as (typeof FEE_PERIODS)[number], key, year: Number(key.slice(0, 4)) };
     }),
 });
+/** The last day to pay: a real day, not before yesterday (a page left open over midnight) and within two years. */
+export const billDueSchema = z.iso.date().refine((d) => {
+  const days = (Date.parse(d) - Date.now()) / 86_400_000;
+  return days > -2 && days < 731;
+});
 
 const periodKey = z.string().regex(/^\d{4}(-(0[1-9]|1[0-3]|T[1-4]))?$/);
 

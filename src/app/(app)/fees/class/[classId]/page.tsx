@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { listCancelledBills } from "@/server/dal/bill-changes";
 import { listClassInvoices } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
-import { listClasses } from "@/server/dal/students";
+import { getClass } from "@/server/dal/students";
 import { feesQuerySchema, uuidParam } from "@/server/validation";
 
 export default async function ClassFeesPage({
@@ -25,15 +25,14 @@ export default async function ClassFeesPage({
   const { classId } = await params;
   if (!uuidParam.safeParse(classId).success) notFound();
   const period = feesQuerySchema.parse(await searchParams).period ?? currentPeriodKey();
-  const [{ profile }, classes, rows, t, ts, locale] = await Promise.all([
+  const [{ profile }, klass, rows, t, ts, locale] = await Promise.all([
     getSession(),
-    listClasses(),
+    getClass(classId),
     listClassInvoices(classId, period),
     getTranslations("fees"),
     getTranslations("feeSlips"),
     getLocale() as Promise<Locale>,
   ]);
-  const klass = classes.find((c) => c.id === classId);
   if (!klass) notFound();
   const gone = await listCancelledBills(rows.filter((r) => r.status === "paid").map((r) => r.invoiceId));
   const sorted = [...rows].sort((a, b) => Number(a.status === "paid") - Number(b.status === "paid"));

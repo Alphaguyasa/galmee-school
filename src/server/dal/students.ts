@@ -33,6 +33,14 @@ export async function listClasses(): Promise<ClassDTO[]> {
   return sortClasses(data);
 }
 
+/** One class, a hidden one too: its bills can still be open. */
+export async function getClass(id: string): Promise<ClassDTO | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("sc_classes").select("id, grade, section").eq("id", id).maybeSingle();
+  if (error) throw new Error("Could not load the class");
+  return data;
+}
+
 /** One class in roll order, or a search across the whole school when `q` is given. */
 export async function listRegister(input: {
   year: number;

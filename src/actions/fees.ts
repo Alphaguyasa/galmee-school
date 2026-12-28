@@ -7,7 +7,7 @@ import type { BillingPreview } from "@/lib/billing-preview";
 import { getBillingPreview } from "@/server/dal/billing-preview";
 import { getSession } from "@/server/dal/session";
 import { cancelReceipt } from "@/server/dal/cancellations";
-import { cancelReceiptSchema, feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
+import { billDueSchema, cancelReceiptSchema, feePlanEditSchema, feePlanSchema, formToObject, generateSchema, openingBalanceSchema, reminderSchema } from "@/server/validation";
 import type { FormState } from "./auth";
 import { plainNumber } from "@/lib/galmee/typed-number";
 
@@ -51,9 +51,10 @@ export async function generateInvoicesAction(_prev: FormState, formData: FormDat
   if (profile.role === "staff") return { error: "errorRole" };
 
   const parsed = generateSchema.safeParse(formToObject(formData, ["period"]));
-  if (!parsed.success) return { error: "errorSave" };
+  const due = billDueSchema.safeParse(formData.get("due"));
+  if (!parsed.success || !due.success) return { error: "errorSave" };
 
-  const result = await generateInvoices(parsed.data.period);
+  const result = await generateInvoices({ ...parsed.data.period, due: due.data });
   if (!result.ok) return { error: "errorSave" };
   revalidatePath("/fees", "layout");
   redirect(`/fees?period=${parsed.data.period.key}&generated=${result.count}`);

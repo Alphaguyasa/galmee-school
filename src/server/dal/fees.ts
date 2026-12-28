@@ -76,18 +76,24 @@ export async function createFeePlan(input: {
   return { ok: !error };
 }
 
-/** Per class and period for one school year; `sc_unpaid_by_class` runs under RLS. */
+/** Per class and period for one school year, and every older period that still has something to pay; runs under RLS. */
 export async function listUnpaidByClass(year: number): Promise<ClassUnpaidDTO[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("sc_unpaid_by_class")
-    .select("class_id, grade, section, sort_order, period_key, students, unpaid_students, owed")
-    .like("period_key", `${year}%`)
-    .order("sort_order")
-    .order("grade")
-    .order("section");
-  if (error) throw new Error("Could not load unpaid fees");
-  return data.map((r) => ({
+  const { rows } = await readPages(
+    (from, to) =>
+      supabase
+        .from("sc_unpaid_by_class")
+        .select("class_id, grade, section, sort_order, period_key, students, unpaid_students, owed")
+        .or(`period_key.like.${year}*,owed.gt.0`)
+        .order("sort_order")
+        .order("grade")
+        .order("section")
+        .order("class_id")
+        .order("period_key")
+        .range(from, to),
+    20_000,
+  );
+  return rows.map((r) => ({
     classId: r.class_id!,
     classLabel: `${r.grade} ${r.section}`,
     periodKey: r.period_key!,
@@ -101,12 +107,15 @@ export async function generateInvoices(input: {
   year: number;
   type: string;
   key: string;
+  /** Last day to pay (YYYY-MM-DD): the forecast, "past due" and the evening summary count from it. */
+  due: string;
 }): Promise<{ ok: true; count: number } | { ok: false }> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("sc_generate_invoices", {
     p_academic_year: input.year,
     p_period: input.type,
     p_period_key: input.key,
+    p_due: input.due,
   });
   return error ? { ok: false } : { ok: true, count: data };
 }

@@ -11,7 +11,7 @@ import { formatBirr } from "@/lib/money";
 import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { listClassUnpaid } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
-import { listClasses } from "@/server/dal/students";
+import { getClass } from "@/server/dal/students";
 import { feesQuerySchema, uuidParam } from "@/server/validation";
 
 /** Paper notes about unpaid fees, one per student, to cut apart and send home. */
@@ -19,15 +19,14 @@ export default async function FeeSlipsPage({ params, searchParams }: { params: P
   const { classId } = await params;
   if (!uuidParam.safeParse(classId).success) notFound();
   const period = feesQuerySchema.parse(await searchParams).period;
-  const [session, classes, bills, t, tf, locale] = await Promise.all([
+  const [session, klass, bills, t, tf, locale] = await Promise.all([
     getSession(),
-    listClasses(),
-    listClassUnpaid(classId, currentSchoolYear()),
+    getClass(classId),
+    listClassUnpaid(classId, period ? Number(period.slice(0, 4)) : currentSchoolYear()),
     getTranslations("feeSlips"),
     getTranslations("fees"),
     getLocale() as Promise<Locale>,
   ]);
-  const klass = classes.find((c) => c.id === classId);
   if (!klass) notFound();
   const slips = feeSlips(bills);
   const label = `${klass.grade} ${klass.section}`;

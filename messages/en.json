@@ -174,6 +174,7 @@
     "classUnpaid": "{count} of {students} unpaid",
     "generateFor": "Create invoices for every student",
     "generate": "Create",
+    "dueDay": "Due date",
     "generateHint": "Safe to repeat: students already invoiced for this period are skipped.",
     "generatedResult": "{count, plural, =0 {No new invoices: every student is already invoiced for this period.} one {# invoice created.} other {# invoices created.}}",
     "planName": "Fee name",

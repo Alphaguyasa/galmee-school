@@ -11,7 +11,7 @@ import type { Locale } from "@/i18n/config";
 import { currentPeriodKey, periodLabel, periodOptions } from "@/lib/fee-period";
 import { cashDayStrings } from "@/lib/galmee/cash-day";
 import { formatBirr, sumMoney } from "@/lib/money";
-import { currentSchoolYear } from "@/lib/school-year";
+import { addisToday, currentSchoolYear } from "@/lib/school-year";
 import { cn } from "@/lib/utils";
 import { listUnpaidByClass } from "@/server/dal/fees";
 import { getSession } from "@/server/dal/session";
@@ -144,6 +144,7 @@ export default async function FeesPage({
       {canManage ? (
         <section className="border-t pt-4">
           <GenerateInvoicesForm
+            today={addisToday()}
             options={periodOptions(year, locale, term)}
             defaultValue={period.includes("T") ? `term:${period}` : period.length === 4 ? `annual:${period}` : `monthly:${period}`}
           />

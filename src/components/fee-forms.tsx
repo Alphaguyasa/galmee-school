@@ -15,6 +15,8 @@ import { Select } from "@/components/ui/select";
 import type { Locale } from "@/i18n/config";
 import type { BillingPreview } from "@/lib/billing-preview";
 import { buildFeePayment, paymentErrorKey, receiptIdOf } from "@/lib/fee-payment";
+import { formatEthiopianDate } from "@/lib/ethiopian-date";
+import { dueDays } from "@/lib/fee-due";
 import { formatBirr } from "@/lib/money";
 import { QueueClosedError } from "@/lib/galmee/offline-sync";
 import { useBilling } from "@/lib/galmee/use-billing";
@@ -24,9 +26,12 @@ import { steady } from "@/lib/galmee/steady";
 export function GenerateInvoicesForm({
   options,
   defaultValue,
+  today,
 }: {
   options: { value: string; label: string }[];
   defaultValue: string;
+  /** YYYY-MM-DD in Addis Ababa. */
+  today: string;
 }) {
   const t = useTranslations("fees");
   const locale = useLocale() as Locale;
@@ -35,6 +40,7 @@ export function GenerateInvoicesForm({
   const [preview, setPreview] = useState<BillingPreview | null>(null);
   const [error, setError] = useState<"errorRole" | "errorPreview" | null>(null);
   const [checking, startChecking] = useTransition();
+  const due = dueDays(period.split(":")[1], today);
 
   function check() {
     setError(null);
@@ -77,6 +83,18 @@ export function GenerateInvoicesForm({
         {error ? <p className="text-sm text-destructive">{t(error)}</p> : null}
         {preview ? <PreviewCard preview={preview} locale={locale} /> : null}
       </div>
+      {preview && preview.bills > 0 ? (
+        <div className="grid gap-2">
+          <Label htmlFor="due">{t("dueDay")}</Label>
+          <Select key={period} id="due" name="due" defaultValue={due.usual}>
+            {due.days.map((d) => (
+              <option key={d} value={d}>
+                {formatEthiopianDate(d, locale)}
+              </option>
+            ))}
+          </Select>
+        </div>
+      ) : null}
       {preview && preview.bills > 0 ? (
         <Button type="submit" size="lg" className="h-auto min-h-12 whitespace-normal" disabled={pending} aria-busy={pending}>
           {t("previewCreate", { count: preview.bills })}
